@@ -1,0 +1,31 @@
+.section-heading {
+  margin-bottom: 3.5rem;
+
+  &.text-center {
+    text-align: center;
+    .heading-subtitle {
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+
+  &.text-left {
+    text-align: left;
+  }
+}
+
+.heading-badge {
+  margin-bottom: 1rem;
+}
+
+.heading-title {
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+.heading-subtitle {
+  max-width: 680px;
+  font-size: 1.1rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}

@@ -1,0 +1,116 @@
+@if (project) {
+  <section class="case-study-hero">
+    <div class="container">
+      <div class="breadcrumb-trail">
+        <a routerLink="/">Home</a>
+        <span class="sep">/</span>
+        <a routerLink="/portfolio">Portfolio</a>
+        <span class="sep">/</span>
+        <span class="current">{{ project.title }}</span>
+      </div>
+
+      <div class="hero-header-content">
+        <div class="badge-row">
+          <span class="badge-gold">{{ project.industry }}</span>
+          <span class="date-chip">Completed {{ project.completionDate }}</span>
+        </div>
+        <h1 class="project-headline">{{ project.title }}</h1>
+        <p class="project-subhead">{{ project.summary }}</p>
+
+        <div class="project-info-ribbon">
+          <div class="ribbon-item">
+            <span class="ribbon-lbl">Client</span>
+            <span class="ribbon-val">{{ project.client }}</span>
+          </div>
+          <div class="ribbon-item">
+            <span class="ribbon-lbl">Service Scope</span>
+            <span class="ribbon-val">{{ project.service }}</span>
+          </div>
+          <div class="ribbon-item">
+            <span class="ribbon-lbl">Primary Result</span>
+            <span class="ribbon-val gold-gradient-text">{{ project.metrics[0].value }} {{ project.metrics[0].label }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Visual -->
+      <div class="hero-featured-image">
+        <img [src]="project.thumbnailUrl" [alt]="project.title" class="main-visual">
+      </div>
+    </div>
+  </section>
+
+  <!-- Metrics Highlight Strip -->
+  <section class="metrics-strip bg-surface">
+    <div class="container">
+      <div class="metrics-grid">
+        @for (m of project.metrics; track m.label) {
+          <div class="metric-card">
+            <div class="metric-num gold-gradient-text">{{ m.value }}</div>
+            <div class="metric-title">{{ m.label }}</div>
+            @if (m.note) {
+              <div class="metric-annotation">{{ m.note }}</div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Challenge & Solution Narrative -->
+  <section class="section-padding">
+    <div class="container container-narrow">
+      <div class="narrative-section">
+        <div class="narrative-block">
+          <span class="badge-gold">The Challenge</span>
+          <h2 class="narrative-heading">Overcoming Regional Competition & Market Stagnation</h2>
+          <p class="narrative-body">{{ project.challenge }}</p>
+        </div>
+
+        <div class="narrative-block">
+          <span class="badge-gold">The Solution</span>
+          <h2 class="narrative-heading">Cinema Production Meets Precision Performance</h2>
+          <p class="narrative-body">{{ project.solution }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visual Asset Showcase -->
+  @if (project.galleryUrls && project.galleryUrls.length > 0) {
+    <section class="section-padding bg-surface">
+      <div class="container">
+        <div class="gallery-header text-center mb-5">
+          <span class="badge-gold">Production Assets</span>
+          <h2 class="mt-2">Captured Moments on Location</h2>
+          <p class="text-secondary max-w-600 mx-auto">
+            High-resolution visual assets created by our crew for commercials, web galleries, and social campaigns.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          @for (photo of project.galleryUrls; track photo) {
+            <div class="gallery-frame">
+              <img [src]="photo" [alt]="project.title + ' production asset'" class="gallery-shot" loading="lazy">
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  <!-- Consultation Anchor -->
+  <section class="section-padding" id="case-study-cta">
+    <div class="container container-narrow">
+      <div class="text-center mb-5">
+        <span class="badge-gold">Get Results Like This</span>
+        <h2 class="mt-2">Ready to Transform Your Business?</h2>
+        <p class="text-secondary max-w-600 mx-auto">
+          Contact our team today to start freezing your moments and scaling your revenue.
+        </p>
+      </div>
+
+      <app-consultation-form></app-consultation-form>
+    </div>
+  </section>
+}

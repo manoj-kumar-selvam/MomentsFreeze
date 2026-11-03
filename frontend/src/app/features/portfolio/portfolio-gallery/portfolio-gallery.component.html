@@ -1,0 +1,128 @@
+<section class="page-hero">
+  <div class="container text-center">
+    <div class="badge-wrap">
+      <span class="badge-gold">Verified Client Work</span>
+    </div>
+    <h1 class="page-title">
+      Visual Excellence Backed by <br>
+      <span class="gold-gradient-text">Uncompromised Results</span>
+    </h1>
+    <p class="page-subtitle">
+      Browse our portfolio of commercial photography, cinematic video campaigns, and revenue-generating local marketing.
+    </p>
+  </div>
+</section>
+
+<!-- Filter Navigation -->
+<section class="section-padding bg-surface">
+  <div class="container">
+    <div class="filter-bar" role="tablist" aria-label="Portfolio Industry Filters">
+      @for (cat of categories; track cat) {
+        <button 
+          type="button" 
+          role="tab"
+          class="filter-pill" 
+          [class.active]="activeCategory() === cat"
+          [attr.aria-selected]="activeCategory() === cat"
+          (click)="setCategory(cat)">
+          {{ cat }}
+        </button>
+      }
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="grid-3">
+      @for (item of filteredItems(); track item.id) {
+        <article class="gallery-card">
+          <div class="thumb-container">
+            <img [src]="item.thumbnailUrl" [alt]="item.title" class="gallery-img" loading="lazy">
+            <span class="badge-industry">{{ item.industry }}</span>
+            <div class="overlay-actions">
+              <button type="button" class="btn-action-preview" (click)="openModal(item, $event)" aria-label="Quick Preview">
+                🔍 Quick View
+              </button>
+              <a [routerLink]="['/portfolio', item.slug]" class="btn-action-detail">
+                Full Case Study →
+              </a>
+            </div>
+          </div>
+          <div class="card-body">
+            <span class="service-tag">{{ item.service }}</span>
+            <h3 class="card-title">
+              <a [routerLink]="['/portfolio', item.slug]">{{ item.title }}</a>
+            </h3>
+            <p class="client-name">Client: {{ item.client }}</p>
+            <p class="card-summary">{{ item.summary }}</p>
+
+            <div class="metrics-preview">
+              @for (m of item.metrics.slice(0, 2); track m.label) {
+                <div class="metric-chip">
+                  <span class="m-val">{{ m.value }}</span>
+                  <span class="m-lbl">{{ m.label }}</span>
+                </div>
+              }
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox Modal -->
+@if (activeModalItem(); as modalItem) {
+  <div class="modal-backdrop" (click)="closeModal()" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <button type="button" class="modal-close-btn" (click)="closeModal()" aria-label="Close dialog">&times;</button>
+      
+      <div class="modal-media-wrap">
+        <img [src]="modalItem.thumbnailUrl" [alt]="modalItem.title" class="modal-img">
+      </div>
+
+      <div class="modal-details">
+        <span class="badge-gold">{{ modalItem.industry }}</span>
+        <h2 id="modal-title" class="modal-title">{{ modalItem.title }}</h2>
+        <p class="modal-client"><strong>Client:</strong> {{ modalItem.client }} | <strong>Service:</strong> {{ modalItem.service }}</p>
+        
+        <p class="modal-summary">{{ modalItem.summary }}</p>
+
+        <div class="modal-metrics-box">
+          <h4 class="metrics-title">Verified Growth Metrics:</h4>
+          <div class="metrics-grid">
+            @for (m of modalItem.metrics; track m.label) {
+              <div class="m-box">
+                <div class="m-number gold-gradient-text">{{ m.value }}</div>
+                <div class="m-name">{{ m.label }}</div>
+                @if (m.note) {
+                  <div class="m-note">{{ m.note }}</div>
+                }
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <a [routerLink]="['/portfolio', modalItem.slug]" class="btn btn-gold" (click)="closeModal()">
+            Read In-Depth Case Study →
+          </a>
+          <button type="button" class="btn btn-outline" (click)="closeModal()">
+            Close Preview
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- CTA Section -->
+<section class="section-padding text-center">
+  <div class="container container-narrow">
+    <h2>Want Similar Growth for Your Brand?</h2>
+    <p class="mt-2 mb-4 text-secondary">
+      Let us assess your market, brainstorm a custom creative direction, and present a clear proposal.
+    </p>
+    <a routerLink="/contact" class="btn btn-gold btn-lg">
+      Request Free Proposal →
+    </a>
+  </div>
+</section>

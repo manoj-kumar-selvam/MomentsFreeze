@@ -1,0 +1,9 @@
+<div class="stat-counter-grid">
+  @for (stat of stats; track stat.label) {
+    <div class="stat-card">
+      <div class="stat-value gold-gradient-text">{{ stat.value }}</div>
+      <div class="stat-label">{{ stat.label }}</div>
+      <div class="stat-detail">{{ stat.detail }}</div>
+    </div>
+  }
+</div>

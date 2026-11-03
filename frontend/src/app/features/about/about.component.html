@@ -1,0 +1,113 @@
+<!-- About Hero -->
+<section class="page-hero">
+  <div class="container text-center">
+    <div class="badge-wrap">
+      <span class="badge-gold">About Moments Freeze</span>
+    </div>
+    <h1 class="page-title">
+      We Believe Local Businesses Deserve <br>
+      <span class="gold-gradient-text">World-Class Storytelling</span>.
+    </h1>
+    <p class="page-subtitle">
+      Moments Freeze was founded to end the era of bland, cookie-cutter marketing for regional service providers and independent brands.
+    </p>
+  </div>
+</section>
+
+<!-- Agency Story Section -->
+<section class="section-padding bg-surface">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-image-wrap">
+        <img 
+          src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1000&q=80" 
+          alt="Moments Freeze production crew on set" 
+          class="story-img">
+        <div class="story-experience-badge">
+          <span class="exp-number">7+</span>
+          <span class="exp-text">Years of Creative Excellence</span>
+        </div>
+      </div>
+
+      <div class="story-text-col">
+        <span class="badge-gold">Our Origin</span>
+        <h2 class="story-title">
+          "Freeze Your Golden Moments" is more than a slogan. It’s our operational philosophy.
+        </h2>
+        <p>
+          Every exceptional business has pivotal moments—the artisan placing the final touch on handcrafted jewelry, the chef flaming a skillet in a bustling kitchen, or a broker handing over keys to a dream home.
+        </p>
+        <p>
+          Too often, regional businesses are let down by digital agencies that slap together generic stock photos and boost posts with no strategy. Moments Freeze was created to provide a complete antidote: high-production cinema cinematography combined with ruthless local SEO and conversion tracking.
+        </p>
+        <div class="quote-card">
+          <p class="quote">
+            "When local businesses look as polished as global luxury brands, customers stop price-shopping and start lining up."
+          </p>
+          <span class="quote-author">— The Founding Team, Moments Freeze</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Values Section -->
+<section class="section-padding">
+  <div class="container">
+    <app-section-heading
+      badge="Core Tenets"
+      title="How We Work & What We Stand For"
+      subtitle="Our boutique commitments ensure every client relationship is personal, transparent, and wildly profitable.">
+    </app-section-heading>
+
+    <div class="grid-2">
+      @for (val of values; track val.title) {
+        <div class="value-card card-glass">
+          <h3 class="value-title gold-gradient-text">{{ val.title }}</h3>
+          <p class="value-desc">{{ val.desc }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Workflow Process -->
+<section class="section-padding bg-surface">
+  <div class="container">
+    <app-section-heading
+      badge="The Agency Blueprint"
+      title="Our 4-Stage Growth Methodology"
+      subtitle="From the first planning session to long-term regional market leadership.">
+    </app-section-heading>
+
+    <div class="workflow-grid">
+      @for (wf of workflow; track wf.step) {
+        <div class="workflow-card">
+          <div class="step-num">{{ wf.step }}</div>
+          <h3 class="step-title">{{ wf.title }}</h3>
+          <p class="step-desc">{{ wf.desc }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Stats Proof -->
+<section class="section-padding">
+  <div class="container">
+    <app-stat-counter></app-stat-counter>
+  </div>
+</section>
+
+<!-- Bottom CTA -->
+<section class="section-padding-sm bg-surface text-center">
+  <div class="container">
+    <h2 class="mb-3">Ready to Elevate Your Brand's Presence?</h2>
+    <p class="mb-4 text-secondary max-w-600 mx-auto">
+      Let's schedule a call, explore your unique moments, and plan a marketing strategy that separates you from every competitor.
+    </p>
+    <a routerLink="/contact" class="btn btn-gold btn-lg">
+      Schedule Your Consultation →
+    </a>
+  </div>
+</section>

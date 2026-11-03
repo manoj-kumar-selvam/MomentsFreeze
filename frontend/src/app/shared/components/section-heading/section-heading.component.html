@@ -1,0 +1,11 @@
+<div class="section-heading" [class.text-left]="align() === 'left'" [class.text-center]="align() === 'center'">
+  @if (badge()) {
+    <div class="heading-badge">
+      <span class="badge-gold">{{ badge() }}</span>
+    </div>
+  }
+  <h2 class="heading-title">{{ title() }}</h2>
+  @if (subtitle()) {
+    <p class="heading-subtitle">{{ subtitle() }}</p>
+  }
+</div>

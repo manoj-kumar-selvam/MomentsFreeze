@@ -1,0 +1,218 @@
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="hero-bg-overlay" aria-hidden="true"></div>
+  <div class="container hero-container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-gold">Boutique Digital Marketing & Production</span>
+      </div>
+      <h1 class="hero-title">
+        Freeze Your Golden Moments into <span class="gold-gradient-text">Unstoppable Growth</span>.
+      </h1>
+      <p class="hero-description">
+        We bridge the gap between cinema-grade visual storytelling and aggressive local customer acquisition. From high-production photo and video shoots to local SEO and targeted ads, we make regional businesses the undisputed market leaders.
+      </p>
+      <div class="hero-actions">
+        <a routerLink="/contact" class="btn btn-gold btn-lg">
+          Claim Free Growth Consultation
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </a>
+        <a routerLink="/portfolio" class="btn btn-outline btn-lg">
+          View Case Studies
+        </a>
+      </div>
+      <div class="hero-trust">
+        <span class="trust-label">Trusted by standout local brands in</span>
+        <div class="trust-tags">
+          <span class="tag">Retail</span>
+          <span class="dot">•</span>
+          <span class="tag">Hospitality</span>
+          <span class="dot">•</span>
+          <span class="tag">Real Estate</span>
+          <span class="dot">•</span>
+          <span class="tag">Healthcare</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Core Differentiators Section -->
+<section class="section-padding bg-surface">
+  <div class="container">
+    <app-section-heading
+      badge="Why Moments Freeze"
+      title="The Rare Intersection of Art & ROI"
+      subtitle="Most agencies write copy without understanding visuals, or make pretty videos that don't convert. We unify both under one roof.">
+    </app-section-heading>
+
+    <div class="grid-3">
+      <div class="pillar-card card-glass">
+        <div class="pillar-icon">🎬</div>
+        <h3 class="pillar-title">In-House 4K Production</h3>
+        <p class="pillar-desc">
+          No stock footage. Our cinema-grade crew visits your location with 4K cameras, drone gear, and studio lighting to freeze authentic brand moments that demand attention.
+        </p>
+      </div>
+
+      <div class="pillar-card card-glass">
+        <div class="pillar-icon">🎯</div>
+        <h3 class="pillar-title">Hyper-Local Performance</h3>
+        <p class="pillar-desc">
+          We don't chase vanity metrics. We engineer local Google Map Pack rankings and targeted Meta ad funnels that generate verified phone calls, bookings, and foot traffic.
+        </p>
+      </div>
+
+      <div class="pillar-card card-glass">
+        <div class="pillar-icon">🤝</div>
+        <h3 class="pillar-title">Boutique Partnership</h3>
+        <p class="pillar-desc">
+          You work directly with senior creative directors, not entry-level account coordinators. We offer fast turnarounds, direct WhatsApp communication, and personal accountability.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services Grid Section -->
+<section class="section-padding">
+  <div class="container">
+    <app-section-heading
+      badge="Full-Service Capabilities"
+      title="End-to-End Digital Dominance"
+      subtitle="Tailored services engineered to capture customer attention and convert interest into lifelong loyalty.">
+    </app-section-heading>
+
+    <div class="grid-3">
+      @for (service of services; track service.id) {
+        <article class="service-card card-glass">
+          <div class="service-icon-box">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path [attr.d]="service.iconSvg" />
+            </svg>
+          </div>
+          <h3 class="service-title">{{ service.title }}</h3>
+          <p class="service-excerpt">{{ service.shortDescription }}</p>
+          <div class="service-roi-badge">
+            <span class="roi-label">Impact:</span> {{ service.roiHighlight }}
+          </div>
+          <a [routerLink]="['/services', service.slug]" class="service-link">
+            <span>Explore Service Details</span>
+            <span class="link-arrow">→</span>
+          </a>
+        </article>
+      }
+    </div>
+
+    <div class="services-cta-wrap">
+      <a routerLink="/services" class="btn btn-outline">
+        View Complete Services Breakdown
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Stats & Proof Section -->
+<section class="section-padding bg-surface">
+  <div class="container">
+    <app-section-heading
+      badge="Proven Numbers"
+      title="Measurable Results for Local Champions"
+      subtitle="Every campaign is backed by verified growth data and transparent reporting.">
+    </app-section-heading>
+
+    <app-stat-counter></app-stat-counter>
+  </div>
+</section>
+
+<!-- Featured Portfolio Work -->
+<section class="section-padding">
+  <div class="container">
+    <div class="portfolio-header-flex">
+      <app-section-heading
+        badge="Selected Work"
+        title="Featured Client Transformations"
+        subtitle="Explore how we turned local brands into regional sensations."
+        align="left">
+      </app-section-heading>
+      <div class="portfolio-header-action">
+        <a routerLink="/portfolio" class="btn btn-outline">All Case Studies →</a>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      @for (project of featuredProjects(); track project.id) {
+        <article class="portfolio-item-card">
+          <a [routerLink]="['/portfolio', project.slug]" class="portfolio-thumb-wrap">
+            <img [src]="project.thumbnailUrl" [alt]="project.title" loading="lazy" class="portfolio-thumb">
+            <span class="industry-tag">{{ project.industry }}</span>
+          </a>
+          <div class="portfolio-content">
+            <div class="project-service">{{ project.service }}</div>
+            <h3 class="project-title">
+              <a [routerLink]="['/portfolio', project.slug]">{{ project.title }}</a>
+            </h3>
+            <p class="project-summary">{{ project.summary }}</p>
+            <div class="project-metrics-row">
+              @for (metric of project.metrics.slice(0, 2); track metric.label) {
+                <div class="metric-pill">
+                  <span class="metric-val">{{ metric.value }}</span>
+                  <span class="metric-lbl">{{ metric.label }}</span>
+                </div>
+              }
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Teaser -->
+<section class="section-padding bg-surface">
+  <div class="container">
+    <app-section-heading
+      badge="Client Endorsements"
+      title="Voices of the Businesses We've Grown"
+      subtitle="Hear what founders, managing partners, and clinic directors say about working with us.">
+    </app-section-heading>
+
+    <div class="grid-3">
+      @for (test of featuredTestimonials(); track test.id) {
+        <div class="testimonial-card card-glass">
+          <div class="stars" aria-label="5 out of 5 stars">
+            ★★★★★
+          </div>
+          <blockquote class="quote-text">
+            "{{ test.quote }}"
+          </blockquote>
+          <div class="author-info">
+            <img [src]="test.avatarUrl" [alt]="test.clientName" class="author-avatar" loading="lazy">
+            <div class="author-meta">
+              <div class="author-name">{{ test.clientName }}</div>
+              <div class="author-role">{{ test.role }}, {{ test.company }}</div>
+              <div class="author-industry">{{ test.industry }}</div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="testimonials-cta-wrap">
+      <a routerLink="/testimonials" class="btn btn-outline">Read All Client Reviews →</a>
+    </div>
+  </div>
+</section>
+
+<!-- Consultation Form Section -->
+<section class="section-padding" id="consultation-section">
+  <div class="container container-narrow">
+    <app-section-heading
+      badge="Let's Connect"
+      title="Start Freezing Your Golden Moments"
+      subtitle="Schedule a complimentary 30-minute growth audit. We'll examine your current online footprint and show you exact opportunities to grow.">
+    </app-section-heading>
+
+    <app-consultation-form></app-consultation-form>
+  </div>
+</section>

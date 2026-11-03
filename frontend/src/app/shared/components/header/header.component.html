@@ -1,0 +1,81 @@
+<header class="site-header" [class.scrolled]="isScrolled()">
+  <div class="container header-container">
+    <!-- Brand Logo -->
+    <a routerLink="/" class="brand-logo" (click)="closeMobileMenu()">
+      <div class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="36" height="36" fill="none">
+          <circle cx="20" cy="20" r="18" stroke="url(#goldGrad)" stroke-width="2"/>
+          <path d="M20 9L23.5 16.5L31.5 17.5L25.5 23L27 31L20 27L13 31L14.5 23L8.5 17.5L16.5 16.5L20 9Z" fill="url(#goldGrad)"/>
+          <defs>
+            <linearGradient id="goldGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#dfba73"/>
+              <stop offset="1" stop-color="#c5a059"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">Moments<span class="gold-accent">Freeze</span></span>
+        <span class="brand-tagline">Freeze your golden moments</span>
+      </div>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="desktop-nav" aria-label="Main Navigation">
+      <ul class="nav-list">
+        <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a></li>
+        <li><a routerLink="/about" routerLinkActive="active">About</a></li>
+        <li><a routerLink="/services" routerLinkActive="active">Services</a></li>
+        <li><a routerLink="/portfolio" routerLinkActive="active">Portfolio</a></li>
+        <li><a routerLink="/testimonials" routerLinkActive="active">Testimonials</a></li>
+        <li><a routerLink="/contact" routerLinkActive="active">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Header Action Button -->
+    <div class="header-action">
+      <a routerLink="/contact" class="btn btn-gold btn-header">
+        Get Consultation
+      </a>
+      <!-- Mobile Menu Hamburger Button -->
+      <button 
+        type="button" 
+        class="menu-toggle" 
+        [class.open]="mobileMenuOpen()"
+        (click)="toggleMobileMenu()" 
+        [attr.aria-expanded]="mobileMenuOpen()"
+        aria-label="Toggle navigation menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer Backdrop -->
+  @if (mobileMenuOpen()) {
+    <div class="drawer-backdrop" (click)="closeMobileMenu()" aria-hidden="true"></div>
+  }
+
+  <!-- Mobile Slide Drawer -->
+  <div class="mobile-drawer" [class.open]="mobileMenuOpen()" [attr.aria-hidden]="!mobileMenuOpen()">
+    <div class="drawer-header">
+      <div class="brand-name">Moments<span class="gold-accent">Freeze</span></div>
+      <button type="button" class="drawer-close" (click)="closeMobileMenu()" aria-label="Close menu">&times;</button>
+    </div>
+    <nav class="mobile-nav" aria-label="Mobile Navigation">
+      <ul>
+        <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMobileMenu()">Home</a></li>
+        <li><a routerLink="/about" routerLinkActive="active" (click)="closeMobileMenu()">About</a></li>
+        <li><a routerLink="/services" routerLinkActive="active" (click)="closeMobileMenu()">Services</a></li>
+        <li><a routerLink="/portfolio" routerLinkActive="active" (click)="closeMobileMenu()">Portfolio & Case Studies</a></li>
+        <li><a routerLink="/testimonials" routerLinkActive="active" (click)="closeMobileMenu()">Testimonials</a></li>
+        <li><a routerLink="/contact" routerLinkActive="active" (click)="closeMobileMenu()">Contact</a></li>
+        <li><a routerLink="/admin" routerLinkActive="active" (click)="closeMobileMenu()">Admin Portal</a></li>
+      </ul>
+    </nav>
+    <div class="drawer-footer">
+      <a routerLink="/contact" class="btn btn-gold w-100" (click)="closeMobileMenu()">Free Consultation</a>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,70 @@
+<section class="page-hero">
+  <div class="container text-center">
+    <div class="badge-wrap">
+      <span class="badge-gold">Agency Capabilities</span>
+    </div>
+    <h1 class="page-title">
+      Full-Funnel Services Built for <br>
+      <span class="gold-gradient-text">Dominating Local Markets</span>
+    </h1>
+    <p class="page-subtitle">
+      We handle the complete creative and performance lifecycle so you can focus on running your business.
+    </p>
+  </div>
+</section>
+
+<section class="section-padding bg-surface">
+  <div class="container">
+    <div class="services-vertical-stack">
+      @for (service of services; track service.id; let i = $index) {
+        <article class="service-feature-card" [class.reverse]="i % 2 !== 0">
+          <div class="service-image-col">
+            <img [src]="service.heroImage" [alt]="service.title" class="service-hero-img" loading="lazy">
+            <div class="service-roi-flag">
+              {{ service.roiHighlight }}
+            </div>
+          </div>
+          <div class="service-info-col">
+            <span class="service-step-label">Service 0{{ i + 1 }}</span>
+            <h2 class="service-heading">{{ service.title }}</h2>
+            <p class="service-desc">{{ service.fullDescription }}</p>
+            
+            <div class="deliverables-preview">
+              <h4 class="deliv-heading">Key Deliverables:</h4>
+              <ul class="deliv-list">
+                @for (deliv of service.deliverables.slice(0, 3); track deliv.title) {
+                  <li>
+                    <span class="gold-bullet">✦</span>
+                    <strong>{{ deliv.title }}:</strong> {{ deliv.description }}
+                  </li>
+                }
+              </ul>
+            </div>
+
+            <div class="service-actions">
+              <a [routerLink]="['/services', service.slug]" class="btn btn-gold">
+                Detailed Service Specs & Process →
+              </a>
+              <a routerLink="/contact" class="btn btn-outline">
+                Inquire About {{ service.title }}
+              </a>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Bottom CTA -->
+<section class="section-padding text-center">
+  <div class="container container-narrow">
+    <h2>Need a Custom Combination of Services?</h2>
+    <p class="mt-2 mb-4 text-secondary">
+      Most clients benefit most from our integrated retainer—combining in-house photo/video shoots with local ads and social media management.
+    </p>
+    <a routerLink="/contact" class="btn btn-gold btn-lg">
+      Build Your Custom Package →
+    </a>
+  </div>
+</section>

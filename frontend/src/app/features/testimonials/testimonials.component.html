@@ -1,0 +1,91 @@
+<section class="page-hero">
+  <div class="container text-center">
+    <div class="badge-wrap">
+      <span class="badge-gold">Verified Client Experiences</span>
+    </div>
+    <h1 class="page-title">
+      Real Growth Stories from <br>
+      <span class="gold-gradient-text">Our Agency Partners</span>
+    </h1>
+    <p class="page-subtitle">
+      Discover how our boutique creative direction and targeted marketing produced genuine, long-term ROI.
+    </p>
+  </div>
+</section>
+
+<!-- Video Testimonials Showcase -->
+<section class="section-padding bg-surface">
+  <div class="container">
+    <app-section-heading
+      badge="Founder Spotlights"
+      title="Watch How They Scaled"
+      subtitle="Hear directly from founders on their experience working side-by-side with our team.">
+    </app-section-heading>
+
+    <div class="grid-2">
+      @for (video of videoStories; track video.title) {
+        <div class="video-story-card">
+          <div class="video-poster-wrap">
+            <img [src]="video.thumbnail" [alt]="video.title" class="video-poster" loading="lazy">
+            <div class="play-overlay-btn" aria-label="Play video interview">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+            </div>
+            <span class="duration-badge">{{ video.duration }}</span>
+          </div>
+          <div class="video-info">
+            <h3 class="video-title">{{ video.title }}</h3>
+            <p class="video-client">{{ video.client }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Written Reviews Grid -->
+<section class="section-padding">
+  <div class="container">
+    <app-section-heading
+      badge="Client Quotes"
+      title="Written Endorsements"
+      subtitle="Genuine feedback across retail, healthcare, real estate, hospitality, and education.">
+    </app-section-heading>
+
+    <div class="grid-3">
+      @for (test of testimonials(); track test.id) {
+        <div class="review-box card-glass">
+          <div class="review-header">
+            <div class="rating-stars" aria-label="5 stars rating">★★★★★</div>
+            <span class="industry-chip">{{ test.industry }}</span>
+          </div>
+          <blockquote class="review-quote">
+            "{{ test.quote }}"
+          </blockquote>
+          <div class="review-footer">
+            <img [src]="test.avatarUrl" [alt]="test.clientName" class="reviewer-avatar" loading="lazy">
+            <div class="reviewer-meta">
+              <div class="reviewer-name">{{ test.clientName }}</div>
+              <div class="reviewer-title">{{ test.role }}</div>
+              <div class="reviewer-company">{{ test.company }}</div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Bottom CTA -->
+<section class="section-padding bg-surface text-center">
+  <div class="container container-narrow">
+    <h2>Ready to Write Your Own Success Story?</h2>
+    <p class="mt-2 mb-4 text-secondary">
+      Join our roster of thriving local brands. Let's start with a friendly, no-pressure consultation.
+    </p>
+    <a routerLink="/contact" class="btn btn-gold btn-lg">
+      Book Your Free Consultation →
+    </a>
+  </div>
+</section>

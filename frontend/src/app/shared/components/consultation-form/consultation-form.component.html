@@ -1,0 +1,122 @@
+<div class="consultation-form-card">
+  @if (submitSuccess()) {
+    <div class="success-banner" role="alert" aria-live="polite">
+      <div class="success-icon">✓</div>
+      <h3>Consultation Request Received!</h3>
+      <p>
+        Thank you for reaching out to Moments Freeze. Our client director is reviewing your business details and will reach out within 24 hours.
+      </p>
+      <button type="button" class="btn btn-outline" (click)="resetSuccess()">
+        Submit Another Inquiry
+      </button>
+    </div>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="consultation-form" novalidate>
+      <div class="form-header">
+        <h3 class="form-title">Request a Free Growth Audit</h3>
+        <p class="form-subtitle">Let’s discuss your vision and see how we can elevate your local brand presence.</p>
+      </div>
+
+      @if (errorMessage()) {
+        <div class="error-banner" role="alert">
+          {{ errorMessage() }}
+        </div>
+      }
+
+      <div class="form-row">
+        <!-- Name -->
+        <div class="form-group" [class.has-error]="f['name'].touched && f['name'].invalid">
+          <label for="consultation-name">Your Full Name <span class="required">*</span></label>
+          <input 
+            type="text" 
+            id="consultation-name" 
+            formControlName="name" 
+            placeholder="e.g. Marcus Vance" 
+            autocomplete="name"
+            [attr.aria-invalid]="f['name'].touched && f['name'].invalid"
+            aria-describedby="name-error">
+          @if (f['name'].touched && f['name'].invalid) {
+            <span id="name-error" class="error-text">Please provide your name (at least 2 characters).</span>
+          }
+        </div>
+
+        <!-- Phone -->
+        <div class="form-group" [class.has-error]="f['phone'].touched && f['phone'].invalid">
+          <label for="consultation-phone">Phone Number <span class="required">*</span></label>
+          <input 
+            type="tel" 
+            id="consultation-phone" 
+            formControlName="phone" 
+            placeholder="e.g. +1 (555) 019-2834" 
+            autocomplete="tel"
+            [attr.aria-invalid]="f['phone'].touched && f['phone'].invalid"
+            aria-describedby="phone-error">
+          @if (f['phone'].touched && f['phone'].invalid) {
+            <span id="phone-error" class="error-text">Please provide a valid phone number.</span>
+          }
+        </div>
+      </div>
+
+      <div class="form-row">
+        <!-- Email -->
+        <div class="form-group" [class.has-error]="f['email'].touched && f['email'].invalid">
+          <label for="consultation-email">Business Email <span class="required">*</span></label>
+          <input 
+            type="email" 
+            id="consultation-email" 
+            formControlName="email" 
+            placeholder="e.g. info@yourbusiness.com" 
+            autocomplete="email"
+            [attr.aria-invalid]="f['email'].touched && f['email'].invalid"
+            aria-describedby="email-error">
+          @if (f['email'].touched && f['email'].invalid) {
+            <span id="email-error" class="error-text">Please provide a valid email address.</span>
+          }
+        </div>
+
+        <!-- Service -->
+        <div class="form-group">
+          <label for="consultation-service">Service You're Interested In</label>
+          <select id="consultation-service" formControlName="serviceInterested">
+            <option value="Social Media Management">Social Media & Micro-Content</option>
+            <option value="Content & Visual Production">4K Photo & Video Production</option>
+            <option value="Search Engine Optimization">Local SEO & Google Maps</option>
+            <option value="Google Ads & PPC">Google Ads & Paid Performance</option>
+            <option value="Brand Strategy & Identity">Brand Identity & Strategy</option>
+            <option value="Email & Lifecycle Marketing">Email Marketing Automation</option>
+            <option value="Full Agency Partnership">Full Agency Retainer (All Services)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Message -->
+      <div class="form-group" [class.has-error]="f['message'].touched && f['message'].invalid">
+        <label for="consultation-message">Tell Us About Your Business & Goals <span class="required">*</span></label>
+        <textarea 
+          id="consultation-message" 
+          rows="4" 
+          formControlName="message" 
+          placeholder="Briefly describe what you do, your target clientele, and what you want to achieve..."
+          [attr.aria-invalid]="f['message'].touched && f['message'].invalid"
+          aria-describedby="message-error"></textarea>
+        @if (f['message'].touched && f['message'].invalid) {
+          <span id="message-error" class="error-text">Please provide details about your project (at least 10 characters).</span>
+        }
+      </div>
+
+      <!-- Submit Button -->
+      <div class="form-actions">
+        <button type="submit" class="btn btn-gold btn-submit" [disabled]="isSubmitting()">
+          @if (isSubmitting()) {
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Submitting Request...</span>
+          } @else {
+            <span>Get My Free Consultation</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          }
+        </button>
+        <span class="privacy-note">🔒 We respect your privacy. No spam, ever.</span>
+      </div>
+    </form>
+  }
+</div>
