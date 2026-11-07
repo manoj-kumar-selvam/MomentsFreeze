@@ -4,11 +4,18 @@ import { PortfolioService } from '../../../core/services/portfolio.service';
 import { PortfolioItem } from '../../../core/models/portfolio.model';
 import { SeoService } from '../../../core/services/seo.service';
 import { ConsultationFormComponent } from '../../../shared/components/consultation-form/consultation-form.component';
+import { ScrollRevealDirective } from '../../../shared/directives/scroll-reveal.directive';
+import { TiltDirective } from '../../../shared/directives/tilt.directive';
 
 @Component({
   selector: 'app-case-study-detail',
   standalone: true,
-  imports: [RouterLink, ConsultationFormComponent],
+  imports: [
+    RouterLink,
+    ConsultationFormComponent,
+    ScrollRevealDirective,
+    TiltDirective
+  ],
   templateUrl: './case-study-detail.component.html',
   styleUrl: './case-study-detail.component.scss'
 })

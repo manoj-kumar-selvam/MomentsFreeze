@@ -3,11 +3,17 @@ import { RouterLink } from '@angular/router';
 import { PortfolioService } from '../../../core/services/portfolio.service';
 import { PortfolioItem } from '../../../core/models/portfolio.model';
 import { SeoService } from '../../../core/services/seo.service';
+import { ScrollRevealDirective } from '../../../shared/directives/scroll-reveal.directive';
+import { TiltDirective } from '../../../shared/directives/tilt.directive';
 
 @Component({
   selector: 'app-portfolio-gallery',
   standalone: true,
-  imports: [RouterLink],
+  imports: [
+    RouterLink,
+    ScrollRevealDirective,
+    TiltDirective
+  ],
   templateUrl: './portfolio-gallery.component.html',
   styleUrl: './portfolio-gallery.component.scss'
 })

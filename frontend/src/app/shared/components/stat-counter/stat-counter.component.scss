@@ -16,14 +16,15 @@
   background: var(--color-bg-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  padding: 2rem 1.5rem;
+  padding: 2.25rem 1.5rem;
   text-align: center;
-  transition: var(--transition-smooth);
+  transition: transform 0.4s var(--ease-fluid), border-color 0.4s var(--ease-fluid), box-shadow 0.4s var(--ease-fluid);
+  box-shadow: var(--shadow-sm);
 
   &:hover {
     border-color: var(--color-border-gold);
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-card), var(--shadow-gold);
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-card-hover), var(--shadow-gold);
   }
 
   .stat-value {
@@ -37,7 +38,7 @@
   .stat-label {
     font-size: 1.05rem;
     font-weight: 600;
-    color: #fff;
+    color: var(--color-text-primary);
     margin-bottom: 0.35rem;
   }
 

@@ -3,11 +3,18 @@ import { RouterLink } from '@angular/router';
 import { TestimonialService } from '../../core/services/testimonial.service';
 import { SeoService } from '../../core/services/seo.service';
 import { SectionHeadingComponent } from '../../shared/components/section-heading/section-heading.component';
+import { ScrollRevealDirective } from '../../shared/directives/scroll-reveal.directive';
+import { TiltDirective } from '../../shared/directives/tilt.directive';
 
 @Component({
   selector: 'app-testimonials',
   standalone: true,
-  imports: [RouterLink, SectionHeadingComponent],
+  imports: [
+    RouterLink,
+    SectionHeadingComponent,
+    ScrollRevealDirective,
+    TiltDirective
+  ],
   templateUrl: './testimonials.component.html',
   styleUrl: './testimonials.component.scss'
 })

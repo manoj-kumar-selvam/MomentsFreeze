@@ -2,7 +2,7 @@
   <!-- Service Hero -->
   <section class="service-hero">
     <div class="container">
-      <div class="breadcrumb-trail">
+      <div class="breadcrumb-trail" appScrollReveal="left" [revealDelay]="50">
         <a routerLink="/">Home</a>
         <span class="sep">/</span>
         <a routerLink="/services">Services</a>
@@ -11,7 +11,7 @@
       </div>
 
       <div class="service-hero-grid">
-        <div class="hero-text-col">
+        <div class="hero-text-col" appScrollReveal="left" [revealDelay]="120">
           <div class="badge-wrap">
             <span class="badge-gold">Specialized Capability</span>
           </div>
@@ -29,7 +29,8 @@
           </div>
           <div class="hero-cta-row">
             <a href="#service-consultation" class="btn btn-gold">
-              Inquire for Your Business →
+              Inquire for Your Business
+              <span class="btn-arrow" aria-hidden="true">→</span>
             </a>
             <a routerLink="/portfolio" class="btn btn-outline">
               See Case Studies
@@ -37,7 +38,7 @@
           </div>
         </div>
 
-        <div class="hero-image-col">
+        <div class="hero-image-col" appScrollReveal="right" [revealDelay]="180" appTilt>
           <img [src]="service.heroImage" [alt]="service.title" class="service-main-img">
         </div>
       </div>
@@ -50,12 +51,14 @@
       <app-section-heading
         badge="What You Receive"
         [title]="'Everything Included in ' + service.title"
-        subtitle="Transparent, high-standard deliverables engineered for predictable regional growth.">
+        subtitle="Transparent, high-standard deliverables engineered for predictable regional growth."
+        appScrollReveal="up"
+        [revealDelay]="100">
       </app-section-heading>
 
       <div class="grid-3">
-        @for (deliv of service.deliverables; track deliv.title) {
-          <div class="deliverable-card card-glass">
+        @for (deliv of service.deliverables; track deliv.title; let idx = $index) {
+          <div class="deliverable-card card-glass" appScrollReveal="up" [revealDelay]="(idx % 3 + 1) * 120" appTilt>
             <div class="deliv-icon">✦</div>
             <h3 class="deliv-title">{{ deliv.title }}</h3>
             <p class="deliv-desc">{{ deliv.description }}</p>
@@ -71,12 +74,14 @@
       <app-section-heading
         badge="How We Execute"
         title="Our Proven Execution Roadmap"
-        subtitle="Clear milestones from initial strategy to scale.">
+        subtitle="Clear milestones from initial strategy to scale."
+        appScrollReveal="up"
+        [revealDelay]="100">
       </app-section-heading>
 
       <div class="grid-4">
-        @for (step of service.process; track step.step) {
-          <div class="process-card card-glass">
+        @for (step of service.process; track step.step; let idx = $index) {
+          <div class="process-card card-glass" appScrollReveal="up" [revealDelay]="(idx + 1) * 120" appTilt>
             <div class="step-badge">Step 0{{ step.step }}</div>
             <h4 class="step-title">{{ step.title }}</h4>
             <p class="step-desc">{{ step.description }}</p>
@@ -88,7 +93,7 @@
 
   <!-- Service Consultation Anchor -->
   <section class="section-padding bg-surface" id="service-consultation">
-    <div class="container container-narrow">
+    <div class="container container-narrow" appScrollReveal="up" [revealDelay]="100">
       <app-section-heading
         badge="Start Today"
         [title]="'Ready to Deploy ' + service.title + '?'"

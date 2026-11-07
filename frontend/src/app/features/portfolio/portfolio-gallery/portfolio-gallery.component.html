@@ -1,11 +1,11 @@
 <section class="page-hero">
-  <div class="container text-center">
+  <div class="container text-center" appScrollReveal="up" [revealDelay]="100">
     <div class="badge-wrap">
       <span class="badge-gold">Verified Client Work</span>
     </div>
     <h1 class="page-title">
       Visual Excellence Backed by <br>
-      <span class="gold-gradient-text">Uncompromised Results</span>
+      <span class="gold-gradient-text gold-shimmer">Uncompromised Results</span>
     </h1>
     <p class="page-subtitle">
       Browse our portfolio of commercial photography, cinematic video campaigns, and revenue-generating local marketing.
@@ -16,7 +16,7 @@
 <!-- Filter Navigation -->
 <section class="section-padding bg-surface">
   <div class="container">
-    <div class="filter-bar" role="tablist" aria-label="Portfolio Industry Filters">
+    <div class="filter-bar" role="tablist" aria-label="Portfolio Industry Filters" appScrollReveal="up" [revealDelay]="150">
       @for (cat of categories; track cat) {
         <button 
           type="button" 
@@ -30,10 +30,14 @@
       }
     </div>
 
-    <!-- Gallery Grid -->
+    <!-- Gallery Grid with Staggered Entrance & 3D Tilt -->
     <div class="grid-3">
-      @for (item of filteredItems(); track item.id) {
-        <article class="gallery-card">
+      @for (item of filteredItems(); track item.id; let idx = $index) {
+        <article 
+          class="gallery-card" 
+          appScrollReveal="up" 
+          [revealDelay]="(idx % 3 + 1) * 120"
+          appTilt>
           <div class="thumb-container">
             <img [src]="item.thumbnailUrl" [alt]="item.title" class="gallery-img" loading="lazy">
             <span class="badge-industry">{{ item.industry }}</span>
@@ -101,28 +105,12 @@
           </div>
         </div>
 
-        <div class="modal-actions">
+        <div class="modal-action-row">
           <a [routerLink]="['/portfolio', modalItem.slug]" class="btn btn-gold" (click)="closeModal()">
-            Read In-Depth Case Study →
+            Read In-Depth Case Study
           </a>
-          <button type="button" class="btn btn-outline" (click)="closeModal()">
-            Close Preview
-          </button>
         </div>
       </div>
     </div>
   </div>
 }
-
-<!-- CTA Section -->
-<section class="section-padding text-center">
-  <div class="container container-narrow">
-    <h2>Want Similar Growth for Your Brand?</h2>
-    <p class="mt-2 mb-4 text-secondary">
-      Let us assess your market, brainstorm a custom creative direction, and present a clear proposal.
-    </p>
-    <a routerLink="/contact" class="btn btn-gold btn-lg">
-      Request Free Proposal →
-    </a>
-  </div>
-</section>

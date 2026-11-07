@@ -1,0 +1,30 @@
+@if (isVisible()) {
+  <div class="loader-overlay" [class.exiting]="isExiting()" aria-hidden="true">
+    <div class="loader-center-content">
+      <!-- Animated Gold Vector Logo -->
+      <div class="loader-logo-ring">
+        <svg viewBox="0 0 80 80" width="72" height="72" fill="none" class="loader-svg">
+          <circle cx="40" cy="40" r="36" stroke="url(#loaderGold)" stroke-width="2.5" class="circle-pulse"/>
+          <path d="M40 18L47 33L63 35L51 46L54 62L40 54L26 62L29 46L17 35L33 33L40 18Z" fill="url(#loaderGold)" class="star-reveal"/>
+          <defs>
+            <linearGradient id="loaderGold" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#dfba73"/>
+              <stop offset="1" stop-color="#c5a059"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- Brand Name & Gold Shimmer Tagline -->
+      <div class="loader-brand">
+        <span class="brand-title">Moments<span class="gold-accent">Freeze</span></span>
+        <span class="brand-sub">Freeze your golden moments</span>
+      </div>
+
+      <!-- Smooth Gold Progress Shimmer Line -->
+      <div class="loader-bar-wrap">
+        <div class="loader-bar"></div>
+      </div>
+    </div>
+  </div>
+}

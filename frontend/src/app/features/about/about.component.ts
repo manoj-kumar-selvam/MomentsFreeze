@@ -3,11 +3,19 @@ import { RouterLink } from '@angular/router';
 import { SeoService } from '../../core/services/seo.service';
 import { SectionHeadingComponent } from '../../shared/components/section-heading/section-heading.component';
 import { StatCounterComponent } from '../../shared/components/stat-counter/stat-counter.component';
+import { ScrollRevealDirective } from '../../shared/directives/scroll-reveal.directive';
+import { TiltDirective } from '../../shared/directives/tilt.directive';
 
 @Component({
   selector: 'app-about',
   standalone: true,
-  imports: [RouterLink, SectionHeadingComponent, StatCounterComponent],
+  imports: [
+    RouterLink,
+    SectionHeadingComponent,
+    StatCounterComponent,
+    ScrollRevealDirective,
+    TiltDirective
+  ],
   templateUrl: './about.component.html',
   styleUrl: './about.component.scss'
 })

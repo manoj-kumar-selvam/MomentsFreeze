@@ -5,19 +5,19 @@ import { PortfolioItem } from '../models/portfolio.model';
   providedIn: 'root'
 })
 export class PortfolioService {
-  private readonly storageKey = 'mf_portfolio_items';
+  private readonly storageKey = 'mf_portfolio_items_v2';
 
   private readonly initialProjects: PortfolioItem[] = [
     {
       id: 'proj-1',
       slug: 'lumina-dining-lounge',
-      title: 'Lumina Dining & Lounge',
-      client: 'Lumina Hospitality Group',
+      title: 'Sample Hospitality Story (placeholder)',
+      client: 'Sample Client (placeholder)',
       industry: 'Hospitality',
       service: 'Visual Production & Social Media',
       thumbnailUrl: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80',
       featured: true,
-      summary: 'Cinematic visual rebranding and weekend reservation acceleration for a high-end local culinary destination.',
+      summary: 'Dummy case study: a hospitality photoshoot and campaign layout. Replace with a real project.',
       challenge: 'Despite outstanding cuisine, Lumina struggled with low weekday table bookings and an outdated online presence that failed to convey their exquisite interior ambiance.',
       solution: 'We executed a multi-night cinema camera shoot capturing artisanal mixology, flame-grilled gastronomy, and the candlelit atmosphere. We launched a targeted Meta Reels campaign paired with a high-conversion table booking landing page.',
       metrics: [
@@ -35,13 +35,13 @@ export class PortfolioService {
     {
       id: 'proj-2',
       slug: 'haven-properties-luxury-realty',
-      title: 'Haven Luxury Real Estate',
-      client: 'Haven Properties',
+      title: 'Sample Property Film (placeholder)',
+      client: 'Sample Client (placeholder)',
       industry: 'Real Estate',
       service: 'Commercial Video & Google Ads',
       thumbnailUrl: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80',
       featured: true,
-      summary: 'Architectural video tours and high-intent Google PPC targeting affluent homebuyers and luxury property investors.',
+      summary: 'Dummy case study: architectural photography and a short film still. Replace with a real project.',
       challenge: 'Luxury estates over \$1.5M were lingering on the regional market due to generic real estate photography and ineffective traditional print ads.',
       solution: 'We deployed 4K drone cinematography and sunset interior walkthroughs, coupled with Google Search ads focused on luxury relocation keywords and geo-fenced executive retargeting.',
       metrics: [
@@ -59,13 +59,13 @@ export class PortfolioService {
     {
       id: 'proj-3',
       slug: 'aurora-artisan-boutique',
-      title: 'Aurora Atelier & Jewelry',
-      client: 'Aurora Handcrafted Goods',
+      title: 'Sample Retail Campaign (placeholder)',
+      client: 'Sample Client (placeholder)',
       industry: 'Retail',
       service: 'Branding, SEO & Social Ads',
       thumbnailUrl: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=1000&q=80',
       featured: true,
-      summary: 'Brand identity refresh and local SEO overhaul for a boutique jeweler, driving in-store foot traffic and custom commissions.',
+      summary: 'Dummy case study: product photography and digital marketing layout. Replace with a real project.',
       challenge: 'Aurora faced heavy competition from national chains and struggled with low brand awareness among young affluent professionals seeking bespoke engagement rings.',
       solution: 'Crafted a timeless dark & gold visual identity, shot macro jewelry photography showing artisan craftsmanship, and optimized their local Google Business profile for bespoke jewelry queries.',
       metrics: [

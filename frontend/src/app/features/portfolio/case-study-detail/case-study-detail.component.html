@@ -1,7 +1,7 @@
 @if (project) {
   <section class="case-study-hero">
     <div class="container">
-      <div class="breadcrumb-trail">
+      <div class="breadcrumb-trail" appScrollReveal="left" [revealDelay]="50">
         <a routerLink="/">Home</a>
         <span class="sep">/</span>
         <a routerLink="/portfolio">Portfolio</a>
@@ -9,7 +9,7 @@
         <span class="current">{{ project.title }}</span>
       </div>
 
-      <div class="hero-header-content">
+      <div class="hero-header-content" appScrollReveal="left" [revealDelay]="120">
         <div class="badge-row">
           <span class="badge-gold">{{ project.industry }}</span>
           <span class="date-chip">Completed {{ project.completionDate }}</span>
@@ -34,18 +34,18 @@
       </div>
 
       <!-- Hero Visual -->
-      <div class="hero-featured-image">
+      <div class="hero-featured-image" appScrollReveal="scale" [revealDelay]="200" appTilt>
         <img [src]="project.thumbnailUrl" [alt]="project.title" class="main-visual">
       </div>
     </div>
   </section>
 
   <!-- Metrics Highlight Strip -->
-  <section class="metrics-strip bg-surface">
+  <section class="metrics-strip bg-surface" appScrollReveal="up" [revealDelay]="100">
     <div class="container">
       <div class="metrics-grid">
-        @for (m of project.metrics; track m.label) {
-          <div class="metric-card">
+        @for (m of project.metrics; track m.label; let idx = $index) {
+          <div class="metric-card" appTilt>
             <div class="metric-num gold-gradient-text">{{ m.value }}</div>
             <div class="metric-title">{{ m.label }}</div>
             @if (m.note) {
@@ -61,13 +61,13 @@
   <section class="section-padding">
     <div class="container container-narrow">
       <div class="narrative-section">
-        <div class="narrative-block">
+        <div class="narrative-block card-glass" appScrollReveal="left" [revealDelay]="100">
           <span class="badge-gold">The Challenge</span>
           <h2 class="narrative-heading">Overcoming Regional Competition & Market Stagnation</h2>
           <p class="narrative-body">{{ project.challenge }}</p>
         </div>
 
-        <div class="narrative-block">
+        <div class="narrative-block card-glass" appScrollReveal="right" [revealDelay]="200">
           <span class="badge-gold">The Solution</span>
           <h2 class="narrative-heading">Cinema Production Meets Precision Performance</h2>
           <p class="narrative-body">{{ project.solution }}</p>
@@ -80,7 +80,7 @@
   @if (project.galleryUrls && project.galleryUrls.length > 0) {
     <section class="section-padding bg-surface">
       <div class="container">
-        <div class="gallery-header text-center mb-5">
+        <div class="gallery-header text-center mb-5" appScrollReveal="up" [revealDelay]="100">
           <span class="badge-gold">Production Assets</span>
           <h2 class="mt-2">Captured Moments on Location</h2>
           <p class="text-secondary max-w-600 mx-auto">
@@ -89,8 +89,8 @@
         </div>
 
         <div class="grid-2">
-          @for (photo of project.galleryUrls; track photo) {
-            <div class="gallery-frame">
+          @for (photo of project.galleryUrls; track photo; let idx = $index) {
+            <div class="gallery-frame" appScrollReveal="up" [revealDelay]="(idx + 1) * 150" appTilt>
               <img [src]="photo" [alt]="project.title + ' production asset'" class="gallery-shot" loading="lazy">
             </div>
           }
@@ -99,17 +99,13 @@
     </section>
   }
 
-  <!-- Consultation Anchor -->
-  <section class="section-padding" id="case-study-cta">
+  <!-- Case Study Consultation Form -->
+  <section class="section-padding text-center" appScrollReveal="scale" [revealDelay]="100">
     <div class="container container-narrow">
-      <div class="text-center mb-5">
-        <span class="badge-gold">Get Results Like This</span>
-        <h2 class="mt-2">Ready to Transform Your Business?</h2>
-        <p class="text-secondary max-w-600 mx-auto">
-          Contact our team today to start freezing your moments and scaling your revenue.
-        </p>
-      </div>
-
+      <h2>Transform Your Business Just Like {{ project.client }}</h2>
+      <p class="mt-2 mb-4 text-secondary">
+        We specialize in taking regional leaders and making their digital presence unforgettable. Schedule your audit below.
+      </p>
       <app-consultation-form></app-consultation-form>
     </div>
   </section>

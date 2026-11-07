@@ -1,12 +1,12 @@
 <!-- About Hero -->
 <section class="page-hero">
-  <div class="container text-center">
+  <div class="container text-center" appScrollReveal="up" [revealDelay]="100">
     <div class="badge-wrap">
       <span class="badge-gold">About Moments Freeze</span>
     </div>
     <h1 class="page-title">
       We Believe Local Businesses Deserve <br>
-      <span class="gold-gradient-text">World-Class Storytelling</span>.
+      <span class="gold-gradient-text gold-shimmer">World-Class Storytelling</span>.
     </h1>
     <p class="page-subtitle">
       Moments Freeze was founded to end the era of bland, cookie-cutter marketing for regional service providers and independent brands.
@@ -18,18 +18,18 @@
 <section class="section-padding bg-surface">
   <div class="container">
     <div class="story-grid">
-      <div class="story-image-wrap">
+      <div class="story-image-wrap" appScrollReveal="left" [revealDelay]="150" appTilt>
         <img 
           src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1000&q=80" 
           alt="Moments Freeze production crew on set" 
           class="story-img">
-        <div class="story-experience-badge">
+        <div class="story-experience-badge" aria-hidden="true">
           <span class="exp-number">7+</span>
           <span class="exp-text">Years of Creative Excellence</span>
         </div>
       </div>
 
-      <div class="story-text-col">
+      <div class="story-text-col" appScrollReveal="right" [revealDelay]="250">
         <span class="badge-gold">Our Origin</span>
         <h2 class="story-title">
           "Freeze Your Golden Moments" is more than a slogan. It’s our operational philosophy.
@@ -57,12 +57,14 @@
     <app-section-heading
       badge="Core Tenets"
       title="How We Work & What We Stand For"
-      subtitle="Our boutique commitments ensure every client relationship is personal, transparent, and wildly profitable.">
+      subtitle="Our boutique commitments ensure every client relationship is personal, transparent, and wildly profitable."
+      appScrollReveal="up"
+      [revealDelay]="100">
     </app-section-heading>
 
     <div class="grid-2">
-      @for (val of values; track val.title) {
-        <div class="value-card card-glass">
+      @for (val of values; track val.title; let idx = $index) {
+        <div class="value-card card-glass" appScrollReveal="up" [revealDelay]="(idx + 1) * 120" appTilt>
           <h3 class="value-title gold-gradient-text">{{ val.title }}</h3>
           <p class="value-desc">{{ val.desc }}</p>
         </div>
@@ -77,12 +79,14 @@
     <app-section-heading
       badge="The Agency Blueprint"
       title="Our 4-Stage Growth Methodology"
-      subtitle="From the first planning session to long-term regional market leadership.">
+      subtitle="From the first planning session to long-term regional market leadership."
+      appScrollReveal="up"
+      [revealDelay]="100">
     </app-section-heading>
 
     <div class="workflow-grid">
-      @for (wf of workflow; track wf.step) {
-        <div class="workflow-card">
+      @for (wf of workflow; track wf.step; let idx = $index) {
+        <div class="workflow-card card-glass" appScrollReveal="up" [revealDelay]="(idx + 1) * 120" appTilt>
           <div class="step-num">{{ wf.step }}</div>
           <h3 class="step-title">{{ wf.title }}</h3>
           <p class="step-desc">{{ wf.desc }}</p>
@@ -93,21 +97,22 @@
 </section>
 
 <!-- Stats Proof -->
-<section class="section-padding">
+<section class="section-padding" appScrollReveal="scale" [revealDelay]="100">
   <div class="container">
     <app-stat-counter></app-stat-counter>
   </div>
 </section>
 
 <!-- Bottom CTA -->
-<section class="section-padding-sm bg-surface text-center">
-  <div class="container">
-    <h2 class="mb-3">Ready to Elevate Your Brand's Presence?</h2>
-    <p class="mb-4 text-secondary max-w-600 mx-auto">
-      Let's schedule a call, explore your unique moments, and plan a marketing strategy that separates you from every competitor.
+<section class="section-padding bg-surface text-center" appScrollReveal="up" [revealDelay]="100">
+  <div class="container container-narrow">
+    <h2>Ready to Freeze Your Golden Moments?</h2>
+    <p class="mt-2 mb-4 text-secondary">
+      Schedule a complimentary discovery consultation and let us reveal the untapped growth opportunities for your brand.
     </p>
     <a routerLink="/contact" class="btn btn-gold btn-lg">
-      Schedule Your Consultation →
+      Schedule Discovery Audit
+      <span class="btn-arrow" aria-hidden="true">→</span>
     </a>
   </div>
 </section>

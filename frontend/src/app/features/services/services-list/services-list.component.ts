@@ -2,11 +2,17 @@ import { Component, OnInit, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ServiceDataService } from '../../../core/services/service-data.service';
 import { SeoService } from '../../../core/services/seo.service';
+import { ScrollRevealDirective } from '../../../shared/directives/scroll-reveal.directive';
+import { TiltDirective } from '../../../shared/directives/tilt.directive';
 
 @Component({
   selector: 'app-services-list',
   standalone: true,
-  imports: [RouterLink],
+  imports: [
+    RouterLink,
+    ScrollRevealDirective,
+    TiltDirective
+  ],
   templateUrl: './services-list.component.html',
   styleUrl: './services-list.component.scss'
 })

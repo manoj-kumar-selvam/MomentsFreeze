@@ -1,11 +1,17 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { SeoService } from '../../core/services/seo.service';
 import { ConsultationFormComponent } from '../../shared/components/consultation-form/consultation-form.component';
+import { ScrollRevealDirective } from '../../shared/directives/scroll-reveal.directive';
+import { TiltDirective } from '../../shared/directives/tilt.directive';
 
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [ConsultationFormComponent],
+  imports: [
+    ConsultationFormComponent,
+    ScrollRevealDirective,
+    TiltDirective
+  ],
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.scss'
 })

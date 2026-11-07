@@ -21,7 +21,7 @@ export class ConsultationFormComponent {
     name: ['', [Validators.required, Validators.minLength(2)]],
     phone: ['', [Validators.required, Validators.pattern(/^[0-9+\-\s()]{7,20}$/)]],
     email: ['', [Validators.required, Validators.email]],
-    serviceInterested: ['Social Media Management', Validators.required],
+    serviceInterested: ['Digital Marketing', Validators.required],
     message: ['', [Validators.required, Validators.minLength(10)]]
   });
 
@@ -43,7 +43,7 @@ export class ConsultationFormComponent {
         this.isSubmitting.set(false);
         this.submitSuccess.set(true);
         this.form.reset({
-          serviceInterested: 'Social Media Management'
+          serviceInterested: 'Digital Marketing'
         });
       },
       error: () => {

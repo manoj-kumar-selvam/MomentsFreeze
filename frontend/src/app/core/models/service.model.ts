@@ -23,3 +23,32 @@ export interface ServiceItem {
   targetAudience: string;
   roiHighlight: string;
 }
+
+export interface CreativeCategory {
+  id: string;
+  slug: string;
+  title: string;
+  tagline: string;
+  shortDesc: string;
+  fullDesc: string;
+  imageUrl: string;
+  targetSectionId: string;
+  highlights: string[];
+}
+
+export interface ShortFilmSample {
+  title: string;
+  client: string;
+  duration: string;
+  category: string;
+  thumbnailUrl: string;
+  description: string;
+}
+
+export interface PhotoshootStyle {
+  title: string;
+  subtitle: string;
+  description: string;
+  imageUrl: string;
+  deliverables: string[];
+}

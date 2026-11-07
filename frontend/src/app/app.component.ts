@@ -4,6 +4,8 @@ import { filter } from 'rxjs/operators';
 import { HeaderComponent } from './shared/components/header/header.component';
 import { FooterComponent } from './shared/components/footer/footer.component';
 import { WhatsAppButtonComponent } from './shared/components/whatsapp-button/whatsapp-button.component';
+import { PageLoaderComponent } from './shared/components/page-loader/page-loader.component';
+import { AmbientBackgroundComponent } from './shared/components/ambient-background/ambient-background.component';
 
 @Component({
   selector: 'app-root',
@@ -12,7 +14,9 @@ import { WhatsAppButtonComponent } from './shared/components/whatsapp-button/wha
     RouterOutlet,
     HeaderComponent,
     FooterComponent,
-    WhatsAppButtonComponent
+    WhatsAppButtonComponent,
+    PageLoaderComponent,
+    AmbientBackgroundComponent
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
