@@ -1,0 +1,153 @@
+<div class="feedback-card">
+  @if (!isSubmitted()) {
+    <div class="feedback-header">
+      <span class="feedback-badge">Client Voice & Review</span>
+      <h3 class="feedback-title">Share Your Experience</h3>
+      <p class="feedback-subtitle">
+        Your insights guide our continuous pursuit of cinematic mastery and digital growth. Tell us about your journey with Moments Freeze.
+      </p>
+    </div>
+
+    <form [formGroup]="feedbackForm" (ngSubmit)="onSubmit()" class="feedback-form" novalidate>
+      
+      <!-- Interactive 5-Star Rating -->
+      <div class="rating-group">
+        <label class="rating-label">Overall Rating</label>
+        <div class="star-rating" (mouseleave)="clearHoverRating()" role="radiogroup" aria-label="Select a rating out of 5 stars">
+          @for (star of [1, 2, 3, 4, 5]; track star) {
+            <button
+              type="button"
+              class="star-btn"
+              [class.active]="star <= (hoverRating() || selectedRating())"
+              (mouseenter)="setHoverRating(star)"
+              (click)="setRating(star)"
+              [attr.aria-label]="star + ' stars'"
+              [attr.aria-checked]="star === selectedRating()">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+              </svg>
+            </button>
+          }
+          <span class="rating-text">
+            @switch (hoverRating() || selectedRating()) {
+              @case (5) { Exceptional (5.0) }
+              @case (4) { Great Work (4.0) }
+              @case (3) { Good Experience (3.0) }
+              @case (2) { Needs Refinement (2.0) }
+              @case (1) { Unsatisfied (1.0) }
+            }
+          </span>
+        </div>
+      </div>
+
+      <!-- Two Column Inputs: Name & Company -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fb-name">Full Name <span class="required">*</span></label>
+          <input 
+            id="fb-name" 
+            type="text" 
+            formControlName="clientName" 
+            placeholder="e.g. Julian Vance"
+            [class.invalid]="feedbackForm.get('clientName')?.touched && feedbackForm.get('clientName')?.invalid"
+          />
+          @if (feedbackForm.get('clientName')?.touched && feedbackForm.get('clientName')?.invalid) {
+            <span class="error-msg">Please enter your name (min 2 characters).</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="fb-company">Company / Brand <span class="required">*</span></label>
+          <input 
+            id="fb-company" 
+            type="text" 
+            formControlName="company" 
+            placeholder="e.g. Lumina Dining & Lounge"
+            [class.invalid]="feedbackForm.get('company')?.touched && feedbackForm.get('company')?.invalid"
+          />
+          @if (feedbackForm.get('company')?.touched && feedbackForm.get('company')?.invalid) {
+            <span class="error-msg">Please enter your company or brand name.</span>
+          }
+        </div>
+      </div>
+
+      <!-- Two Column Inputs: Role & Service -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fb-role">Your Role / Title (Optional)</label>
+          <input 
+            id="fb-role" 
+            type="text" 
+            formControlName="role" 
+            placeholder="e.g. Founder, Marketing Director"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="fb-service">Service Category <span class="required">*</span></label>
+          <select id="fb-service" formControlName="serviceCategory">
+            @for (cat of serviceCategories; track cat) {
+              <option [value]="cat">{{ cat }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <!-- Feedback / Suggestions Message -->
+      <div class="form-group">
+        <label for="fb-quote">Your Feedback & Suggestions <span class="required">*</span></label>
+        <textarea 
+          id="fb-quote" 
+          rows="4" 
+          formControlName="quote" 
+          placeholder="Describe your collaboration, client results achieved, or suggestions for our creative team..."
+          [class.invalid]="feedbackForm.get('quote')?.touched && feedbackForm.get('quote')?.invalid">
+        </textarea>
+        @if (feedbackForm.get('quote')?.touched && feedbackForm.get('quote')?.invalid) {
+          <span class="error-msg">Please share at least 10 characters of feedback.</span>
+        }
+      </div>
+
+      <!-- Recommendation Checkbox -->
+      <div class="form-checkbox-group">
+        <label class="checkbox-container">
+          <input type="checkbox" formControlName="recommendation" />
+          <span class="checkmark"></span>
+          <span class="checkbox-text">I would recommend Moments Freeze to peers and local businesses seeking growth.</span>
+        </label>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="form-actions">
+        <button 
+          type="submit" 
+          class="btn btn-gold btn-submit" 
+          [disabled]="isSubmitting()">
+          @if (isSubmitting()) {
+            <span class="spinner" aria-hidden="true"></span> Submitting Review...
+          } @else {
+            Submit Feedback
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          }
+        </button>
+      </div>
+    </form>
+  } @else {
+    <!-- Success Confirmation State -->
+    <div class="feedback-success">
+      <div class="success-icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10" stroke="#b89552" stroke-width="2" fill="rgba(184, 149, 82, 0.08)"/>
+          <path d="M7 12.5L10.5 16L17 8.5" stroke="#b89552" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h3 class="success-title">Feedback Received with Gratitude</h3>
+      <p class="success-message">
+        Thank you for freezing your thoughts with us. Your review helps us elevate our visual storytelling and deliver unstoppable growth for businesses like yours.
+      </p>
+      <button type="button" class="btn btn-outline" (click)="resetForm()">
+        Submit Another Feedback
+      </button>
+    </div>
+  }
+</div>

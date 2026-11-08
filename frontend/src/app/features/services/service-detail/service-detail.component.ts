@@ -1,7 +1,8 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { CommonModule } from '@angular/common';
 import { ServiceDataService } from '../../../core/services/service-data.service';
-import { ServiceItem } from '../../../core/models/service.model';
+import { ServiceItem, CreativeCategory, ShortFilmSample, PhotoshootStyle } from '../../../core/models/service.model';
 import { SeoService } from '../../../core/services/seo.service';
 import { SectionHeadingComponent } from '../../../shared/components/section-heading/section-heading.component';
 import { ConsultationFormComponent } from '../../../shared/components/consultation-form/consultation-form.component';
@@ -12,6 +13,7 @@ import { TiltDirective } from '../../../shared/directives/tilt.directive';
   selector: 'app-service-detail',
   standalone: true,
   imports: [
+    CommonModule,
     RouterLink,
     SectionHeadingComponent,
     ConsultationFormComponent,
@@ -27,24 +29,58 @@ export class ServiceDetailComponent implements OnInit {
   private serviceData = inject(ServiceDataService);
   private seo = inject(SeoService);
 
-  service: ServiceItem | undefined;
+  category = signal<CreativeCategory | undefined>(undefined);
+  service = signal<ServiceItem | undefined>(undefined);
+  allCategories = this.serviceData.getCategories();
+
+  // Child data for creative categories
+  subServices = this.serviceData.getAllServices();
+  shortFilmSamples = this.serviceData.getShortFilmSamples();
+  photoshootStyles = this.serviceData.getPhotoshootStyles();
 
   ngOnInit(): void {
     this.route.paramMap.subscribe(params => {
       const slug = params.get('slug');
-      if (slug) {
-        this.service = this.serviceData.getServiceBySlug(slug);
-        if (!this.service) {
-          this.router.navigate(['/services']);
-          return;
-        }
-
-        this.seo.updateMeta(
-          `${this.service.title} — Moments Freeze`,
-          this.service.shortDescription,
-          this.service.heroImage
-        );
+      if (!slug) {
+        this.router.navigate(['/']);
+        return;
       }
+
+      // Check if it matches one of the 3 primary creative categories
+      const matchedCat = this.serviceData.getCategoryBySlug(slug);
+      if (matchedCat) {
+        this.category.set(matchedCat);
+        this.service.set(undefined);
+        this.seo.updateMeta(
+          `${matchedCat.title} — Moments Freeze`,
+          matchedCat.shortDesc,
+          matchedCat.imageUrl
+        );
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      // Check if it matches an individual sub-service
+      const matchedService = this.serviceData.getServiceBySlug(slug);
+      if (matchedService) {
+        this.service.set(matchedService);
+        this.category.set(undefined);
+        this.seo.updateMeta(
+          `${matchedService.title} — Moments Freeze`,
+          matchedService.shortDescription,
+          matchedService.heroImage
+        );
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      // Fallback
+      this.router.navigate(['/']);
     });
+  }
+
+  get otherCategories(): CreativeCategory[] {
+    const currentSlug = this.category()?.slug;
+    return this.allCategories.filter(c => c.slug !== currentSlug);
   }
 }

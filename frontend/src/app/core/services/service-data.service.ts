@@ -21,7 +21,39 @@ export class ServiceDataService {
       fullDesc: 'We build end-to-end customer acquisition engines for regional champions. From Google Maps dominance and targeted Meta ad funnels to high-retention lifecycle email sequences and brand identity, we engineer measurable business growth.',
       imageUrl: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
       targetSectionId: 'service-digital-marketing',
-      highlights: ['Local Map Pack Dominance', 'Google & Meta Paid Funnels', '6 Core Sub-Service Capabilities']
+      highlights: ['Local Map Pack Dominance', 'Google & Meta Paid Funnels', '6 Core Sub-Service Capabilities'],
+      clientWork: [
+        {
+          clientName: 'Lumina Dining & Lounge',
+          industry: 'Hospitality & Fine Dining',
+          projectTitle: 'Local Footfall Accelerator & Meta Ad Funnels',
+          metric: '+240%',
+          metricLabel: 'Weekend Table Reservations in 60 Days',
+          description: 'Engineered a hyper-local customer acquisition engine combining Google Business Profile domination with cinematic food reels on Instagram Ads.',
+          imageUrl: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
+          deliverables: ['Google Map Pack #1 Ranking', 'Meta Paid Acquisition Funnel', 'High-Converting Reservation Landing Page']
+        },
+        {
+          clientName: 'Haven Luxury Real Estate',
+          industry: 'Real Estate & Developments',
+          projectTitle: 'High-Intent High-Net-Worth PPC Search Campaign',
+          metric: '$14.2M',
+          metricLabel: 'Closed Property Sales in 30 Days',
+          description: 'Targeted affluent out-of-market buyers using precision Google Search Ads paired with instant lead-qualification SMS sequences.',
+          imageUrl: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
+          deliverables: ['Google Search PPC Architecture', 'Interactive Virtual Tour Landing Page', 'Automated Broker Lead Routing']
+        },
+        {
+          clientName: 'Aurora Handcrafted Goods',
+          industry: 'Luxury Retail & Jewelry',
+          projectTitle: 'E-Commerce Growth & Customer Lifecycle Automation',
+          metric: '4.8x',
+          metricLabel: 'Verified ROAS & 12,500 VIP Subscribers',
+          description: 'Elevated brand perception with prestige creative assets, segmented email automations, and targeted retargeting loops across Meta and TikTok.',
+          imageUrl: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80',
+          deliverables: ['Klaviyo Customer Retention Workflows', 'Prestige Lookbook Ads', 'High-Conversion Checkout Optimization']
+        }
+      ]
     },
     {
       id: 'cat-short-films',
@@ -32,7 +64,39 @@ export class ServiceDataService {
       fullDesc: 'Every exceptional business has moments worth freezing. Our dedicated cinema crew visits your location with 4K cameras, anamorphic lenses, studio lighting, and aerial drone rigs to craft breathtaking films that stop scrollers in their tracks and build brand prestige.',
       imageUrl: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1200&q=80',
       targetSectionId: 'service-short-films',
-      highlights: ['4K RAW Cinema Cameras & Drones', 'In-House Sound Design & Color Grade', '16:9 Cinema & 9:16 Vertical Cuts']
+      highlights: ['4K RAW Cinema Cameras & Drones', 'In-House Sound Design & Color Grade', '16:9 Cinema & 9:16 Vertical Cuts'],
+      clientWork: [
+        {
+          clientName: 'Velour Boutique Hotel & Spa',
+          industry: 'Hospitality',
+          projectTitle: 'Heritage Origin 4K Cinema Commercial',
+          metric: '480K+',
+          metricLabel: 'Organic Views & 42% Booking Surge',
+          description: 'A 2-minute visual feast capturing the morning mist, architectural symmetry, and artisan hospitality of a countryside luxury retreat.',
+          imageUrl: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80',
+          deliverables: ['4K Master Cinema Cut (16:9)', '5 Social Reel Cutdowns (9:16)', 'Custom Soundscape & Color Grade']
+        },
+        {
+          clientName: 'Artisan Chronometry Studio',
+          industry: 'Luxury Watchmaking',
+          projectTitle: 'Master Craftsman Founder Documentary',
+          metric: '500%',
+          metricLabel: 'Increase in Custom Commission Inquiries',
+          description: 'An intimate portrait of master horologists assembling tourbillon timepieces under macro cinema glass with tactile Foley sound design.',
+          imageUrl: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80',
+          deliverables: ['Macro Cinema Filming', 'Founder Story Arc & Scriptwriting', 'High-Impact Social Video Hooks']
+        },
+        {
+          clientName: 'Verdant Living Developments',
+          industry: 'Architecture & Modern Living',
+          projectTitle: 'Architectural Symphony & Sunset Drone Tour',
+          metric: '100%',
+          metricLabel: 'Phase 1 Residences Reserved Pre-Construction',
+          description: 'Sunset aerial cinematography showcasing geometric glass facades, biophilic courtyards, and community lifestyle in 60 FPS RAW.',
+          imageUrl: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80',
+          deliverables: ['Licensed 4K Drone Operations', 'FPV Fly-Through Sequences', 'Multi-Language Voiceover Masters']
+        }
+      ]
     },
     {
       id: 'cat-photoshoot',
@@ -43,7 +107,39 @@ export class ServiceDataService {
       fullDesc: 'Visual perfection engineered for conversions. We produce high-resolution commercial photography collections tailored for your website, digital ad creatives, print editorial, and social media showcase.',
       imageUrl: 'https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=1200&q=80',
       targetSectionId: 'service-photoshoot',
-      highlights: ['Commercial Product & Food', 'Architectural Spaces & Interiors', 'Executive & Editorial Portraits']
+      highlights: ['Commercial Product & Food', 'Architectural Spaces & Interiors', 'Executive & Editorial Portraits'],
+      clientWork: [
+        {
+          clientName: 'Maison Gourmet Patisserie',
+          industry: 'Artisan Culinary & Retail',
+          projectTitle: 'Signature Culinary & Packaging Still Life',
+          metric: '180+',
+          metricLabel: 'Commercial High-Res Assets Delivered',
+          description: 'Editorial food photography utilizing diffused natural daylight, marble textures, and gold cutlery to present artisanal desserts like fine art.',
+          imageUrl: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80',
+          deliverables: ['E-Commerce Hero Assets', 'Print Menu Collection', 'Social Grid Aesthetic System']
+        },
+        {
+          clientName: 'The Glass Pavilion Residence',
+          industry: 'Luxury Architecture',
+          projectTitle: 'Day-to-Twilight Architectural Portfolio',
+          metric: 'Cover Story',
+          metricLabel: 'Featured in Architectural Living Magazine',
+          description: 'Precision architectural photography capturing geometric sightlines, reflections, and ambient twilight glow across an award-winning modern residence.',
+          imageUrl: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80',
+          deliverables: ['Interior Perspective Corrections', 'Twilight Exposure Bracketing', 'Fine-Art Print Masters']
+        },
+        {
+          clientName: 'Apex Advisory Partners',
+          industry: 'Private Equity & Law',
+          projectTitle: 'Executive Leadership Studio Portrait Series',
+          metric: '100%',
+          metricLabel: 'Uniform Corporate Brand Transformation',
+          description: 'Charismatic, high-contrast black-and-white and warm color executive headshots that inspire instant trust and partner confidence.',
+          imageUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80',
+          deliverables: ['On-Site Mobile Studio Setup', 'Color & Monochrome Masters', 'LinkedIn & Press Pack Formats']
+        }
+      ]
     }
   ];
 
@@ -263,6 +359,10 @@ export class ServiceDataService {
 
   getCategories(): CreativeCategory[] {
     return this.categories;
+  }
+
+  getCategoryBySlug(slug: string): CreativeCategory | undefined {
+    return this.categories.find(c => c.slug === slug);
   }
 
   getShortFilmSamples(): ShortFilmSample[] {

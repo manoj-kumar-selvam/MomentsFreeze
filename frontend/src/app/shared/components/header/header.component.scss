@@ -265,8 +265,8 @@
       gap: 0.5rem;
 
       li {
-        opacity: 0;
-        transform: translateX(20px);
+        opacity: 1;
+        transform: none;
       }
 
       a {
@@ -274,7 +274,7 @@
         padding: 0.85rem 1rem;
         font-size: 1.05rem;
         font-weight: 500;
-        color: var(--color-text-secondary);
+        color: var(--color-text-primary);
         border-radius: var(--radius-sm);
         transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
 

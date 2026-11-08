@@ -28,8 +28,8 @@
             Claim Free Growth Consultation
             <span class="btn-arrow" aria-hidden="true">→</span>
           </a>
-          <a href="#portfolio" class="btn btn-outline btn-lg" (click)="scrollToSection('portfolio', $event)">
-            View Case Studies
+          <a href="#services" class="btn btn-outline btn-lg" (click)="scrollToSection('services', $event)">
+            Explore Services &amp; Work
           </a>
         </div>
 
@@ -71,332 +71,107 @@
                   </defs>
                 </svg>
               </div>
-              <h2 class="viewfinder-title">Moments Freeze Production</h2>
-              <p class="viewfinder-sub">Where Aesthetic Craftsmanship Meets Proven ROI Funnels</p>
+
+              <div class="viewfinder-title">Moments Freeze Cinema</div>
+              <p class="viewfinder-sub">Capturing High-Resolution Emotion for High-Growth Brands</p>
             </div>
 
             <div class="viewfinder-footer">
-              <span class="spec-item">ISO 100</span>
-              <span class="spec-item">f/1.4 PRIME</span>
-              <span class="spec-item">1/250s SHUTTER</span>
+              <span class="param">ISO 400</span>
+              <span class="param">SHUTTER 1/120</span>
+              <span class="param">F/1.8 ANAMORPHIC</span>
             </div>
           </div>
 
-          <!-- Floating Decorative Badge 1 (Top Left) -->
-          <div class="floating-badge badge-top" aria-hidden="true">
+          <!-- Floating Badges -->
+          <div class="floating-badge badge-top">
             <span class="f-icon">✦</span>
             <div class="f-text">
-              <span class="f-title">4K In-House Production</span>
-              <span class="f-sub">Cinema Cameras & Drones</span>
+              <span class="f-title">4K Cinema Grade</span>
+              <span class="f-sub">RED &amp; Sony FX Series</span>
             </div>
           </div>
 
-          <!-- Floating Decorative Badge 2 (Bottom Right) -->
-          <div class="floating-badge badge-bottom" aria-hidden="true">
-            <span class="f-icon-roi">📈</span>
+          <div class="floating-badge badge-bottom">
+            <span class="f-icon f-icon-roi">📈</span>
             <div class="f-text">
-              <span class="f-title">+240% Average Client ROI</span>
-              <span class="f-sub">Verified Footfall & Bookings</span>
+              <span class="f-title">+240% Average Footfall</span>
+              <span class="f-sub">Local Market Domination</span>
             </div>
           </div>
         </div>
       </div>
-
     </div>
   </div>
 </section>
 
 <!-- ==========================================================================
-     SECTION 2: HORIZONTAL SERVICE SHOWCASE (GEMINI.md Section 9)
-     Streaming / Catalogue Interface Showcase for the 3 Core Creative Categories
+     SECTION 2: UNIFIED SERVICES & WORK (MERGED SHOWCASE + HORIZONTAL CAROUSEL)
      ========================================================================== -->
-<section id="service-showcase" class="section-padding bg-surface showcase-section">
+<section id="services" class="section-padding bg-surface">
   <div class="container">
     <app-section-heading
-      badge="Core Creative Pillars"
-      title="Three Disciplines. One Singular Standard of Excellence."
-      subtitle="Explore our three specialized agency offerings. Select any pillar to view detailed deliverables, processes, and sample work."
+      badge="Capabilities &amp; Portfolio"
+      title="Three Creative Pillars of Unstoppable Growth"
+      subtitle="We unify cinema-grade production with aggressive revenue acquisition. Click any pillar to explore dedicated services and client results."
       appScrollReveal="up"
       [revealDelay]="100">
     </app-section-heading>
 
-    <!-- Horizontal Streaming-Inspired Catalogue Showcase -->
-    <div class="showcase-catalogue-row">
-      @for (cat of categories; track cat.id; let idx = $index) {
-        <div 
-          class="catalogue-card card-glass" 
-          appScrollReveal="up" 
-          [revealDelay]="(idx + 1) * 140"
-          appTilt
-          (click)="scrollToSection(cat.targetSectionId, $event)"
-          tabindex="0"
-          (keydown.enter)="scrollToSection(cat.targetSectionId, $event)"
-          [attr.aria-label]="'Navigate to ' + cat.title + ' details'">
-          
-          <div class="card-media-wrap">
-            <img [src]="cat.imageUrl" [alt]="cat.title" class="catalogue-img zoom-img" loading="lazy">
-            <div class="category-index-badge">0{{ idx + 1 }}</div>
-            <div class="category-overlay-sheen"></div>
-          </div>
-
-          <div class="card-info">
-            <span class="pillar-label">Creative Pillar 0{{ idx + 1 }}</span>
-            <h3 class="pillar-title">{{ cat.title }}</h3>
-            <p class="pillar-tagline">{{ cat.tagline }}</p>
-            <p class="pillar-desc">{{ cat.shortDesc }}</p>
-
-            <ul class="pillar-highlights-list">
-              @for (h of cat.highlights; track h) {
-                <li>
-                  <span class="bullet-star">✦</span> {{ h }}
-                </li>
-              }
-            </ul>
-
-            <div class="pillar-action-link">
-              <span>Explore {{ cat.title }} Details</span>
-              <span class="arrow">↓</span>
-            </div>
-          </div>
-        </div>
-      }
-    </div>
-  </div>
-</section>
-
-<!-- ==========================================================================
-     SECTION 3: ABOUT AGENCY (GEMINI.md Main Sections & About)
-     ========================================================================== -->
-<section id="about" class="section-padding">
-  <div class="container">
-    <div class="story-grid">
-      <div class="story-image-wrap" appScrollReveal="left" [revealDelay]="120" appTilt>
-        <img 
-          src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1000&q=80" 
-          alt="Moments Freeze production crew on set" 
-          class="story-img">
-        <div class="story-experience-badge" aria-hidden="true">
-          <span class="exp-number">7+</span>
-          <span class="exp-text">Years of Creative Excellence</span>
-        </div>
-      </div>
-
-      <div class="story-text-col" appScrollReveal="right" [revealDelay]="200">
-        <div class="badge-wrap">
-          <span class="badge-gold">Our Philosophy</span>
-        </div>
-        <h2 class="story-title">
-          "Freeze Your Golden Moments" is more than a tagline. It’s our operational standard.
-        </h2>
-        <p>
-          Every exceptional business has moments worth freezing—the artisan placing the final touch on handcrafted jewelry, the chef flaming a skillet in a bustling dining room, or a broker handing over keys to a dream estate.
-        </p>
-        <p>
-          Too often, regional businesses are let down by digital agencies that slap together generic stock photos and boost posts with no strategy. Moments Freeze was created to provide a complete antidote: cinema-grade craftsmanship combined with aggressive local customer acquisition.
-        </p>
-        <div class="quote-card">
-          <p class="quote">
-            "When local businesses look as polished as global luxury brands, customers stop price-shopping and start lining up."
-          </p>
-          <span class="quote-author">— The Founding Team, Moments Freeze</span>
-        </div>
-      </div>
+    <!-- Mobile Swipe Guidance Notice -->
+    <div class="mobile-swipe-hint">
+      <span class="hint-icon">⟵</span>
+      <span>Swipe left &amp; right to explore pillars</span>
+      <span class="hint-icon">⟶</span>
     </div>
 
-    <!-- Agency Values / Core Tenets -->
-    <div class="about-values-wrap">
-      <app-section-heading
-        badge="Core Tenets"
-        title="The Principles That Drive Our Partnerships"
-        subtitle="Our boutique commitments ensure every client relationship is personal, transparent, and wildly profitable."
-        appScrollReveal="up"
-        [revealDelay]="100">
-      </app-section-heading>
-
-      <div class="grid-2">
-        @for (val of agencyValues; track val.title; let idx = $index) {
-          <div class="value-card card-glass" appScrollReveal="up" [revealDelay]="(idx + 1) * 120" appTilt>
-            <h3 class="value-title gold-gradient-text">{{ val.title }}</h3>
-            <p class="value-desc">{{ val.desc }}</p>
-          </div>
-        }
-      </div>
-    </div>
-
-    <!-- Proven Numbers & Stats -->
-    <div class="about-stats-wrap" appScrollReveal="scale" [revealDelay]="100">
-      <app-stat-counter></app-stat-counter>
-    </div>
-  </div>
-</section>
-
-<!-- ==========================================================================
-     SECTION 4: DETAILED SERVICE SECTIONS (GEMINI.md Sections 8 & 9)
-     Three clearly identifiable sections on the same page:
-     4.1 #service-digital-marketing (Overview + 6 Sub-services)
-     4.2 #service-short-films (Cinema Offering, Process & Sample Work)
-     4.3 #service-photoshoot (Photography Offering, Styles & Sample Work)
-     ========================================================================== -->
-<section id="services" class="detailed-services-container">
-  
-  <!-- 4.1 Digital Marketing Detailed Section -->
-  <div id="service-digital-marketing" class="section-padding bg-surface service-pillar-block">
-    <div class="container">
-      <div class="pillar-header-row" appScrollReveal="up" [revealDelay]="100">
-        <span class="badge-gold">Service Pillar 01</span>
-        <h2 class="pillar-section-heading">Digital Marketing</h2>
-        <p class="pillar-section-subtitle">
-          End-to-end customer acquisition engineered for regional businesses. We preserve the agency’s six specialized core capabilities nested below:
-        </p>
-      </div>
-
-      <!-- The 6 Nested Sub-Services -->
-      <div class="grid-3 sub-services-grid">
-        @for (sub of subServices; track sub.id; let idx = $index) {
-          <article class="sub-service-card card-glass" appScrollReveal="up" [revealDelay]="(idx % 3 + 1) * 120" appTilt>
-            <div class="sub-icon-box">
-              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path [attr.d]="sub.iconSvg" />
-              </svg>
-            </div>
-            <h3 class="sub-title">{{ sub.title }}</h3>
-            <p class="sub-excerpt">{{ sub.shortDescription }}</p>
+    <!-- Horizontal Carousel Container -->
+    <div class="carousel-wrapper">
+      <div 
+        id="pillar-carousel-track" 
+        class="showcase-catalogue-row"
+        (scroll)="onCarouselScroll($event)">
+        
+        @for (category of categories; track category.id; let idx = $index) {
+          <div 
+            class="catalogue-card" 
+            appScrollReveal="up" 
+            [revealDelay]="(idx + 1) * 120"
+            appTilt>
             
-            <div class="sub-impact-pill">
-              <span class="impact-lbl">Target ROI:</span> {{ sub.roiHighlight }}
+            <!-- Card Image Media -->
+            <div class="card-media-wrap">
+              <img [src]="category.imageUrl" [alt]="category.title" class="zoom-img" loading="lazy" />
+              <div class="card-gradient-overlay" aria-hidden="true"></div>
+              <span class="pillar-number">0{{ idx + 1 }}</span>
+              <span class="category-pill">{{ category.title }}</span>
             </div>
 
-            <div class="sub-deliverables-mini">
-              <span class="mini-header">Key Outputs:</span>
-              <ul>
-                @for (deliv of sub.deliverables.slice(0, 3); track deliv.title) {
-                  <li>✦ {{ deliv.title }}</li>
+            <!-- Card Content -->
+            <div class="card-body">
+              <div class="card-header-row">
+                <span class="pillar-label">Creative Pillar 0{{ idx + 1 }}</span>
+              </div>
+
+              <h3 class="pillar-title">{{ category.title }}</h3>
+              <p class="pillar-tagline">{{ category.tagline }}</p>
+              <p class="pillar-desc">{{ category.shortDesc }}</p>
+
+              <!-- Capability Highlights -->
+              <div class="pillar-highlights">
+                @for (item of category.highlights; track item) {
+                  <div class="highlight-item">
+                    <span class="bullet">✦</span>
+                    <span class="text">{{ item }}</span>
+                  </div>
                 }
-              </ul>
-            </div>
-
-            <div class="sub-card-footer">
-              <a href="#contact" class="btn btn-outline btn-sm" (click)="scrollToSection('contact', $event)">
-                Inquire About {{ sub.title.split(' ')[0] }} →
-              </a>
-            </div>
-          </article>
-        }
-      </div>
-
-      <div class="pillar-cta-row" appScrollReveal="up" [revealDelay]="150">
-        <a href="#contact" class="btn btn-gold btn-lg" (click)="scrollToSection('contact', $event)">
-          Schedule a Digital Marketing Growth Audit
-          <span class="btn-arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- 4.2 Short Films Detailed Section -->
-  <div id="service-short-films" class="section-padding service-pillar-block">
-    <div class="container">
-      <div class="pillar-header-row text-center" appScrollReveal="up" [revealDelay]="100">
-        <span class="badge-gold">Service Pillar 02</span>
-        <h2 class="pillar-section-heading">Short Films & Commercial Cinema</h2>
-        <p class="pillar-section-subtitle max-w-700 mx-auto">
-          We produce breathtaking 4K brand commercials, cinematic founder mini-documentaries, and high-tempo social reels tailored to stop scrollers and build unshakeable brand prestige.
-        </p>
-      </div>
-
-      <!-- Cinema Process Grid -->
-      <div class="cinema-methodology-row">
-        <div class="process-step-chip" appScrollReveal="up" [revealDelay]="80">
-          <span class="step-num">01</span>
-          <h4>Concept & Script</h4>
-          <p>Narrative treatment, moodboards & shot planning.</p>
-        </div>
-        <div class="process-step-chip" appScrollReveal="up" [revealDelay]="160">
-          <span class="step-num">02</span>
-          <h4>On-Site 4K Shoot</h4>
-          <p>Cinema cameras, anamorphic glass, drones & lighting.</p>
-        </div>
-        <div class="process-step-chip" appScrollReveal="up" [revealDelay]="240">
-          <span class="step-num">03</span>
-          <h4>Post & Color Grade</h4>
-          <p>Davinci Resolve color grade, sound design & pacing.</p>
-        </div>
-        <div class="process-step-chip" appScrollReveal="up" [revealDelay]="320">
-          <span class="step-num">04</span>
-          <h4>Ad & Web Deployment</h4>
-          <p>16:9 widescreen cinema & 9:16 vertical short cuts.</p>
-        </div>
-      </div>
-
-      <!-- Sample Short Film Works -->
-      <h3 class="sample-work-heading" appScrollReveal="up" [revealDelay]="100">Featured Short Film Productions</h3>
-      <div class="grid-3 sample-work-grid">
-        @for (film of shortFilms; track film.title; let idx = $index) {
-          <div class="short-film-card card-glass" appScrollReveal="up" [revealDelay]="(idx + 1) * 140" appTilt>
-            <div class="film-thumb-wrap">
-              <img [src]="film.thumbnailUrl" [alt]="film.title" class="film-thumb zoom-img" loading="lazy">
-              <span class="duration-badge">{{ film.duration }}</span>
-              <span class="category-badge">{{ film.category }}</span>
-              <div class="play-overlay-pill">
-                <span class="play-triangle">▶</span>
-              </div>
-            </div>
-            <div class="film-content">
-              <h4 class="film-title">{{ film.title }}</h4>
-              <p class="film-client">Client: {{ film.client }}</p>
-              <p class="film-desc">{{ film.description }}</p>
-              <a href="#contact" class="film-action-link" (click)="scrollToSection('contact', $event)">
-                Inquire for Similar Production →
-              </a>
-            </div>
-          </div>
-        }
-      </div>
-
-      <div class="pillar-cta-row" appScrollReveal="up" [revealDelay]="150">
-        <a href="#contact" class="btn btn-gold btn-lg" (click)="scrollToSection('contact', $event)">
-          Commission a Short Film Production
-          <span class="btn-arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- 4.3 Photoshoot Detailed Section -->
-  <div id="service-photoshoot" class="section-padding bg-surface service-pillar-block">
-    <div class="container">
-      <div class="pillar-header-row text-center" appScrollReveal="up" [revealDelay]="100">
-        <span class="badge-gold">Service Pillar 03</span>
-        <h2 class="pillar-section-heading">Commercial Photoshoot</h2>
-        <p class="pillar-section-subtitle max-w-700 mx-auto">
-          From tabletop luxury product captures to sweeping architectural interiors and executive portraiture, we deliver magazine-grade imagery engineered to elevate perceived brand value.
-        </p>
-      </div>
-
-      <!-- Photography Styles / Packages Grid -->
-      <div class="grid-2 photoshoot-packages-grid">
-        @for (pkg of photoshootStyles; track pkg.title; let idx = $index) {
-          <div class="photoshoot-package-card card-glass" appScrollReveal="up" [revealDelay]="(idx + 1) * 140" appTilt>
-            <div class="pkg-image-col">
-              <img [src]="pkg.imageUrl" [alt]="pkg.title" class="pkg-img zoom-img" loading="lazy">
-            </div>
-            <div class="pkg-content-col">
-              <h4 class="pkg-title">{{ pkg.title }}</h4>
-              <p class="pkg-sub">{{ pkg.subtitle }}</p>
-              <p class="pkg-desc">{{ pkg.description }}</p>
-
-              <div class="pkg-deliverables">
-                <span class="deliv-lbl">Package Includes:</span>
-                <ul>
-                  @for (item of pkg.deliverables; track item) {
-                    <li>✦ {{ item }}</li>
-                  }
-                </ul>
               </div>
 
-              <div class="pkg-action">
-                <a href="#contact" class="btn btn-outline btn-sm" (click)="scrollToSection('contact', $event)">
-                  Book This Style →
+              <!-- Dedicated Page Navigation Link -->
+              <div class="pillar-card-actions">
+                <a [routerLink]="['/services', category.slug]" class="btn btn-gold btn-pillar">
+                  Explore {{ category.title }} &amp; Work
+                  <span class="arrow" aria-hidden="true">→</span>
                 </a>
               </div>
             </div>
@@ -404,266 +179,243 @@
         }
       </div>
 
-      <div class="pillar-cta-row" appScrollReveal="up" [revealDelay]="150">
-        <a href="#contact" class="btn btn-gold btn-lg" (click)="scrollToSection('contact', $event)">
-          Schedule Your Commercial Photoshoot
-          <span class="btn-arrow" aria-hidden="true">→</span>
-        </a>
+      <!-- Carousel Navigation Controls (Arrows & Pagination Dots) -->
+      <div class="carousel-controls">
+        <button 
+          type="button" 
+          class="carousel-nav-btn prev" 
+          (click)="prevSlide()" 
+          aria-label="Previous service pillar">
+          ‹
+        </button>
+        
+        <div class="carousel-dots" role="tablist" aria-label="Creative Pillars Pagination">
+          @for (category of categories; track category.id; let idx = $index) {
+            <button
+              type="button"
+              class="dot-btn"
+              [class.active]="activeSlideIndex() === idx"
+              (click)="scrollToSlide(idx)"
+              [attr.aria-label]="'Go to ' + category.title">
+            </button>
+          }
+        </div>
+
+        <button 
+          type="button" 
+          class="carousel-nav-btn next" 
+          (click)="nextSlide()" 
+          aria-label="Next service pillar">
+          ›
+        </button>
       </div>
     </div>
-  </div>
 
+    <!-- ======================================================================
+         CURATED CLIENT WORK / PORTFOLIO WITH INDUSTRY FILTERS
+         ====================================================================== -->
+    <div class="portfolio-integrated-wrap">
+      <div class="portfolio-subheading">
+        <span class="sub-badge">Featured Case Studies</span>
+        <h3 class="sub-title">Proven Local Results Across Industries</h3>
+        <p class="sub-desc">
+          Filter our work by industry to inspect the visual craft, lead generation funnels, and verified revenue growth.
+        </p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="filter-bar" role="tablist" aria-label="Portfolio Categories">
+        @for (cat of categoriesFilter; track cat) {
+          <button
+            type="button"
+            class="filter-btn"
+            [class.active]="activeCategory() === cat"
+            (click)="setCategory(cat)"
+            role="tab"
+            [attr.aria-selected]="activeCategory() === cat">
+            {{ cat }}
+          </button>
+        }
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="portfolio-grid">
+        @for (item of filteredPortfolio(); track item.id; let idx = $index) {
+          <article 
+            class="portfolio-card"
+            appScrollReveal="up"
+            [revealDelay]="(idx % 3 + 1) * 100"
+            (click)="openModal(item, $event)"
+            appTilt>
+            <div class="portfolio-image-wrap">
+              <img [src]="item.thumbnailUrl" [alt]="item.title" class="portfolio-img zoom-img" loading="lazy">
+              <div class="portfolio-overlay">
+                <span class="view-btn">Inspect Case Study ↗</span>
+              </div>
+              <span class="category-badge">{{ item.industry }}</span>
+            </div>
+
+            <div class="portfolio-info">
+              <div class="client-meta">
+                <span class="client-name">{{ item.client }}</span>
+                @if (item.metrics.length > 0) {
+                  <span class="roi-metric">{{ item.metrics[0].value }} {{ item.metrics[0].label }}</span>
+                }
+              </div>
+              <h4 class="project-title">{{ item.title }}</h4>
+              <p class="project-desc">{{ item.summary }}</p>
+              <div class="deliverable-tags">
+                <span class="tag">#{{ item.service }}</span>
+                <span class="tag">#{{ item.industry }}</span>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+
+  </div>
 </section>
 
 <!-- ==========================================================================
-     SECTION 5: PORTFOLIO & CASE STUDIES (GEMINI.md Main Sections)
+     SECTION 3: ABOUT US (AGENCY IDENTITY, PHILOSOPHY & WORKFLOW)
      ========================================================================== -->
-<section id="portfolio" class="section-padding">
+<section id="about" class="section-padding">
   <div class="container">
     <app-section-heading
-      badge="Verified Client Work"
-      title="Visual Excellence Backed by Uncompromised Results"
-      subtitle="Browse our curated showcase of commercial photography, cinematic video campaigns, and revenue-generating local marketing."
+      badge="About Moments Freeze"
+      title="Boutique Cinema Craft Meets Relentless Local Growth"
+      subtitle="We are an elite collective of cinematographers, growth architects, and brand designers dedicated to turning local businesses into regional icons."
       appScrollReveal="up"
       [revealDelay]="100">
     </app-section-heading>
 
-    <!-- Industry Filter Bar -->
-    <div class="filter-bar" role="tablist" aria-label="Portfolio Industry Filters" appScrollReveal="up" [revealDelay]="150">
-      @for (cat of categoriesFilter; track cat) {
-        <button 
-          type="button" 
-          role="tab"
-          class="filter-pill" 
-          [class.active]="activeCategory() === cat"
-          [attr.aria-selected]="activeCategory() === cat"
-          (click)="setCategory(cat)">
-          {{ cat }}
-        </button>
-      }
+    <!-- Narrative & Values Grid -->
+    <div class="about-grid">
+      <div class="about-narrative" appScrollReveal="left" [revealDelay]="150">
+        <h3 class="narrative-heading">
+          Why "Moments Freeze"?
+        </h3>
+        <p class="narrative-lead">
+          Every flourishing business has moments that define its soul—the precision of an artisan chef, the evening twilight over a luxury estate, the quiet confidence of an expert founder.
+        </p>
+        <p class="narrative-body">
+          Most marketing agencies treat content as disposable filler. At Moments Freeze, we freeze those authentic golden moments with cinema-grade cameras, and engineer high-converting paid funnels that bring high-value customers straight to your doorstep.
+        </p>
+        
+        <div class="narrative-stats">
+          <app-stat-counter></app-stat-counter>
+        </div>
+      </div>
+
+      <div class="about-values" appScrollReveal="right" [revealDelay]="200">
+        <div class="values-grid">
+          @for (val of agencyValues; track val.title; let idx = $index) {
+            <div class="value-card" appTilt>
+              <div class="val-header">
+                <span class="val-index">0{{ idx + 1 }}</span>
+                <h4 class="val-title">{{ val.title }}</h4>
+              </div>
+              <p class="val-desc">{{ val.desc }}</p>
+            </div>
+          }
+        </div>
+      </div>
     </div>
 
-    <!-- Gallery Grid with Staggered Entrance & 3D Tilt -->
-    <div class="grid-3 portfolio-grid">
-      @for (item of filteredPortfolio(); track item.id; let idx = $index) {
-        <article 
-          class="gallery-card card-glass" 
-          appScrollReveal="up" 
-          [revealDelay]="(idx % 3 + 1) * 120"
-          appTilt>
-          <div class="thumb-container">
-            <img [src]="item.thumbnailUrl" [alt]="item.title" class="gallery-img zoom-img" loading="lazy">
-            <span class="badge-industry">{{ item.industry }}</span>
-            <div class="overlay-actions">
-              <button type="button" class="btn-action-preview" (click)="openModal(item, $event)" aria-label="Quick Preview">
-                🔍 Quick View
-              </button>
-              <a href="#contact" class="btn-action-detail" (click)="scrollToSection('contact', $event)">
-                Inquire Similar →
-              </a>
-            </div>
-          </div>
+    <!-- 4-Step Agency Workflow -->
+    <div class="workflow-wrap" appScrollReveal="up" [revealDelay]="200">
+      <div class="workflow-header">
+        <span class="badge-gold">How We Collaborate</span>
+        <h3 class="workflow-title">Our End-to-End Production &amp; Scale Blueprint</h3>
+      </div>
 
-          <div class="card-body">
-            <span class="service-tag">{{ item.service }}</span>
-            <h3 class="card-title">{{ item.title }}</h3>
-            <p class="client-name">Client: {{ item.client }}</p>
-            <p class="card-summary">{{ item.summary }}</p>
-
-            <div class="metrics-preview">
-              @for (m of item.metrics.slice(0, 2); track m.label) {
-                <div class="metric-chip">
-                  <span class="m-val">{{ m.value }}</span>
-                  <span class="m-lbl">{{ m.label }}</span>
-                </div>
-              }
-            </div>
+      <div class="workflow-grid">
+        @for (stage of workflowStages; track stage.step) {
+          <div class="workflow-card" appTilt>
+            <div class="stage-step">{{ stage.step }}</div>
+            <h4 class="stage-title">{{ stage.title }}</h4>
+            <p class="stage-desc">{{ stage.desc }}</p>
           </div>
-        </article>
-      }
+        }
+      </div>
     </div>
   </div>
 </section>
 
-<!-- Lightbox Modal for Quick Preview -->
+<!-- ==========================================================================
+     SECTION 4: CLIENT FEEDBACK (INTERACTIVE SUBMISSION FORM)
+     ========================================================================== -->
+<section id="feedback" class="section-padding bg-surface">
+  <div class="container">
+    <app-section-heading
+      badge="Client Voice &amp; Reviews"
+      title="Freeze Your Experience With Moments Freeze"
+      subtitle="We measure our success by the enduring partnerships we build and the measurable business growth we generate. Submit your feedback below."
+      appScrollReveal="up"
+      [revealDelay]="100">
+    </app-section-heading>
+
+    <div appScrollReveal="up" [revealDelay]="150">
+      <app-feedback-form></app-feedback-form>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     SECTION 5: CONTACT & VIP GROWTH AUDIT
+     ========================================================================== -->
+<section id="contact" class="section-padding">
+  <div class="container container-narrow" appScrollReveal="up" [revealDelay]="100">
+    <app-section-heading
+      badge="Let's Build Unstoppable Growth"
+      title="Request Your Private Growth Audit"
+      subtitle="Complete the form below. Within 24 business hours, our directors will analyze your local presence, review your competitors, and deliver a tailored strategy roadmap.">
+    </app-section-heading>
+
+    <div class="contact-form-wrapper" appTilt>
+      <app-consultation-form></app-consultation-form>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     PORTFOLIO ITEM LIGHTBOX MODAL
+     ========================================================================== -->
 @if (activeModalItem(); as modalItem) {
-  <div class="modal-backdrop" (click)="closeModal()" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-content" (click)="$event.stopPropagation()">
-      <button type="button" class="modal-close-btn" (click)="closeModal()" aria-label="Close dialog">&times;</button>
-      
-      <div class="modal-media-wrap">
-        <img [src]="modalItem.thumbnailUrl" [alt]="modalItem.title" class="modal-img">
+  <div class="portfolio-modal-backdrop" (click)="closeModal()" aria-hidden="true"></div>
+  <div class="portfolio-modal-dialog" role="dialog" aria-modal="true" [attr.aria-label]="modalItem.title">
+    <button type="button" class="modal-close-btn" (click)="closeModal()" aria-label="Close modal">&times;</button>
+    <div class="modal-grid">
+      <div class="modal-media">
+        <img [src]="modalItem.thumbnailUrl" [alt]="modalItem.title" class="modal-img" />
       </div>
+      <div class="modal-content">
+        <div class="modal-meta-row">
+          <span class="modal-client">{{ modalItem.client }}</span>
+          <span class="modal-ind">{{ modalItem.industry }}</span>
+        </div>
+        <h3 class="modal-title">{{ modalItem.title }}</h3>
+        <p class="modal-desc">{{ modalItem.summary }}</p>
 
-      <div class="modal-details">
-        <span class="badge-gold">{{ modalItem.industry }}</span>
-        <h2 id="modal-title" class="modal-title">{{ modalItem.title }}</h2>
-        <p class="modal-client"><strong>Client:</strong> {{ modalItem.client }} | <strong>Service:</strong> {{ modalItem.service }}</p>
-        
-        <p class="modal-summary">{{ modalItem.summary }}</p>
-
-        <div class="modal-metrics-box">
-          <h4 class="metrics-title">Verified Growth Metrics:</h4>
-          <div class="metrics-grid">
-            @for (m of modalItem.metrics; track m.label) {
-              <div class="m-box">
-                <div class="m-number gold-gradient-text">{{ m.value }}</div>
-                <div class="m-name">{{ m.label }}</div>
-                @if (m.note) {
-                  <div class="m-note">{{ m.note }}</div>
-                }
-              </div>
-            }
+        @if (modalItem.metrics.length > 0) {
+          <div class="modal-roi-box">
+            <span class="roi-label">Verified Client Outcome:</span>
+            <span class="roi-val gold-gradient-text">{{ modalItem.metrics[0].value }} {{ modalItem.metrics[0].label }}</span>
           </div>
+        }
+
+        <div class="modal-deliv-block">
+          <h4 class="deliv-title">Strategic Solution:</h4>
+          <p class="modal-desc">{{ modalItem.solution }}</p>
         </div>
 
-        <div class="modal-action-row">
-          <a href="#contact" class="btn btn-gold" (click)="closeModal(); scrollToSection('contact', $event)">
-            Inquire for Your Business
+        <div class="modal-cta-row">
+          <a href="#contact" class="btn btn-gold w-100" (click)="closeModal(); scrollToSection('contact')">
+            Book a Campaign Like This →
           </a>
         </div>
       </div>
     </div>
   </div>
 }
-
-<!-- ==========================================================================
-     SECTION 6: TESTIMONIALS & REVIEWS (GEMINI.md Main Sections)
-     ========================================================================== -->
-<section id="testimonials" class="section-padding bg-surface">
-  <div class="container">
-    <app-section-heading
-      badge="Client Endorsements"
-      title="Stories of Transformation & Unfiltered Feedback"
-      subtitle="Hear what founders, managing partners, and clinic directors say about working with Moments Freeze."
-      appScrollReveal="up"
-      [revealDelay]="100">
-    </app-section-heading>
-
-    <!-- Video Review Highlights -->
-    <div class="grid-2 video-reviews-grid">
-      @for (video of videoStories; track video.title; let idx = $index) {
-        <div class="video-story-card card-glass" appScrollReveal="up" [revealDelay]="(idx + 1) * 150" appTilt>
-          <div class="video-thumb-wrap">
-            <img [src]="video.thumbnail" [alt]="video.title" class="video-thumb zoom-img" loading="lazy">
-            <div class="play-btn-circle" aria-hidden="true">
-              <span class="play-icon">▶</span>
-            </div>
-            <span class="video-duration">{{ video.duration }}</span>
-          </div>
-          <div class="video-info">
-            <h3 class="video-title">{{ video.title }}</h3>
-            <p class="video-client">{{ video.client }}</p>
-          </div>
-        </div>
-      }
-    </div>
-
-    <!-- Written Reviews Grid -->
-    <div class="grid-3 written-reviews-grid">
-      @for (test of testimonials(); track test.id; let idx = $index) {
-        <div class="testimonial-card card-glass" appScrollReveal="up" [revealDelay]="(idx % 3 + 1) * 120" appTilt>
-          <div class="stars" aria-label="5 out of 5 stars">
-            ★★★★★
-          </div>
-          <blockquote class="quote-text">
-            "{{ test.quote }}"
-          </blockquote>
-          <div class="author-info">
-            <img [src]="test.avatarUrl" [alt]="test.clientName" class="author-avatar" loading="lazy">
-            <div class="author-meta">
-              <div class="author-name">{{ test.clientName }}</div>
-              <div class="author-role">{{ test.role }}, {{ test.company }}</div>
-              <div class="author-industry">{{ test.industry }}</div>
-            </div>
-          </div>
-        </div>
-      }
-    </div>
-  </div>
-</section>
-
-<!-- ==========================================================================
-     SECTION 7: CONTACT & ENQUIRY (GEMINI.md Main Sections)
-     ========================================================================== -->
-<section id="contact" class="section-padding">
-  <div class="container">
-    <app-section-heading
-      badge="Let's Connect"
-      title="Start Freezing Your Golden Moments"
-      subtitle="Schedule a complimentary 30-minute growth audit. We'll examine your current creative assets and show you exact opportunities to grow."
-      appScrollReveal="up"
-      [revealDelay]="100">
-    </app-section-heading>
-
-    <div class="contact-grid">
-      <!-- Left Column: Studio & Communication Channels -->
-      <div class="contact-info-col" appScrollReveal="left" [revealDelay]="150">
-        <h3 class="info-title">Studio & Communication</h3>
-        <p class="info-desc">
-          We pride ourselves on direct, transparent communication. Reach out directly or drop by our studio by appointment.
-        </p>
-
-        <div class="channels-list">
-          <!-- WhatsApp Priority Box -->
-          <a 
-            href="https://wa.me/15551234567?text=Hi%20Moments%20Freeze,%20I'd%20like%20to%20inquire%20about%20your%20services" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            class="channel-box whatsapp-box"
-            appTilt>
-            <div class="channel-icon-wrap green">
-              💬
-            </div>
-            <div class="channel-content">
-              <span class="channel-label">Direct WhatsApp Chat</span>
-              <span class="channel-val">Instant Response on Mobile</span>
-              <span class="channel-hint">Preferred for fast questions & shoot dates</span>
-            </div>
-          </a>
-
-          <!-- Phone -->
-          <div class="channel-box" appTilt>
-            <div class="channel-icon-wrap gold">
-              📞
-            </div>
-            <div class="channel-content">
-              <span class="channel-label">Telephone</span>
-              <a href="tel:+15551234567" class="channel-val">+1 (555) 123-4567</a>
-              <span class="channel-hint">Mon – Fri: 9:00 AM – 6:00 PM</span>
-            </div>
-          </div>
-
-          <!-- Email -->
-          <div class="channel-box" appTilt>
-            <div class="channel-icon-wrap gold">
-              ✉️
-            </div>
-            <div class="channel-content">
-              <span class="channel-label">Email Inquiries</span>
-              <a href="mailto:hello@momentsfreeze.com" class="channel-val">hello&#64;momentsfreeze.com</a>
-              <span class="channel-hint">We respond within 24 business hours</span>
-            </div>
-          </div>
-
-          <!-- Studio Location -->
-          <div class="channel-box" appTilt>
-            <div class="channel-icon-wrap gold">
-              📍
-            </div>
-            <div class="channel-content">
-              <span class="channel-label">Creative Studio</span>
-              <span class="channel-val">Suite 400, Creative District</span>
-              <span class="channel-hint">Metro Center • Available by Appointment</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Right Column: Consultation Enquiry Form -->
-      <div class="contact-form-col" appScrollReveal="right" [revealDelay]="200">
-        <app-consultation-form></app-consultation-form>
-      </div>
-    </div>
-  </div>
-</section>

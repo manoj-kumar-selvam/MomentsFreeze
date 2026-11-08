@@ -24,6 +24,17 @@ export interface ServiceItem {
   roiHighlight: string;
 }
 
+export interface ClientWorkShowcase {
+  clientName: string;
+  industry: string;
+  projectTitle: string;
+  metric: string;
+  metricLabel: string;
+  description: string;
+  imageUrl: string;
+  deliverables: string[];
+}
+
 export interface CreativeCategory {
   id: string;
   slug: string;
@@ -34,6 +45,7 @@ export interface CreativeCategory {
   imageUrl: string;
   targetSectionId: string;
   highlights: string[];
+  clientWork?: ClientWorkShowcase[];
 }
 
 export interface ShortFilmSample {

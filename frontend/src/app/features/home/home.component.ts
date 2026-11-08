@@ -1,28 +1,31 @@
 import { Component, inject, OnInit, signal, computed } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { ServiceDataService } from '../../core/services/service-data.service';
 import { PortfolioService } from '../../core/services/portfolio.service';
-import { TestimonialService } from '../../core/services/testimonial.service';
 import { SeoService } from '../../core/services/seo.service';
 import { PortfolioItem } from '../../core/models/portfolio.model';
 import { SectionHeadingComponent } from '../../shared/components/section-heading/section-heading.component';
 import { StatCounterComponent } from '../../shared/components/stat-counter/stat-counter.component';
 import { ConsultationFormComponent } from '../../shared/components/consultation-form/consultation-form.component';
+import { FeedbackFormComponent } from '../../shared/components/feedback-form/feedback-form.component';
 import { ScrollRevealDirective } from '../../shared/directives/scroll-reveal.directive';
 import { TiltDirective } from '../../shared/directives/tilt.directive';
 
 /**
  * HomeComponent
  * Single-Page Public Architecture for Moments Freeze (GEMINI.md Sections 8 & 9).
- * Unifies Home, About, Services (Digital Marketing + 6 Sub-services, Short Films, Photoshoot),
- * Portfolio, Testimonials, and Contact into one continuous, fluidly animated document.
+ * Unifies Home, About, Services & Work Showcase (Horizontal Carousel on Mobile),
+ * Portfolio Filter Gallery, Client Feedback Form, and Contact into one fluidly animated document.
  */
 @Component({
   selector: 'app-home',
   standalone: true,
   imports: [
+    RouterLink,
     SectionHeadingComponent,
     StatCounterComponent,
     ConsultationFormComponent,
+    FeedbackFormComponent,
     ScrollRevealDirective,
     TiltDirective
   ],
@@ -32,14 +35,13 @@ import { TiltDirective } from '../../shared/directives/tilt.directive';
 export class HomeComponent implements OnInit {
   private serviceData = inject(ServiceDataService);
   private portfolioService = inject(PortfolioService);
-  private testimonialService = inject(TestimonialService);
   private seo = inject(SeoService);
 
   // Core Creative Pillars & Services Data
   categories = this.serviceData.getCategories();
-  subServices = this.serviceData.getAllServices();
-  shortFilms = this.serviceData.getShortFilmSamples();
-  photoshootStyles = this.serviceData.getPhotoshootStyles();
+
+  // Mobile Carousel State
+  activeSlideIndex = signal<number>(0);
 
   // Portfolio with Industry Filters & Lightbox Modal
   categoriesFilter = ['All', 'Hospitality', 'Real Estate', 'Retail', 'Healthcare', 'Education'];
@@ -56,24 +58,6 @@ export class HomeComponent implements OnInit {
   });
 
   activeModalItem = signal<PortfolioItem | null>(null);
-
-  // Testimonials Data
-  testimonials = this.testimonialService.items;
-
-  videoStories = [
-    {
-      title: 'How Lumina Filled Their Dining Room Every Weekend',
-      client: 'Julian Vance, Lumina Dining',
-      duration: '2:14 min',
-      thumbnail: 'https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=800&q=80'
-    },
-    {
-      title: 'Selling Out Luxury Estates in Record Time',
-      client: 'Elena Rostova, Haven Properties',
-      duration: '1:48 min',
-      thumbnail: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80'
-    }
-  ];
 
   // Agency Philosophy & Methodology Data
   agencyValues = [
@@ -120,9 +104,42 @@ export class HomeComponent implements OnInit {
 
   ngOnInit(): void {
     this.seo.updateMeta(
-      'Moments Freeze — Boutique Digital Marketing Agency | Freeze Your Golden Moments',
+      'Moments Freeze — Boutique Digital Marketing & Cinema Agency',
       'We combine cinema-grade photo and video production with high-converting local advertising, short films, and commercial photoshoots.'
     );
+  }
+
+  // Carousel Controls
+  nextSlide(): void {
+    const next = (this.activeSlideIndex() + 1) % this.categories.length;
+    this.scrollToSlide(next);
+  }
+
+  prevSlide(): void {
+    const prev = (this.activeSlideIndex() - 1 + this.categories.length) % this.categories.length;
+    this.scrollToSlide(prev);
+  }
+
+  scrollToSlide(index: number): void {
+    this.activeSlideIndex.set(index);
+    const container = document.getElementById('pillar-carousel-track');
+    if (container) {
+      const cards = container.querySelectorAll('.catalogue-card');
+      if (cards[index]) {
+        (cards[index] as HTMLElement).scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    }
+  }
+
+  onCarouselScroll(event: Event): void {
+    const el = event.target as HTMLElement;
+    if (!el) return;
+    const scrollLeft = el.scrollLeft;
+    const cardWidth = el.offsetWidth * 0.85;
+    const index = Math.round(scrollLeft / cardWidth);
+    if (index >= 0 && index < this.categories.length && index !== this.activeSlideIndex()) {
+      this.activeSlideIndex.set(index);
+    }
   }
 
   setCategory(cat: string): void {

@@ -30,9 +30,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
   navItems = [
     { id: 'home', label: 'Home' },
     { id: 'about', label: 'About' },
-    { id: 'services', label: 'Services' },
-    { id: 'portfolio', label: 'Portfolio' },
-    { id: 'testimonials', label: 'Testimonials' },
+    { id: 'services', label: 'Services & Work' },
+    { id: 'feedback', label: 'Feedback' },
     { id: 'contact', label: 'Contact' }
   ];
 

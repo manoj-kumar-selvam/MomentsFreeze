@@ -17,29 +17,35 @@ export const routes: Routes = [
     path: 'services',
     loadComponent: () => import('./shared/components/fragment-redirect/fragment-redirect.component').then(m => m.FragmentRedirectComponent),
     data: { section: 'services' },
-    title: 'Services — Moments Freeze'
+    title: 'Services & Work — Moments Freeze'
   },
   {
     path: 'services/:slug',
-    loadComponent: () => import('./shared/components/fragment-redirect/fragment-redirect.component').then(m => m.FragmentRedirectComponent),
-    data: { section: 'services' }
+    loadComponent: () => import('./features/services/service-detail/service-detail.component').then(m => m.ServiceDetailComponent),
+    title: 'Services & Work — Moments Freeze'
   },
   {
     path: 'portfolio',
     loadComponent: () => import('./shared/components/fragment-redirect/fragment-redirect.component').then(m => m.FragmentRedirectComponent),
-    data: { section: 'portfolio' },
-    title: 'Portfolio — Moments Freeze'
+    data: { section: 'services' },
+    title: 'Services & Work — Moments Freeze'
   },
   {
     path: 'portfolio/:slug',
     loadComponent: () => import('./shared/components/fragment-redirect/fragment-redirect.component').then(m => m.FragmentRedirectComponent),
-    data: { section: 'portfolio' }
+    data: { section: 'services' }
+  },
+  {
+    path: 'feedback',
+    loadComponent: () => import('./shared/components/fragment-redirect/fragment-redirect.component').then(m => m.FragmentRedirectComponent),
+    data: { section: 'feedback' },
+    title: 'Client Feedback — Moments Freeze'
   },
   {
     path: 'testimonials',
     loadComponent: () => import('./shared/components/fragment-redirect/fragment-redirect.component').then(m => m.FragmentRedirectComponent),
-    data: { section: 'testimonials' },
-    title: 'Feedback — Moments Freeze'
+    data: { section: 'feedback' },
+    title: 'Client Feedback — Moments Freeze'
   },
   {
     path: 'contact',

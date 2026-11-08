@@ -1,9 +1,10 @@
 import { Component, OnInit, inject } from '@angular/core';
+
 import { RouterLink } from '@angular/router';
-import { TestimonialService } from '../../core/services/testimonial.service';
-import { SeoService } from '../../core/services/seo.service';
-import { SectionHeadingComponent } from '../../shared/components/section-heading/section-heading.component';
 import { ScrollRevealDirective } from '../../shared/directives/scroll-reveal.directive';
+import { SectionHeadingComponent } from '../../shared/components/section-heading/section-heading.component';
+import { SeoService } from '../../core/services/seo.service';
+import { TestimonialService } from '../../core/services/testimonial.service';
 import { TiltDirective } from '../../shared/directives/tilt.directive';
 
 @Component({

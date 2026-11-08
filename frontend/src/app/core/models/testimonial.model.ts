@@ -10,4 +10,6 @@ export interface TestimonialItem {
   videoUrl?: string;
   featured: boolean;
   date: string;
+  serviceCategory?: string; // Digital Marketing | Short Films | Photoshoot | General
+  recommendation?: boolean;
 }
