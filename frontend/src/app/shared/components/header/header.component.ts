@@ -1,6 +1,8 @@
 import { Component, signal, HostListener, OnInit, OnDestroy, inject, PLATFORM_ID } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Router, RouterLink, NavigationEnd } from '@angular/router';
 import { isPlatformBrowser } from '@angular/common';
+import { filter } from 'rxjs/operators';
+import { Subscription } from 'rxjs';
 
 /**
  * HeaderComponent
@@ -8,7 +10,7 @@ import { isPlatformBrowser } from '@angular/common';
  * Fulfills GEMINI.md Navigation Behaviour:
  * - Keeps main navigation visible while scrolling
  * - Smoothly scrolls to target section accounting for sticky header offset
- * - Updates active navigation indicator as visitor scrolls
+ * - Dynamically updates active navigation indicator as visitor scrolls
  * - Animates active indicator/underline smoothly
  * - Keeps Admin area separate
  */
@@ -34,11 +36,21 @@ export class HeaderComponent implements OnInit, OnDestroy {
     { id: 'contact', label: 'Contact' }
   ];
 
-  private observer?: IntersectionObserver;
+  private routerSub?: Subscription;
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
-      this.initScrollSpy();
+      // Initialize active section based on current scroll / route
+      this.updateActiveSectionOnScroll();
+
+      // Listen to navigation events to update active tab accordingly
+      this.routerSub = this.router.events
+        .pipe(filter(event => event instanceof NavigationEnd))
+        .subscribe(() => {
+          setTimeout(() => {
+            this.updateActiveSectionOnScroll();
+          }, 100);
+        });
     }
   }
 
@@ -46,36 +58,58 @@ export class HeaderComponent implements OnInit, OnDestroy {
   onWindowScroll(): void {
     if (isPlatformBrowser(this.platformId)) {
       this.isScrolled.set(window.scrollY > 20);
+      this.updateActiveSectionOnScroll();
     }
   }
 
-  private initScrollSpy(): void {
-    const sectionIds = this.navItems.map(item => item.id);
-    
-    // Setup observer with offset matching sticky header
-    this.observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            this.activeSection.set(entry.target.id);
-          }
-        });
-      },
-      {
-        rootMargin: '-20% 0px -70% 0px',
-        threshold: 0
-      }
-    );
+  /**
+   * Calculates the currently visible section as the user scrolls,
+   * dynamically updating activeSection to move the gold underline indicator.
+   */
+  private updateActiveSectionOnScroll(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
 
-    // Observe each section on the page
-    setTimeout(() => {
-      sectionIds.forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) {
-          this.observer?.observe(el);
+    const currentUrl = this.router.url;
+
+    // If viewing a deep service pillar or portfolio route, mark portfolio as active
+    if (currentUrl.startsWith('/services') || currentUrl.startsWith('/portfolio')) {
+      this.activeSection.set('portfolio');
+      return;
+    }
+
+    // Only perform single-page section tracking when on the root/home page
+    if (currentUrl !== '/' && !currentUrl.startsWith('/#')) {
+      return;
+    }
+
+    const scrollY = window.scrollY;
+
+    // Check if user is scrolled near the bottom of the page
+    const isAtBottom = (window.innerHeight + scrollY) >= (document.documentElement.scrollHeight - 70);
+    if (isAtBottom) {
+      this.activeSection.set('contact');
+      return;
+    }
+
+    // Offset buffer accounting for sticky header height (80px) plus breathing room
+    const offsetBuffer = 140;
+    const currentPosition = scrollY + offsetBuffer;
+
+    // Check sections from bottom to top: contact -> feedback -> portfolio -> home
+    const sectionIds = ['contact', 'feedback', 'portfolio', 'home'];
+    for (const id of sectionIds) {
+      const el = document.getElementById(id);
+      if (el) {
+        const top = el.offsetTop;
+        if (currentPosition >= top) {
+          this.activeSection.set(id);
+          return;
         }
-      });
-    }, 400);
+      }
+    }
+
+    // Default to home when at the very top
+    this.activeSection.set('home');
   }
 
   scrollToSection(sectionId: string, event?: Event): void {
@@ -93,15 +127,15 @@ export class HeaderComponent implements OnInit, OnDestroy {
         this.activeSection.set(sectionId);
       }
     } else {
-      // If navigating from admin or direct deep link, return to home and scroll
-      this.router.navigate(['/']).then(() => {
+      // If navigating from sub-page or direct link, return to home and scroll to section
+      this.router.navigate(['/'], { fragment: sectionId }).then(() => {
         setTimeout(() => {
           const targetEl = document.getElementById(sectionId);
           if (targetEl) {
             targetEl.scrollIntoView({ behavior: 'smooth' });
             this.activeSection.set(sectionId);
           }
-        }, 300);
+        }, 150);
       });
     }
   }
@@ -115,6 +149,6 @@ export class HeaderComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.observer?.disconnect();
+    this.routerSub?.unsubscribe();
   }
 }

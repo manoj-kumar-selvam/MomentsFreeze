@@ -1,9 +1,10 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { ServiceDataService } from '../../../core/services/service-data.service';
 import { ServiceItem, CreativeCategory, ShortFilmSample, PhotoshootStyle } from '../../../core/models/service.model';
 import { SeoService } from '../../../core/services/seo.service';
+import { TestimonialService } from '../../../core/services/testimonial.service';
 import { SectionHeadingComponent } from '../../../shared/components/section-heading/section-heading.component';
 import { ConsultationFormComponent } from '../../../shared/components/consultation-form/consultation-form.component';
 import { ScrollRevealDirective } from '../../../shared/directives/scroll-reveal.directive';
@@ -27,6 +28,7 @@ export class ServiceDetailComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private serviceData = inject(ServiceDataService);
+  private testimonialService = inject(TestimonialService);
   private seo = inject(SeoService);
 
   category = signal<CreativeCategory | undefined>(undefined);
@@ -37,6 +39,25 @@ export class ServiceDetailComponent implements OnInit {
   subServices = this.serviceData.getAllServices();
   shortFilmSamples = this.serviceData.getShortFilmSamples();
   photoshootStyles = this.serviceData.getPhotoshootStyles();
+
+  // Client Testimonials & Reviews
+  allTestimonials = this.testimonialService.items;
+  reviews = computed(() => {
+    const items = this.allTestimonials();
+    const cat = this.category();
+    if (!cat) return items.slice(0, 3);
+    
+    // Tailor reviews by matching industry relevance or show top 3
+    if (cat.slug === 'digital-marketing') {
+      const matched = items.filter(t => t.industry === 'Hospitality' || t.industry === 'Real Estate' || t.industry === 'Retail');
+      return matched.length > 0 ? matched : items.slice(0, 3);
+    }
+    if (cat.slug === 'short-films') {
+      const matched = items.filter(t => t.industry === 'Hospitality' || t.industry === 'Real Estate');
+      return matched.length > 0 ? matched : items.slice(0, 3);
+    }
+    return items.slice(0, 3);
+  });
 
   ngOnInit(): void {
     this.route.paramMap.subscribe(params => {
@@ -77,6 +98,16 @@ export class ServiceDetailComponent implements OnInit {
       // Fallback
       this.router.navigate(['/']);
     });
+  }
+
+  scrollToSection(sectionId: string, event?: Event): void {
+    if (event) {
+      event.preventDefault();
+    }
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
   }
 
   get otherCategories(): CreativeCategory[] {

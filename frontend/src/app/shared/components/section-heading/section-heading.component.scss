@@ -1,5 +1,9 @@
 .section-heading {
-  margin-bottom: 3.5rem;
+  margin-bottom: 2rem;
+
+  @media (min-width: 768px) {
+    margin-bottom: 2.25rem;
+  }
 
   &.text-center {
     text-align: center;
@@ -15,11 +19,11 @@
 }
 
 .heading-badge {
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 }
 
 .heading-title {
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
   color: var(--color-text-primary);
 }
 

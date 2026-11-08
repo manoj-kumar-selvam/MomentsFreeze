@@ -1,5 +1,5 @@
 import { Component, inject, OnInit, signal, computed } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { RouterLink, ActivatedRoute } from '@angular/router';
 import { ServiceDataService } from '../../core/services/service-data.service';
 import { PortfolioService } from '../../core/services/portfolio.service';
 import { SeoService } from '../../core/services/seo.service';
@@ -31,6 +31,7 @@ import { TiltDirective } from '../../shared/directives/tilt.directive';
   styleUrl: './home.component.scss'
 })
 export class HomeComponent implements OnInit {
+  private route = inject(ActivatedRoute);
   private serviceData = inject(ServiceDataService);
   private portfolioService = inject(PortfolioService);
   private seo = inject(SeoService);
@@ -62,6 +63,18 @@ export class HomeComponent implements OnInit {
       'Moments Freeze — Boutique Digital Marketing & Cinema Agency',
       'We combine cinema-grade photo and video production with high-converting local advertising, short films, and commercial photoshoots.'
     );
+
+    // Support smooth scrolling to section when navigating from external page with fragment
+    this.route.fragment.subscribe(fragment => {
+      if (fragment) {
+        setTimeout(() => {
+          const el = document.getElementById(fragment);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth' });
+          }
+        }, 150);
+      }
+    });
   }
 
   // Carousel Controls

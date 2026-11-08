@@ -36,12 +36,13 @@
           </div>
 
           <div class="hero-actions">
-            <a href="#pillar-consultation" class="btn btn-gold btn-lg">
+            <a href="#pillar-consultation" (click)="scrollToSection('pillar-consultation', $event)" class="btn btn-gold btn-lg">
               Book {{ cat.title }} Consultation
               <span class="btn-arrow" aria-hidden="true">→</span>
             </a>
-            <a href="#what-we-did" class="btn btn-outline btn-lg">
-              Explore Client Results
+            <a href="#what-we-did" (click)="scrollToSection('what-we-did', $event)" class="btn btn-outline btn-lg">
+              Our Works
+              <span class="btn-arrow" aria-hidden="true">↓</span>
             </a>
           </div>
         </div>
@@ -218,6 +219,52 @@
             </div>
           </div>
         }
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       CLIENT REVIEWS & VERIFIED ENDORSEMENTS
+       ========================================================================== -->
+  <section class="section-padding bg-surface" id="client-reviews">
+    <div class="container">
+      <app-section-heading
+        badge="Client Feedback"
+        title="What Our Clients Say"
+        [subtitle]="'Verified reviews and endorsements from brand owners and business partners who accelerated with ' + cat.title + '.'"
+        appScrollReveal="up"
+        [revealDelay]="100">
+      </app-section-heading>
+
+      <div class="reviews-grid">
+        @for (review of reviews(); track review.id; let idx = $index) {
+          <div class="review-card card-glass" appScrollReveal="up" [revealDelay]="(idx % 3 + 1) * 120" appTilt>
+            <div class="review-header">
+              <div class="stars" aria-label="5 out of 5 stars">
+                ★★★★★
+              </div>
+              <span class="review-industry">{{ review.industry }}</span>
+            </div>
+
+            <blockquote class="review-quote">
+              "{{ review.quote }}"
+            </blockquote>
+
+            <div class="reviewer-meta">
+              <img [src]="review.avatarUrl" [alt]="review.clientName" class="reviewer-avatar" loading="lazy">
+              <div class="reviewer-details">
+                <div class="reviewer-name">{{ review.clientName }}</div>
+                <div class="reviewer-role">{{ review.role }}, {{ review.company }}</div>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="review-actions text-center" appScrollReveal="up" [revealDelay]="200">
+        <a routerLink="/" fragment="feedback" class="btn btn-outline">
+          Share Your Experience →
+        </a>
       </div>
     </div>
   </section>
