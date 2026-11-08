@@ -16,24 +16,24 @@ export const routes: Routes = [
   {
     path: 'services',
     loadComponent: () => import('./shared/components/fragment-redirect/fragment-redirect.component').then(m => m.FragmentRedirectComponent),
-    data: { section: 'services' },
-    title: 'Services & Work — Moments Freeze'
+    data: { section: 'portfolio' },
+    title: 'Portfolio — Moments Freeze'
   },
   {
     path: 'services/:slug',
     loadComponent: () => import('./features/services/service-detail/service-detail.component').then(m => m.ServiceDetailComponent),
-    title: 'Services & Work — Moments Freeze'
+    title: 'Portfolio & Services — Moments Freeze'
   },
   {
     path: 'portfolio',
     loadComponent: () => import('./shared/components/fragment-redirect/fragment-redirect.component').then(m => m.FragmentRedirectComponent),
-    data: { section: 'services' },
-    title: 'Services & Work — Moments Freeze'
+    data: { section: 'portfolio' },
+    title: 'Portfolio — Moments Freeze'
   },
   {
     path: 'portfolio/:slug',
     loadComponent: () => import('./shared/components/fragment-redirect/fragment-redirect.component').then(m => m.FragmentRedirectComponent),
-    data: { section: 'services' }
+    data: { section: 'portfolio' }
   },
   {
     path: 'feedback',

@@ -33,18 +33,18 @@
 ## 4. Public Website Structure
 The public website combines a continuous single-page home overview with dedicated deep-dive pillar pages:
 
-### Main Home Sections
-1. **Home (`#home`)**: Hero section with sliding headline, value proposition, consultation CTA, and interactive camera viewfinder.
-2. **Services & Featured Work (`#services`)**: Unified showcase merging creative capabilities with real-world case studies:
+### Main Home Sections (Strict Order)
+1. **Home (`#home`)**: Hero section with sliding headline, value proposition, consultation CTA, and Digital Marketing & growth performance showcase.
+2. **Portfolio (`#portfolio`)**: Unified showcase merging creative capabilities with real-world case studies:
    - **Horizontal Carousel on Mobile**: Touch-friendly swipeable carousel (cards slide from right and left with peek, gold dots, and arrows).
+   - **Clickable Cards**: Entire card, image, and title navigate directly to the dedicated pillar page.
    - **Three Creative Pillars**:
      - *Digital Marketing* (with client milestone: Lumina Dining +240% footfall)
      - *Short Films* (with client milestone: Velour Hotel 480K views)
      - *Photoshoot* (with client milestone: Maison Gourmet 180+ assets)
    - **Curated Case Studies Gallery**: Industry filter tabs (All, Hospitality, Real Estate, Retail, Healthcare, Education) with full-screen lightbox modal.
-3. **About (`#about`)**: Agency philosophy, core values, 4-stage workflow, and stat counters.
-4. **Client Feedback (`#feedback`)**: Interactive review & feedback submission form (replaces static testimonials).
-5. **Contact (`#contact`)**: Free growth consultation form with business intake and budget selection.
+3. **Client Feedback (`#feedback`)**: Interactive review & feedback submission form with 5-star rating selector.
+4. **Contact (`#contact`)**: Free growth consultation form with business intake and budget selection.
 
 ---
 
@@ -87,7 +87,7 @@ Clicking any creative pillar from the home showcase opens a dedicated, elaborate
 - **Horizontal Swipe Carousel**: On mobile phones (< 640px / < 1024px), the pillar cards no longer stack 1-by-1 vertically. Instead, they format into a horizontal swipeable carousel (`scroll-snap-type: x mandatory`).
 - **Peek Preview**: Cards show an 85vw width with right-side peek so visitors instinctively swipe left & right.
 - **Controls & Indicators**: Swipe guidance hint ("⟵ Swipe left & right to explore pillars ⟶"), interactive gold pagination dots (1, 2, 3), and next/prev buttons.
-- **Mobile Navigation Drawer**: Opens smoothly with high-contrast `#171717` typography and gold active states (`Home`, `About`, `Services & Work`, `Feedback`, `Contact`, `Admin Portal`).
+- **Mobile Navigation Drawer**: Opens smoothly with high-contrast `#171717` typography and gold active states (`Home`, `Portfolio`, `Feedback`, `Contact`, `Admin Portal`).
 
 ---
 

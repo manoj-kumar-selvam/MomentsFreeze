@@ -1,5 +1,5 @@
 <!-- ==========================================================================
-     SECTION 1: HOME / HERO (GEMINI.md Sections 8 & 9)
+     SECTION 1: HOME / HERO (Digital Marketing Focus)
      ========================================================================== -->
 <section id="home" class="hero-section">
   <div class="hero-bg-overlay" aria-hidden="true"></div>
@@ -28,8 +28,8 @@
             Claim Free Growth Consultation
             <span class="btn-arrow" aria-hidden="true">→</span>
           </a>
-          <a href="#services" class="btn btn-outline btn-lg" (click)="scrollToSection('services', $event)">
-            Explore Services &amp; Work
+          <a href="#portfolio" class="btn btn-outline btn-lg" (click)="scrollToSection('portfolio', $event)">
+            View Portfolio
           </a>
         </div>
 
@@ -47,56 +47,59 @@
         </div>
       </div>
 
-      <!-- Right Column: Visual showcase element smoothly entering from the right -->
+      <!-- Right Column: Digital Marketing Performance & Analytics Visual Showcase -->
       <div class="hero-visual-wrap" appScrollReveal="right" [revealDelay]="300">
-        <div class="showcase-card" appTilt>
-          <div class="showcase-screen">
-            <div class="viewfinder-header">
-              <span class="rec-indicator">
-                <span class="rec-dot"></span> 4K RAW RECORDING
-              </span>
-              <span class="fps-tag">60 FPS CINEMA</span>
-            </div>
-
-            <div class="viewfinder-content">
-              <div class="lens-glow-aperture">
-                <svg viewBox="0 0 100 100" width="80" height="80" fill="none" class="aperture-svg">
-                  <circle cx="50" cy="50" r="46" stroke="url(#heroGoldGradLight)" stroke-width="2" stroke-dasharray="4 4" class="spin-slow"/>
-                  <polygon points="50,22 62,42 85,45 68,61 72,84 50,72 28,84 32,61 15,45 38,42" fill="url(#heroGoldGradLight)" class="pulse-star"/>
-                  <defs>
-                    <linearGradient id="heroGoldGradLight" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
-                      <stop stop-color="#d4af37"/>
-                      <stop offset="1" stop-color="#b89552"/>
-                    </linearGradient>
-                  </defs>
-                </svg>
+        <div class="showcase-card marketing-showcase-card" appTilt>
+          <div class="marketing-screen">
+            <div class="screen-header">
+              <div class="browser-dots">
+                <span class="b-dot"></span>
+                <span class="b-dot"></span>
+                <span class="b-dot"></span>
               </div>
-
-              <div class="viewfinder-title">Moments Freeze Cinema</div>
-              <p class="viewfinder-sub">Capturing High-Resolution Emotion for High-Growth Brands</p>
+              <span class="screen-badge">Digital Growth Suite</span>
             </div>
 
-            <div class="viewfinder-footer">
-              <span class="param">ISO 400</span>
-              <span class="param">SHUTTER 1/120</span>
-              <span class="param">F/1.8 ANAMORPHIC</span>
+            <div class="marketing-media-container">
+              <img 
+                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80" 
+                alt="Digital Marketing Campaign Analytics & Performance" 
+                class="marketing-img" 
+              />
+              <div class="marketing-overlay-stats">
+                <div class="stat-pill">
+                  <span class="stat-pill-label">Local ROAS</span>
+                  <span class="stat-pill-val">4.8x</span>
+                </div>
+                <div class="stat-pill">
+                  <span class="stat-pill-label">Qualified Leads</span>
+                  <span class="stat-pill-val">+240%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="marketing-screen-footer">
+              <div class="pulse-indicator">
+                <span class="active-pulse"></span> Live Campaign Funnels
+              </div>
+              <span class="status-tag">Google &amp; Meta Ads</span>
             </div>
           </div>
 
           <!-- Floating Badges -->
           <div class="floating-badge badge-top">
-            <span class="f-icon">✦</span>
+            <span class="f-icon">📈</span>
             <div class="f-text">
-              <span class="f-title">4K Cinema Grade</span>
-              <span class="f-sub">RED &amp; Sony FX Series</span>
+              <span class="f-title">+240% Footfall</span>
+              <span class="f-sub">Hyper-Local Ad Funnels</span>
             </div>
           </div>
 
           <div class="floating-badge badge-bottom">
-            <span class="f-icon f-icon-roi">📈</span>
+            <span class="f-icon">🎯</span>
             <div class="f-text">
-              <span class="f-title">+240% Average Footfall</span>
-              <span class="f-sub">Local Market Domination</span>
+              <span class="f-title">#1 Google Ranking</span>
+              <span class="f-sub">Local Map Pack Dominance</span>
             </div>
           </div>
         </div>
@@ -106,14 +109,14 @@
 </section>
 
 <!-- ==========================================================================
-     SECTION 2: UNIFIED SERVICES & WORK (MERGED SHOWCASE + HORIZONTAL CAROUSEL)
+     SECTION 2: PORTFOLIO (CREATIVE PILLARS + HORIZONTAL CAROUSEL + CASE STUDIES)
      ========================================================================== -->
-<section id="services" class="section-padding bg-surface">
+<section id="portfolio" class="section-padding bg-surface">
   <div class="container">
     <app-section-heading
-      badge="Capabilities &amp; Portfolio"
-      title="Three Creative Pillars of Unstoppable Growth"
-      subtitle="We unify cinema-grade production with aggressive revenue acquisition. Click any pillar to explore dedicated services and client results."
+      badge="Our Creative Disciplines"
+      title="Portfolio &amp; Creative Pillars"
+      subtitle="Explore our core disciplines. Each combines high-converting digital marketing with cinema-grade visual storytelling. Click any card or image to view services and client results."
       appScrollReveal="up"
       [revealDelay]="100">
     </app-section-heading>
@@ -133,21 +136,24 @@
         (scroll)="onCarouselScroll($event)">
         
         @for (category of categories; track category.id; let idx = $index) {
-          <div 
+          <!-- Entire card, image, and text are clickable links -->
+          <a 
+            [routerLink]="['/services', category.slug]" 
             class="catalogue-card" 
             appScrollReveal="up" 
             [revealDelay]="(idx + 1) * 120"
             appTilt>
             
-            <!-- Card Image Media -->
+            <!-- Card Image Media (Clickable) -->
             <div class="card-media-wrap">
               <img [src]="category.imageUrl" [alt]="category.title" class="zoom-img" loading="lazy" />
               <div class="card-gradient-overlay" aria-hidden="true"></div>
               <span class="pillar-number">0{{ idx + 1 }}</span>
               <span class="category-pill">{{ category.title }}</span>
+              <span class="click-hint">Click to Explore →</span>
             </div>
 
-            <!-- Card Content -->
+            <!-- Card Content (Clickable) -->
             <div class="card-body">
               <div class="card-header-row">
                 <span class="pillar-label">Creative Pillar 0{{ idx + 1 }}</span>
@@ -167,15 +173,15 @@
                 }
               </div>
 
-              <!-- Dedicated Page Navigation Link -->
+              <!-- Card Action Button -->
               <div class="pillar-card-actions">
-                <a [routerLink]="['/services', category.slug]" class="btn btn-gold btn-pillar">
+                <span class="btn btn-gold btn-pillar">
                   Explore {{ category.title }} &amp; Work
                   <span class="arrow" aria-hidden="true">→</span>
-                </a>
+                </span>
               </div>
             </div>
-          </div>
+          </a>
         }
       </div>
 
@@ -278,75 +284,9 @@
 </section>
 
 <!-- ==========================================================================
-     SECTION 3: ABOUT US (AGENCY IDENTITY, PHILOSOPHY & WORKFLOW)
+     SECTION 3: CLIENT FEEDBACK (INTERACTIVE SUBMISSION FORM)
      ========================================================================== -->
-<section id="about" class="section-padding">
-  <div class="container">
-    <app-section-heading
-      badge="About Moments Freeze"
-      title="Boutique Cinema Craft Meets Relentless Local Growth"
-      subtitle="We are an elite collective of cinematographers, growth architects, and brand designers dedicated to turning local businesses into regional icons."
-      appScrollReveal="up"
-      [revealDelay]="100">
-    </app-section-heading>
-
-    <!-- Narrative & Values Grid -->
-    <div class="about-grid">
-      <div class="about-narrative" appScrollReveal="left" [revealDelay]="150">
-        <h3 class="narrative-heading">
-          Why "Moments Freeze"?
-        </h3>
-        <p class="narrative-lead">
-          Every flourishing business has moments that define its soul—the precision of an artisan chef, the evening twilight over a luxury estate, the quiet confidence of an expert founder.
-        </p>
-        <p class="narrative-body">
-          Most marketing agencies treat content as disposable filler. At Moments Freeze, we freeze those authentic golden moments with cinema-grade cameras, and engineer high-converting paid funnels that bring high-value customers straight to your doorstep.
-        </p>
-        
-        <div class="narrative-stats">
-          <app-stat-counter></app-stat-counter>
-        </div>
-      </div>
-
-      <div class="about-values" appScrollReveal="right" [revealDelay]="200">
-        <div class="values-grid">
-          @for (val of agencyValues; track val.title; let idx = $index) {
-            <div class="value-card" appTilt>
-              <div class="val-header">
-                <span class="val-index">0{{ idx + 1 }}</span>
-                <h4 class="val-title">{{ val.title }}</h4>
-              </div>
-              <p class="val-desc">{{ val.desc }}</p>
-            </div>
-          }
-        </div>
-      </div>
-    </div>
-
-    <!-- 4-Step Agency Workflow -->
-    <div class="workflow-wrap" appScrollReveal="up" [revealDelay]="200">
-      <div class="workflow-header">
-        <span class="badge-gold">How We Collaborate</span>
-        <h3 class="workflow-title">Our End-to-End Production &amp; Scale Blueprint</h3>
-      </div>
-
-      <div class="workflow-grid">
-        @for (stage of workflowStages; track stage.step) {
-          <div class="workflow-card" appTilt>
-            <div class="stage-step">{{ stage.step }}</div>
-            <h4 class="stage-title">{{ stage.title }}</h4>
-            <p class="stage-desc">{{ stage.desc }}</p>
-          </div>
-        }
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ==========================================================================
-     SECTION 4: CLIENT FEEDBACK (INTERACTIVE SUBMISSION FORM)
-     ========================================================================== -->
-<section id="feedback" class="section-padding bg-surface">
+<section id="feedback" class="section-padding">
   <div class="container">
     <app-section-heading
       badge="Client Voice &amp; Reviews"
@@ -363,9 +303,9 @@
 </section>
 
 <!-- ==========================================================================
-     SECTION 5: CONTACT & VIP GROWTH AUDIT
+     SECTION 4: CONTACT & VIP GROWTH AUDIT
      ========================================================================== -->
-<section id="contact" class="section-padding">
+<section id="contact" class="section-padding bg-surface">
   <div class="container container-narrow" appScrollReveal="up" [revealDelay]="100">
     <app-section-heading
       badge="Let's Build Unstoppable Growth"
