@@ -36,7 +36,7 @@
 The public website combines a continuous single-page home overview with dedicated deep-dive pillar pages:
 
 ### Main Home Sections (Strict Order)
-1. **Home (`#home`)**: Hero section with sliding headline, value proposition, consultation CTA, Digital Marketing & growth performance showcase, and an authentic atmospheric Behind-The-Scenes (BTS) Cafe Food & Reel shoot backdrop with warm gold duotone grading, gentle Ken Burns float, and 9:16 social reel framing overlay.
+1. **Home (`#home`)**: Hero section with sliding headline, value proposition, consultation CTA, Digital Marketing & growth performance showcase, and an authentic atmospheric Behind-The-Scenes (BTS) Cafe Food & Reel shoot backdrop with enhanced 0.62 visibility, warm gold duotone grading, gentle Ken Burns float, and 9:16 social reel framing overlay.
 2. **Portfolio (`#portfolio`)**: Unified showcase merging creative capabilities with real-world case studies:
    - **Horizontal Carousel on Mobile**: Touch-friendly swipeable carousel (cards slide from right and left with peek, gold dots, and arrows).
    - **Clickable Cards**: Entire card, image, and title navigate directly to the dedicated pillar page.
@@ -51,7 +51,7 @@ The public website combines a continuous single-page home overview with dedicate
 ---
 
 ## 5. Dedicated Pillar Pages (`/services/:slug`)
-Clicking any creative pillar from the home showcase opens a dedicated, elaborate page detailing the offering and concrete client results:
+Clicking any creative pillar from the home showcase opens a dedicated, elaborate page detailing the offering and concrete client results, each featuring a tailored, transparent thematic backdrop (Digital Marketing analytics, 4K filmmaking cinema rig, or commercial studio photography):
 
 1. **Digital Marketing (`/services/digital-marketing`)**:
    - Detailed breakdown of all **6 Core Sub-Services**:

@@ -42,16 +42,15 @@
   right: 0;
   bottom: 0;
   width: 100%;
-  max-width: 960px;
+  max-width: 1050px;
   pointer-events: none;
   z-index: 1;
   overflow: hidden;
-  opacity: 0.22;
-  mix-blend-mode: multiply;
+  opacity: 0.62;
   transition: opacity 0.5s ease;
 
   @media (max-width: 991px) {
-    opacity: 0.12;
+    opacity: 0.35;
     max-width: 100%;
   }
 
@@ -68,15 +67,15 @@
     height: 100%;
     object-fit: cover;
     object-position: center right;
-    filter: saturate(0.85) contrast(1.1) brightness(1.04);
+    filter: saturate(1.15) contrast(1.15) brightness(1.02);
   }
 
   /* Warm gold duotone grading matching luxury palette */
   .bts-duotone-wash {
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgba(184, 149, 82, 0.35) 0%, rgba(212, 175, 55, 0.18) 50%, rgba(255, 255, 255, 0.35) 100%);
-    mix-blend-mode: color;
+    background: linear-gradient(135deg, rgba(184, 149, 82, 0.28) 0%, rgba(212, 175, 55, 0.12) 50%, rgba(255, 255, 255, 0.2) 100%);
+    mix-blend-mode: overlay;
   }
 
   /* Fade smoothly to pure white on the left and bottom so headline and copy stay 100% crisp */
@@ -84,7 +83,7 @@
     position: absolute;
     inset: 0;
     background: 
-      linear-gradient(to right, #ffffff 0%, rgba(255, 255, 255, 0.98) 25%, rgba(255, 255, 255, 0.45) 60%, rgba(255, 255, 255, 0) 100%),
+      linear-gradient(to right, #ffffff 0%, rgba(255, 255, 255, 0.98) 28%, rgba(255, 255, 255, 0.35) 60%, rgba(255, 255, 255, 0) 100%),
       linear-gradient(to bottom, transparent 65%, #ffffff 100%);
   }
 
@@ -98,16 +97,16 @@
       display: flex;
       justify-content: flex-end;
       align-items: center;
-      padding-right: 6%;
+      padding-right: 5%;
     }
 
     .reel-frame {
-      width: 260px;
-      height: 462px; /* 9:16 vertical reel aspect ratio */
-      border: 1px dashed rgba(184, 149, 82, 0.45);
+      width: 270px;
+      height: 480px; /* 9:16 vertical reel aspect ratio */
+      border: 1.5px dashed rgba(184, 149, 82, 0.6);
       border-radius: 16px;
       position: relative;
-      opacity: 0.55;
+      opacity: 0.85;
 
       &::before {
         content: '● REC 4K 60FPS • CAFE FOOD REEL';

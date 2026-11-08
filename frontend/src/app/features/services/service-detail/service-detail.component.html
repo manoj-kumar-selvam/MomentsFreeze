@@ -4,7 +4,34 @@
 @if (category(); as cat) {
   <!-- Hero Section -->
   <section class="pillar-hero">
-    <div class="container">
+    <!-- Dynamic Pillar Thematic Backdrop (Digital Marketing / Photoshoot / Short Films) -->
+    <div class="pillar-thematic-backdrop" [class]="'backdrop-' + cat.slug" aria-hidden="true">
+      <div class="thematic-image-wrap">
+        @if (cat.slug === 'digital-marketing') {
+          <img 
+            src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=80" 
+            alt="Digital Marketing Campaign Analytics & Social Growth" 
+            class="thematic-bg-img" 
+          />
+        } @else if (cat.slug === 'photoshoot') {
+          <img 
+            src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=1600&q=80" 
+            alt="Professional Commercial Photography Camera & Studio Lighting" 
+            class="thematic-bg-img" 
+          />
+        } @else if (cat.slug === 'short-films') {
+          <img 
+            src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1600&q=80" 
+            alt="Cinematic Filmmaking & Movie Shooting Production Set" 
+            class="thematic-bg-img" 
+          />
+        }
+        <div class="thematic-duotone-wash"></div>
+        <div class="thematic-gradient-mask"></div>
+      </div>
+    </div>
+
+    <div class="container hero-content-container">
       <div class="breadcrumb-trail" appScrollReveal="left" [revealDelay]="50">
         <a routerLink="/">Home</a>
         <span class="sep">/</span>
