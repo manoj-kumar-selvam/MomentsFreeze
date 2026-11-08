@@ -66,22 +66,27 @@
   }
 
   input, select, textarea {
-    background: #fafafa;
-    border: 1px solid var(--color-border);
+    background: #ffffff;
+    border: 1px solid #d6d6d6;
     border-radius: var(--radius-md);
     padding: 0.85rem 1rem;
+    font-family: var(--font-body);
     font-size: 0.95rem;
-    color: var(--color-text-primary);
+    font-weight: 500;
+    color: #171717;
+    caret-color: var(--color-gold-primary);
     transition: var(--transition-fast);
 
     &::placeholder {
-      color: var(--color-text-muted);
+      color: #8c8c8c;
+      font-weight: 400;
     }
 
     &:focus {
       border-color: var(--color-gold-primary);
       background: #ffffff;
-      box-shadow: 0 0 0 3px var(--color-gold-glow);
+      color: #111111;
+      box-shadow: 0 0 0 3px rgba(184, 149, 82, 0.2);
     }
   }
 
@@ -89,7 +94,8 @@
     cursor: pointer;
     option {
       background: #ffffff;
-      color: var(--color-text-primary);
+      color: #171717;
+      font-family: var(--font-body);
     }
   }
 

@@ -28,6 +28,7 @@
 - **Responsiveness**: Fully responsive across desktop, tablet, and mobile devices.
 - **Architecture**: Reusable components, CSS variables for colors, fonts, spacing, animation durations, and easing curves.
 - **Spacing System**: Streamlined luxury proportions (`4.25rem` desktop, `3.25rem` mobile section padding) preventing empty gaps while maintaining boutique elegance.
+- **Form Readability**: High-contrast `#171717` typography with clean `#FFFFFF` surfaces, warm gold focus borders (`#B89552`), and WebKit autofill text overrides for crystal-clear input readability and seamless editing.
 
 ---
 
@@ -35,7 +36,7 @@
 The public website combines a continuous single-page home overview with dedicated deep-dive pillar pages:
 
 ### Main Home Sections (Strict Order)
-1. **Home (`#home`)**: Hero section with sliding headline, value proposition, consultation CTA, and Digital Marketing & growth performance showcase.
+1. **Home (`#home`)**: Hero section with sliding headline, value proposition, consultation CTA, Digital Marketing & growth performance showcase, and an authentic atmospheric Behind-The-Scenes (BTS) Cafe Food & Reel shoot backdrop with warm gold duotone grading, gentle Ken Burns float, and 9:16 social reel framing overlay.
 2. **Portfolio (`#portfolio`)**: Unified showcase merging creative capabilities with real-world case studies:
    - **Horizontal Carousel on Mobile**: Touch-friendly swipeable carousel (cards slide from right and left with peek, gold dots, and arrows).
    - **Clickable Cards**: Entire card, image, and title navigate directly to the dedicated pillar page.

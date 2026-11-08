@@ -131,21 +131,25 @@
     width: 100%;
     padding: 0.85rem 1rem;
     background: #ffffff;
-    border: 1px solid var(--color-border);
+    border: 1px solid #d6d6d6;
     border-radius: var(--radius-sm);
-    color: var(--color-text-primary);
-    font-family: inherit;
+    color: #171717;
+    font-family: var(--font-body);
     font-size: 0.95rem;
+    font-weight: 500;
+    caret-color: var(--color-gold-primary);
     transition: border-color 0.25s ease, box-shadow 0.25s ease;
 
     &::placeholder {
-      color: var(--color-text-muted);
+      color: #8c8c8c;
+      font-weight: 400;
     }
 
     &:focus {
       outline: none;
       border-color: var(--color-gold-primary);
-      box-shadow: 0 0 0 3px rgba(184, 149, 82, 0.15);
+      color: #111111;
+      box-shadow: 0 0 0 3px rgba(184, 149, 82, 0.2);
     }
 
     &.invalid {

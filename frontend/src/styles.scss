@@ -130,12 +130,38 @@ img {
 }
 
 button, input, select, textarea {
-  font-family: inherit;
+  font-family: var(--font-body);
   font-size: inherit;
-  color: inherit;
+  color: var(--color-text-primary);
   border: none;
   outline: none;
   background: transparent;
+}
+
+input, textarea, select {
+  color: #171717; /* Crisp, solid near-black for high contrast */
+  caret-color: var(--color-gold-primary);
+
+  &::placeholder {
+    color: #8c8c8c;
+    opacity: 1;
+  }
+}
+
+/* Fix browser autofill text and background color for readability */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill {
+  -webkit-text-fill-color: #171717 !important;
+  -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important;
+  box-shadow: 0 0 0px 1000px #ffffff inset !important;
+  transition: background-color 5000s ease-in-out 0s;
+  font-family: var(--font-body) !important;
 }
 
 button {
