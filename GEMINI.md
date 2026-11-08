@@ -27,6 +27,7 @@
 - **Aesthetic**: Premium boutique creative agency look with generous whitespace, clear hierarchy, refined imagery, and fluid motion.
 - **Responsiveness**: Fully responsive across desktop, tablet, and mobile devices.
 - **Architecture**: Reusable components, CSS variables for colors, fonts, spacing, animation durations, and easing curves.
+- **Spacing System**: Streamlined luxury proportions (`4.25rem` desktop, `3.25rem` mobile section padding) preventing empty gaps while maintaining boutique elegance.
 
 ---
 
@@ -59,7 +60,9 @@ Clicking any creative pillar from the home showcase opens a dedicated, elaborate
      4. Cinematic Content Marketing & Scriptwriting
      5. Conversion-Focused Email Marketing & Retention
      6. Brand Strategy, Identity & Conversion Websites
+   - **"Our Works" Action**: Direct same-page smooth scroll to the client results showcase (`#what-we-did`).
    - **"What We Did For Our Clients"**: Featured case studies with verifiable metrics (e.g. Lumina Dining +240% footfall, Haven Estates $14.2M sales, Aurora Handcrafted 4.8x ROAS).
+   - **Client Reviews & Endorsements (`#client-reviews`)**: Verified 5-star testimonials with quotes, avatars, client details, and link to share feedback.
    - Dedicated consultation booking action.
 
 2. **Short Films (`/services/short-films`)**:
@@ -102,6 +105,7 @@ Clicking any creative pillar from the home showcase opens a dedicated, elaborate
 ## 8. Premium Fluid Animations
 - **Page Loading**: Elegant initial monogram splash screen with curtain-up transition.
 - **Hero Entrance**: Left-sliding headline and copy paired with right-sliding camera viewfinder.
+- **Scroll-Spy & Navigation Sync**: Real-time viewport position tracking on `window:scroll` and route transitions, dynamically animating the warm gold active underline indicator across Home, Portfolio, Feedback, and Contact.
 - **Scroll Reveals**: Native `ScrollRevealDirective` using `IntersectionObserver` with staggered reveals (`up`, `left`, `right`, `scale`, `fade`).
 - **Card Hover & Tilt**: Native `TiltDirective` for hardware-accelerated 3D perspective mouse tilt with mobile touch guard.
 - **Button Sheen**: Satin gold buttons with animated light sweeps on hover.
@@ -121,3 +125,4 @@ Clicking any creative pillar from the home showcase opens a dedicated, elaborate
 - **Originality**: Do not copy text, images, or layouts from other websites.
 - **Dependencies**: Do not add libraries, packages, or services without asking the user first.
 - **Admin Isolation**: Keep the `/admin` portal routes and authentication guard separate from public pages.
+- **Continuous Documentation & Git Sync**: Keep `GEMINI.md` updated whenever changes are made and push updates to Git alongside feature commits.
