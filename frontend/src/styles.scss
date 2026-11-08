@@ -7,27 +7,28 @@
    ========================================================================== */
 
 :root {
-  /* Color System — Clean White Luxury Palette */
-  --color-bg-primary: #ffffff;             /* Clean white background */
-  --color-bg-surface: #faf9f6;             /* Subtle warm alabaster surface for cards */
-  --color-bg-elevated: #f4f1ea;            /* Hover state & elevated surface */
-  --color-bg-glass: rgba(255, 255, 255, 0.88); /* Frosted white glass */
-  --color-bg-subtle: #f8f8fa;
+  /* Color System — Warm Alabaster, Near-Black & Champagne Gold Palette */
+  --color-bg-primary: #FAF9F6;             /* Main background: Warm alabaster */
+  --color-bg-surface: #ffffff;             /* Cards: Crisp pure white surface */
+  --color-bg-elevated: #ffffff;            /* Elevated card surface */
+  --color-bg-alternate: #EAE5DC;           /* Alternate sections: Warm stone/champagne */
+  --color-bg-glass: rgba(250, 249, 246, 0.94); /* Frosted warm glass */
+  --color-bg-subtle: #f5f2eb;
 
-  --color-gold-primary: #b89552;           /* Warm elegant signature gold */
-  --color-gold-light: #d4af37;             /* Lighter golden highlight */
-  --color-gold-dark: #8e6f30;              /* Deep gold for borders and contrast */
-  --color-gold-glow: rgba(184, 149, 82, 0.2);
-  --color-gold-subtle: rgba(184, 149, 82, 0.08);
+  --color-gold-primary: #C5A15A;           /* Highlighted words & button hover gold */
+  --color-gold-light: #d8b873;             /* Lighter golden highlight */
+  --color-gold-dark: #987836;              /* Deep gold for borders and contrast */
+  --color-gold-glow: rgba(197, 161, 90, 0.25);
+  --color-gold-subtle: rgba(197, 161, 90, 0.1);
 
-  --color-text-primary: #171717;           /* Near-black typography (WCAG AAA against #ffffff) */
-  --color-text-secondary: #4a4a4a;         /* Body & secondary descriptions */
+  --color-text-primary: #171717;           /* Headings: Solid near-black */
+  --color-text-secondary: #444444;         /* Normal text: Charcoal body */
   --color-text-muted: #737373;             /* Captions, dates, meta */
-  --color-text-gold: #b89552;              /* Highlighted gold text */
+  --color-text-gold: #C5A15A;              /* Highlighted words */
 
-  --color-border: #e8e8e8;                 /* Subtle refined card border */
-  --color-border-gold: rgba(184, 149, 82, 0.35);
-  --color-border-gold-focus: #b89552;
+  --color-border: #D6D0C5;                 /* Form borders & subtle card borders */
+  --color-border-gold: rgba(197, 161, 90, 0.35);
+  --color-border-gold-focus: #C5A15A;
 
   --color-success: #10b981;
   --color-error: #ef4444;
@@ -237,7 +238,7 @@ button {
    ========================================================================== */
 
 .gold-gradient-text {
-  background: linear-gradient(135deg, #b89552 0%, #d4af37 40%, #8e6f30 80%, #b89552 100%);
+  background: linear-gradient(135deg, #C5A15A 0%, #d8b873 40%, #987836 80%, #C5A15A 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -331,11 +332,11 @@ button {
 }
 
 .btn-gold {
-  background: linear-gradient(135deg, #d4af37 0%, #b89552 100%);
+  background: #171717;
   color: #ffffff;
   font-weight: 600;
-  box-shadow: var(--shadow-gold);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 14px rgba(23, 23, 23, 0.15);
+  border: 1px solid #171717;
 
   /* Luminous sheen sweep */
   &::before {
@@ -345,14 +346,16 @@ button {
     left: -120%;
     width: 80%;
     height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    background: linear-gradient(90deg, transparent, rgba(197, 161, 90, 0.4), transparent);
     transform: skewX(-25deg);
     pointer-events: none;
   }
 
   &:hover {
-    background: linear-gradient(135deg, #e0be4d 0%, #c4a15d 100%);
-    box-shadow: var(--shadow-gold-lg);
+    background: #C5A15A;
+    border-color: #C5A15A;
+    color: #ffffff;
+    box-shadow: 0 8px 24px -4px rgba(197, 161, 90, 0.4);
     transform: translateY(-3px);
 
     &::before {
@@ -363,16 +366,16 @@ button {
 
 .btn-outline {
   background: #ffffff;
-  color: var(--color-text-primary);
+  color: #171717;
   border: 1px solid var(--color-border);
   box-shadow: var(--shadow-sm);
 
   &:hover {
-    border-color: var(--color-gold-primary);
-    color: var(--color-gold-dark);
-    background: var(--color-gold-subtle);
+    border-color: #C5A15A;
+    color: #171717;
+    background: #ffffff;
     transform: translateY(-3px);
-    box-shadow: 0 8px 24px -4px rgba(184, 149, 82, 0.15);
+    box-shadow: 0 8px 20px -4px rgba(197, 161, 90, 0.2);
   }
 }
 

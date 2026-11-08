@@ -17,10 +17,14 @@
 
 ## 3. Design System & Typography
 - **Color Palette**:
-  - Clean white background (`#FFFFFF`)
-  - Near-black typography (`#171717` body, `#111111` headings)
-  - Warm elegant gold accents (`#B89552` primary, `#D4AF37` highlights, `#8C6D32` dark accents)
-  - Luxury surface cards: `#FAFAF8` with subtle gold borders (`rgba(184, 149, 82, 0.2)`)
+  - Main background: Warm luxury alabaster canvas (`#FAF9F6`)
+  - Headings: Solid near-black (`#171717`)
+  - Normal text: Charcoal body (`#444444`)
+  - Highlighted words & accents: Rich champagne gold (`#C5A15A`)
+  - Buttons: Solid near-black luxury buttons (`#171717`) transitioning to gold (`#C5A15A`) on hover
+  - Cards: Crisp elevated pure white (`#FFFFFF`) with refined borders (`#D6D0C5`)
+  - Alternate sections: Warm stone / champagne (`#EAE5DC`)
+  - Form fields: Clean pure white (`#FFFFFF`) with warm sand borders (`#D6D0C5`) and gold focus rings (`#C5A15A`)
 - **Typography**:
   - Headings: **Playfair Display** (high-contrast luxury serif)
   - Body Text & UI: **Inter** (clean, readable sans-serif)
