@@ -1,4 +1,5 @@
-import { Injectable, signal, computed } from '@angular/core';
+import { Injectable, computed, signal } from '@angular/core';
+
 import { TestimonialItem } from '../models/testimonial.model';
 
 @Injectable({

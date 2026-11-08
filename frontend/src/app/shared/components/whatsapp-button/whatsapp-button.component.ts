@@ -7,7 +7,7 @@ import { Component, input } from '@angular/core';
   styleUrl: './whatsapp-button.component.scss'
 })
 export class WhatsAppButtonComponent {
-  phoneNumber = input<string>('15551234567');
+  phoneNumber = input<string>('919962684482');
   defaultMessage = input<string>('Hi Moments Freeze team, I would like to inquire about your digital marketing and video production services.');
 
   get whatsappUrl(): string {
