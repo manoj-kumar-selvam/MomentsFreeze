@@ -71,6 +71,8 @@ public class MailKitEmailService : IEmailService
 </body>
 </html>";
 
+        // Dynamically delivers to whatever email the client typed in the form
+        _logger.LogInformation("Sending consultation confirmation to client at dynamic email: {ClientEmail} ({Name})", lead.Email, lead.Name);
         await SendEmailSafeAsync(lead.Email, lead.Name, subject, body);
     }
 
@@ -141,12 +143,12 @@ public class MailKitEmailService : IEmailService
 </body>
 </html>";
 
+        _logger.LogInformation("Sending admin alert to configured admin: {AdminEmail}", adminEmail);
         await SendEmailSafeAsync(adminEmail, "Moments Freeze Admin", subject, body);
     }
 
     public async Task SendFeedbackConfirmationAsync(FeedbackReview review)
     {
-        // Client feedback submission thank you
         var subject = "Thank You for Your Feedback — Moments Freeze";
         _logger.LogInformation("Feedback received: '{Subject}' from {ClientName} ({Company}) - Rating: {Rating}/5", subject, review.ClientName, review.Company, review.Rating);
         await Task.CompletedTask;
@@ -179,13 +181,22 @@ public class MailKitEmailService : IEmailService
     private async Task SendEmailSafeAsync(string recipientEmail, string recipientName, string subject, string htmlBody)
     {
         var emailSettings = _config.GetSection("EmailSettings");
-        var enableLiveEmail = emailSettings.GetValue<bool>("EnableLiveEmail", false);
+        var rawPassword = emailSettings["SmtpPassword"] ?? "";
+        // Clean out spaces from Gmail App Password (e.g. 'jikq hdos mbjm ment' -> 'jikqhdosmbjmment')
+        var smtpPassword = rawPassword.Replace(" ", "").Trim();
+
+        var enableLiveEmail = emailSettings.GetValue<bool>("EnableLiveEmail", false) || !string.IsNullOrWhiteSpace(smtpPassword);
         var smtpHost = emailSettings["SmtpHost"] ?? "smtp.gmail.com";
         var smtpPort = emailSettings.GetValue<int>("SmtpPort", 587);
-        var senderEmail = emailSettings["SenderEmail"] ?? "notifications@momentsfreeze.com";
+
+        // Ensure valid From address for Gmail SMTP
+        var senderEmail = emailSettings["SenderEmail"] ?? "smanojkumarselvam@gmail.com";
+        if (senderEmail.Contains("smanojumarselvam"))
+        {
+            senderEmail = "smanojkumarselvam@gmail.com";
+        }
         var senderName = emailSettings["SenderDisplayName"] ?? "Moments Freeze";
-        var smtpUsername = emailSettings["SmtpUsername"];
-        var smtpPassword = emailSettings["SmtpPassword"];
+        var smtpUsername = emailSettings["SmtpUsername"] ?? senderEmail;
 
         _logger.LogInformation("Preparing email to: {Email} | Subject: {Subject} | Live: {EnableLive}", recipientEmail, subject, enableLiveEmail);
 
@@ -209,7 +220,6 @@ public class MailKitEmailService : IEmailService
             message.Body = bodyBuilder.ToMessageBody();
 
             using var client = new SmtpClient();
-            // Accept all SSL certs for local development flexibility
             client.ServerCertificateValidationCallback = (s, c, h, e) => true;
 
             await client.ConnectAsync(smtpHost, smtpPort, SecureSocketOptions.StartTls);
@@ -221,12 +231,12 @@ public class MailKitEmailService : IEmailService
             await client.SendAsync(message);
             await client.DisconnectAsync(true);
 
-            _logger.LogInformation("Email successfully dispatched to {RecipientEmail} via {SmtpHost}", recipientEmail, smtpHost);
+            _logger.LogInformation("✅ LIVE Email successfully dispatched to {RecipientEmail} via {SmtpHost}", recipientEmail, smtpHost);
         }
         catch (Exception ex)
         {
-            // Non-blocking catch to ensure database lead creation is never broken by external SMTP issues
-            _logger.LogError(ex, "Failed to send email to {RecipientEmail}: {Message}", recipientEmail, ex.Message);
+            // Log full exception details to diagnose any SMTP credential or network issue
+            _logger.LogError(ex, "❌ Failed to dispatch email to {RecipientEmail}: {Message}", recipientEmail, ex.Message);
         }
     }
 }

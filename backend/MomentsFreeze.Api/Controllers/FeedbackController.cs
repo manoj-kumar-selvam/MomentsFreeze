@@ -59,17 +59,14 @@ public class FeedbackController : ControllerBase
 
         _logger.LogInformation("New feedback submitted by {ClientName} ({Company})", review.ClientName, review.Company);
 
-        _ = Task.Run(async () =>
+        try
         {
-            try
-            {
-                await _emailService.SendAdminFeedbackAlertAsync(review);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Background error sending feedback alert for review {Id}", review.Id);
-            }
-        });
+            await _emailService.SendAdminFeedbackAlertAsync(review);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error sending feedback alert for review {Id}: {Message}", review.Id, ex.Message);
+        }
 
         return Ok(new
         {

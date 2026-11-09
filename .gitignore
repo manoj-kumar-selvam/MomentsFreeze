@@ -38,3 +38,5 @@ tmp/
 
 # Nested clone
 MomentsFreeze/
+
+.vs/

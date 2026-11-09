@@ -55,19 +55,18 @@ public class ConsultationsController : ControllerBase
 
         _logger.LogInformation("New consultation lead created with ID: {Id} for {Name} ({Email})", lead.Id, lead.Name, lead.Email);
 
-        // Asynchronously dispatch emails (non-blocking for fast UI response)
-        _ = Task.Run(async () =>
+        try
         {
-            try
-            {
-                await _emailService.SendConsultationConfirmationAsync(lead);
-                await _emailService.SendAdminConsultationAlertAsync(lead);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Background error sending consultation emails for lead {Id}", lead.Id);
-            }
-        });
+            // 1. Send personalized confirmation email directly to the user's dynamic email address
+            await _emailService.SendConsultationConfirmationAsync(lead);
+
+            // 2. Send instant lead notification to admin recipient (smanojkumarselvam@gmail.com)
+            await _emailService.SendAdminConsultationAlertAsync(lead);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error dispatching consultation emails for lead {Id} to {Email}: {Message}", lead.Id, lead.Email, ex.Message);
+        }
 
         return Ok(new
         {
