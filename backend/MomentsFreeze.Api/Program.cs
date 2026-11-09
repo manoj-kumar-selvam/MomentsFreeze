@@ -7,6 +7,13 @@ using MomentsFreeze.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Cloud Deployment Port Binding (e.g. Render, Railway, Cloud Run)
+var cloudPort = Environment.GetEnvironmentVariable("PORT");
+if (!string.IsNullOrEmpty(cloudPort))
+{
+    builder.WebHost.UseUrls($"http://*:{cloudPort}");
+}
+
 // 1. Configure Services & Controllers
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
@@ -64,16 +71,32 @@ builder.Services.AddAuthentication(options =>
 
 builder.Services.AddAuthorization();
 
-// 5. Configure Cross-Origin Resource Sharing (CORS) for Angular
+// 5. Configure Cross-Origin Resource Sharing (CORS) for Angular (Localhost & Production)
 const string corsPolicyName = "MomentsFreezeAngularCors";
 builder.Services.AddCors(options =>
 {
     options.AddPolicy(corsPolicyName, policy =>
     {
-        policy.WithOrigins("http://localhost:4200", "https://localhost:4200", "http://127.0.0.1:4200")
-              .AllowAnyHeader()
-              .AllowAnyMethod()
-              .AllowCredentials();
+        policy.SetIsOriginAllowed(origin =>
+        {
+            if (string.IsNullOrWhiteSpace(origin)) return false;
+            try
+            {
+                var uri = new Uri(origin);
+                return uri.Host == "localhost" 
+                    || uri.Host == "127.0.0.1" 
+                    || uri.Host.EndsWith("netlify.app", StringComparison.OrdinalIgnoreCase)
+                    || uri.Host.EndsWith("vercel.app", StringComparison.OrdinalIgnoreCase)
+                    || uri.Host.EndsWith("momentsfreeze.com", StringComparison.OrdinalIgnoreCase);
+            }
+            catch
+            {
+                return false;
+            }
+        })
+        .AllowAnyHeader()
+        .AllowAnyMethod()
+        .AllowCredentials();
     });
 });
 

@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 import { ConsultationRequest, LeadStatus } from '../models/consultation.model';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -11,8 +12,8 @@ export class ConsultationService {
   private http = inject(HttpClient);
   private readonly storageKey = 'mf_consultations';
 
-  // .NET 10 API Gateway (Dispatches confirmation email to client + alert to admin)
-  private readonly apiUrl = 'http://localhost:5000/api/consultations';
+  // .NET 10 API Gateway (Auto-switches: localhost:5000 in dev -> live Render URL in production)
+  private readonly apiUrl = `${environment.apiUrl}/consultations`;
 
   private consultationsSignal = signal<ConsultationRequest[]>(this.loadFromStorage());
   readonly items = this.consultationsSignal.asReadonly();

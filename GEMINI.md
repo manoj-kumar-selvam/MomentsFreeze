@@ -110,9 +110,13 @@ Clicking any creative pillar from the home showcase opens a dedicated, elaborate
 
 ---
 
-## 8. Backend & Dual-Mode Architecture
-- **Option 2 (Production Active)**: Direct Serverless Email Gateway (Web3Forms) — 100% Free Forever, Zero Database Hosting Required.
-- **Option 1 (Alternative Self-Hosted Backend)**: .NET 10 LTS Web API (`MomentsFreeze.Api`) with MailKit SMTP (`smtp.gmail.com`) available in `backend/` for self-hosted infrastructure.
+## 8. Backend & Production Deployment Architecture
+- **Active Email Gateway (.NET 10 LTS)**: Lightweight, high-speed API (`MomentsFreeze.Api`) with MailKit SMTP dispatching dual emails (personalized luxury client confirmation + instant admin notification to `smanojkumarselvam@gmail.com`) with zero database dependency.
+- **Production Free Hosting**:
+  - **Frontend (Netlify)**: Automated 1-click CI/CD via `netlify.toml` with global edge CDN, custom domain support, and SSL.
+  - **Backend (Render)**: Containerized web service via `backend/Dockerfile` with automatic port detection and environment variables.
+- **Environment Management**: Angular environment file swapping (`src/environments/environment.ts` for localhost vs `environment.prod.ts` for live production API).
+- **Wildcard Production CORS**: Permissive policy allowing `localhost:4200`, `*.netlify.app`, `*.vercel.app`, and `momentsfreeze.com`.
 - **Admin Lead Inspection**: Real-time "View Details" modal in the Admin Dashboard with full client brief, click-to-email (`mailto:`), click-to-call (`tel:`), status workflow (`New`, `InProgress`, `Contacted`, `Closed`), and staff notes.
 
 ---
