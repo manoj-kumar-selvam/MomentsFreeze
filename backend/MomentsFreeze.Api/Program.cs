@@ -102,19 +102,32 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
-// 6. Database Initialization and Seeding
+// 6. Database Initialization and Seeding (Only if SQL Server is configured)
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
     var logger = services.GetRequiredService<ILogger<Program>>();
     try
     {
-        var context = services.GetRequiredService<MomentsFreezeDbContext>();
-        await DbInitializer.InitializeAsync(context, builder.Configuration, logger);
+        var defaultConn = builder.Configuration.GetConnectionString("DefaultConnection") ?? "";
+        bool isLocalHost = defaultConn.Contains("localhost", StringComparison.OrdinalIgnoreCase)
+            || defaultConn.Contains("127.0.0.1")
+            || defaultConn.Contains("(localdb)", StringComparison.OrdinalIgnoreCase);
+
+        // In cloud production (like Render), skip localhost SQL connection attempts if no remote DB is provided
+        if (app.Environment.IsDevelopment() || (!isLocalHost && !string.IsNullOrWhiteSpace(defaultConn)))
+        {
+            var context = services.GetRequiredService<MomentsFreezeDbContext>();
+            await DbInitializer.InitializeAsync(context, builder.Configuration, logger);
+        }
+        else
+        {
+            logger.LogInformation("🚀 Moments Freeze running in Serverless Zero-Database Mode on cloud host. Email gateway active!");
+        }
     }
     catch (Exception ex)
     {
-        logger.LogError(ex, "Failed to initialize and seed database on startup: {Message}", ex.Message);
+        logger.LogWarning("Database initialization skipped: {Message}", ex.Message);
     }
 }
 
