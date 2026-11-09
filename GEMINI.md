@@ -112,6 +112,7 @@ Clicking any creative pillar from the home showcase opens a dedicated, elaborate
 
 ## 8. Backend & Production Deployment Architecture
 - **Active Email Gateway (.NET 10 LTS)**: Lightweight, high-speed API (`MomentsFreeze.Api`) with MailKit SMTP dispatching dual emails (personalized luxury client confirmation + instant admin notification to `smanojkumarselvam@gmail.com`) with zero database dependency.
+- **Resilient Cloud Startup (Zero-Database Mode)**: When deployed on cloud platforms like Render without a remote SQL database, the API detects the absence of a cloud SQL connection string, skips localhost connection attempts, and boots in zero-database mode so email dispatching remains 100% functional.
 - **Production Free Hosting**:
   - **Frontend (Netlify)**: Automated 1-click CI/CD via `netlify.toml` with global edge CDN, custom domain support, and SSL.
   - **Backend (Render)**: Containerized web service via `backend/Dockerfile` with automatic port detection and environment variables.
