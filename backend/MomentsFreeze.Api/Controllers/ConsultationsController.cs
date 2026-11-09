@@ -14,15 +14,18 @@ public class ConsultationsController : ControllerBase
 {
     private readonly MomentsFreezeDbContext _context;
     private readonly IEmailService _emailService;
+    private readonly IConfiguration _config;
     private readonly ILogger<ConsultationsController> _logger;
 
     public ConsultationsController(
         MomentsFreezeDbContext context,
         IEmailService emailService,
+        IConfiguration config,
         ILogger<ConsultationsController> logger)
     {
         _context = context;
         _emailService = emailService;
+        _config = config;
         _logger = logger;
     }
 
@@ -51,16 +54,28 @@ public class ConsultationsController : ControllerBase
             CreatedAt = DateTime.UtcNow
         };
 
-        // Resilient database save: Never fail email delivery if SQL Server is absent or offline
-        try
+        // Resilient database save: Skip localhost connection attempts on cloud production (e.g. Render)
+        var defaultConn = _config.GetConnectionString("DefaultConnection") ?? "";
+        bool isLocalHost = defaultConn.Contains("localhost", StringComparison.OrdinalIgnoreCase)
+            || defaultConn.Contains("127.0.0.1")
+            || defaultConn.Contains("(localdb)", StringComparison.OrdinalIgnoreCase);
+
+        if (!isLocalHost && !string.IsNullOrWhiteSpace(defaultConn))
         {
-            await _context.ConsultationLeads.AddAsync(lead);
-            await _context.SaveChangesAsync();
-            _logger.LogInformation("New consultation lead saved to database with ID: {Id} for {Name} ({Email})", lead.Id, lead.Name, lead.Email);
+            try
+            {
+                await _context.ConsultationLeads.AddAsync(lead);
+                await _context.SaveChangesAsync();
+                _logger.LogInformation("New consultation lead saved to database with ID: {Id} for {Name} ({Email})", lead.Id, lead.Name, lead.Email);
+            }
+            catch (Exception dbEx)
+            {
+                _logger.LogWarning("Database offline ({Message}). Proceeding with direct live email dispatching.", dbEx.Message);
+            }
         }
-        catch (Exception dbEx)
+        else
         {
-            _logger.LogWarning("Database offline ({Message}). Proceeding with direct live email dispatching.", dbEx.Message);
+            _logger.LogInformation("Running in Serverless Zero-Database Mode. Skipping SQL write to avoid timeout on cloud host.");
         }
 
         try
