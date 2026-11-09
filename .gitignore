@@ -12,6 +12,8 @@ dist/
 # .NET / C# build outputs (Phase 2)
 bin/
 obj/
+**/bin/
+**/obj/
 *.user
 *.suo
 *.userosscache

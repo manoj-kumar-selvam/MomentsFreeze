@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/backend/">
+    <Project Path="backend/MomentsFreeze.Api/MomentsFreeze.Api.csproj" />
+  </Folder>
+</Solution>

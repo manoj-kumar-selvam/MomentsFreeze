@@ -1,3 +1,5 @@
+export type LeadStatus = 'New' | 'InProgress' | 'Contacted' | 'Closed';
+
 export interface ConsultationRequest {
   id?: string;
   name: string;
@@ -6,5 +8,7 @@ export interface ConsultationRequest {
   serviceInterested: string;
   message: string;
   createdAt?: string;
-  status?: 'New' | 'Contacted' | 'Closed';
+  updatedAt?: string;
+  status?: LeadStatus;
+  adminNotes?: string;
 }

@@ -1,11 +1,16 @@
-import { Injectable, signal, computed } from '@angular/core';
+import { Injectable, signal, computed, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { catchError } from 'rxjs/operators';
+import { of } from 'rxjs';
 import { PortfolioItem } from '../models/portfolio.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class PortfolioService {
+  private http = inject(HttpClient);
   private readonly storageKey = 'mf_portfolio_items_v2';
+  private readonly apiUrl = 'http://localhost:5000/api/portfolio';
 
   private readonly initialProjects: PortfolioItem[] = [
     {
@@ -42,7 +47,7 @@ export class PortfolioService {
       thumbnailUrl: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80',
       featured: true,
       summary: 'Dummy case study: architectural photography and a short film still. Replace with a real project.',
-      challenge: 'Luxury estates over \$1.5M were lingering on the regional market due to generic real estate photography and ineffective traditional print ads.',
+      challenge: 'Luxury estates over $1.5M were lingering on the regional market due to generic real estate photography and ineffective traditional print ads.',
       solution: 'We deployed 4K drone cinematography and sunset interior walkthroughs, coupled with Google Search ads focused on luxury relocation keywords and geo-fenced executive retargeting.',
       metrics: [
         { label: 'Qualified Buyer Inquiries', value: '+210%', note: 'Verified pre-approved buyers' },
@@ -115,7 +120,7 @@ export class PortfolioService {
       solution: 'Created dynamic cinematic workout reels featuring real members, coupled with a 7-day VIP trial funnel that automatically routed leads to WhatsApp coaches.',
       metrics: [
         { label: 'New Annual Members', value: '240+', note: 'Achieved in 60-day blitz' },
-        { label: 'Cost Per Member Acquired', value: '-42%', note: 'Reduced from \$85 to \$49' }
+        { label: 'Cost Per Member Acquired', value: '-42%', note: 'Reduced from $85 to $49' }
       ],
       galleryUrls: [
         'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80'
@@ -152,10 +157,37 @@ export class PortfolioService {
   readonly featuredItems = computed(() => this.portfolioSignal().filter(p => p.featured));
 
   constructor() {
-    // If nothing was in storage, save initial seed
     if (!localStorage.getItem(this.storageKey)) {
       this.saveToStorage(this.initialProjects);
     }
+    this.refreshFromApi();
+  }
+
+  refreshFromApi(): void {
+    this.http.get<any[]>(this.apiUrl).pipe(
+      catchError(() => of([]))
+    ).subscribe(apiProjects => {
+      if (apiProjects && apiProjects.length > 0) {
+        const mapped: PortfolioItem[] = apiProjects.map(p => ({
+          id: p.id,
+          slug: p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
+          title: p.title,
+          client: p.client,
+          industry: p.industry,
+          service: p.service,
+          thumbnailUrl: p.thumbnailUrl,
+          featured: p.featured,
+          summary: p.summary,
+          challenge: p.challenge,
+          solution: p.solution,
+          metrics: p.metrics || [],
+          galleryUrls: p.galleryUrls || [],
+          completionDate: p.completionDate
+        }));
+        this.portfolioSignal.set(mapped);
+        this.saveToStorage(mapped);
+      }
+    });
   }
 
   private loadFromStorage(): PortfolioItem[] {
@@ -192,6 +224,24 @@ export class PortfolioService {
     const updated = [newItem, ...this.portfolioSignal()];
     this.portfolioSignal.set(updated);
     this.saveToStorage(updated);
+
+    // Call API in background
+    this.http.post(this.apiUrl, {
+      title: item.title,
+      client: item.client,
+      industry: item.industry,
+      service: item.service,
+      summary: item.summary,
+      challenge: item.challenge,
+      solution: item.solution,
+      thumbnailUrl: item.thumbnailUrl,
+      featured: item.featured,
+      metricLabel: item.metrics?.[0]?.label || 'Revenue Growth',
+      metricValue: item.metrics?.[0]?.value || '+180%',
+      galleryUrls: item.galleryUrls,
+      completionDate: item.completionDate
+    }).pipe(catchError(() => of(null))).subscribe();
+
     return newItem;
   }
 
@@ -204,11 +254,18 @@ export class PortfolioService {
     });
     this.portfolioSignal.set(updated);
     this.saveToStorage(updated);
+
+    if (updates.featured !== undefined) {
+      this.http.patch(`${this.apiUrl}/${id}/featured`, { featured: updates.featured })
+        .pipe(catchError(() => of(null))).subscribe();
+    }
   }
 
   deleteItem(id: string): void {
     const updated = this.portfolioSignal().filter(item => item.id !== id);
     this.portfolioSignal.set(updated);
     this.saveToStorage(updated);
+
+    this.http.delete(`${this.apiUrl}/${id}`).pipe(catchError(() => of(null))).subscribe();
   }
 }

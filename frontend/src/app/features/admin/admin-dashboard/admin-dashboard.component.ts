@@ -1,19 +1,20 @@
 import { Component, signal, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { SlicePipe } from '@angular/common';
+import { SlicePipe, DatePipe } from '@angular/common';
 import { AuthService } from '../../../core/services/auth.service';
 import { PortfolioService } from '../../../core/services/portfolio.service';
 import { TestimonialService } from '../../../core/services/testimonial.service';
 import { ConsultationService } from '../../../core/services/consultation.service';
 import { PortfolioItem } from '../../../core/models/portfolio.model';
 import { TestimonialItem } from '../../../core/models/testimonial.model';
+import { ConsultationRequest, LeadStatus } from '../../../core/models/consultation.model';
 import { SeoService } from '../../../core/services/seo.service';
 
 @Component({
   selector: 'app-admin-dashboard',
   standalone: true,
-  imports: [FormsModule, RouterLink, SlicePipe],
+  imports: [FormsModule, RouterLink, SlicePipe, DatePipe],
   templateUrl: './admin-dashboard.component.html',
   styleUrl: './admin-dashboard.component.scss'
 })
@@ -29,6 +30,12 @@ export class AdminDashboardComponent {
   portfolioItems = this.portfolioService.items;
   testimonials = this.testimonialService.items;
   consultationLeads = this.consultationService.items;
+
+  // Selected Lead Modal state
+  selectedLead = signal<ConsultationRequest | null>(null);
+  currentLeadStatus = signal<LeadStatus>('New');
+  leadAdminNotes = signal<string>('');
+  isUpdatingLead = signal<boolean>(false);
 
   // New Project Form state
   showAddProject = signal(false);
@@ -70,6 +77,52 @@ export class AdminDashboardComponent {
 
   setTab(tab: 'portfolio' | 'testimonials' | 'leads'): void {
     this.activeTab.set(tab);
+    if (tab === 'leads') {
+      this.consultationService.refreshLeads();
+    }
+  }
+
+  // Lead Modal Actions
+  openLeadDetails(lead: ConsultationRequest): void {
+    this.selectedLead.set(lead);
+    this.currentLeadStatus.set(lead.status || 'New');
+    this.leadAdminNotes.set(lead.adminNotes || '');
+  }
+
+  closeLeadDetails(): void {
+    this.selectedLead.set(null);
+  }
+
+  saveLeadStatus(): void {
+    const lead = this.selectedLead();
+    if (!lead || !lead.id) return;
+
+    this.isUpdatingLead.set(true);
+    this.consultationService.updateLeadStatus(lead.id, this.currentLeadStatus(), this.leadAdminNotes()).subscribe({
+      next: () => {
+        this.isUpdatingLead.set(false);
+        this.selectedLead.set({
+          ...lead,
+          status: this.currentLeadStatus(),
+          adminNotes: this.leadAdminNotes(),
+          updatedAt: new Date().toISOString()
+        });
+      },
+      error: () => {
+        this.isUpdatingLead.set(false);
+      }
+    });
+  }
+
+  deleteLead(id?: string): void {
+    if (!id) return;
+    if (confirm('Are you sure you want to permanently delete this lead?')) {
+      this.consultationService.deleteLead(id).subscribe(() => {
+        if (this.selectedLead()?.id === id) {
+          this.closeLeadDetails();
+        }
+      });
+    }
   }
 
   // Portfolio actions

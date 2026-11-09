@@ -1,12 +1,16 @@
-import { Injectable, computed, signal } from '@angular/core';
-
+import { Injectable, computed, signal, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { catchError } from 'rxjs/operators';
+import { of } from 'rxjs';
 import { TestimonialItem } from '../models/testimonial.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class TestimonialService {
+  private http = inject(HttpClient);
   private readonly storageKey = 'mf_testimonials';
+  private readonly apiUrl = 'http://localhost:5000/api/feedback';
 
   private readonly initialTestimonials: TestimonialItem[] = [
     {
@@ -80,6 +84,33 @@ export class TestimonialService {
     if (!localStorage.getItem(this.storageKey)) {
       this.saveToStorage(this.initialTestimonials);
     }
+    this.refreshFromApi();
+  }
+
+  refreshFromApi(): void {
+    this.http.get<any[]>(this.apiUrl).pipe(
+      catchError(() => of([]))
+    ).subscribe(apiReviews => {
+      if (apiReviews && apiReviews.length > 0) {
+        const mapped: TestimonialItem[] = apiReviews.map(r => ({
+          id: r.id,
+          clientName: r.clientName,
+          role: r.role,
+          company: r.company,
+          industry: r.industry || 'Marketing',
+          quote: r.quote,
+          rating: r.rating,
+          avatarUrl: r.avatarUrl,
+          videoUrl: r.videoUrl,
+          featured: r.featured,
+          serviceCategory: r.serviceCategory,
+          recommendation: r.recommendation,
+          date: r.createdAt ? r.createdAt.split('T')[0] : new Date().toISOString().split('T')[0]
+        }));
+        this.testimonialsSignal.set(mapped);
+        this.saveToStorage(mapped);
+      }
+    });
   }
 
   private loadFromStorage(): TestimonialItem[] {
@@ -111,6 +142,19 @@ export class TestimonialService {
     const updated = [newItem, ...this.testimonialsSignal()];
     this.testimonialsSignal.set(updated);
     this.saveToStorage(updated);
+
+    // Call API in background
+    this.http.post(this.apiUrl, {
+      clientName: item.clientName,
+      role: item.role,
+      company: item.company,
+      serviceCategory: item.serviceCategory,
+      quote: item.quote,
+      rating: item.rating,
+      recommendation: item.recommendation ?? true,
+      avatarUrl: item.avatarUrl
+    }).pipe(catchError(() => of(null))).subscribe();
+
     return newItem;
   }
 
@@ -118,5 +162,8 @@ export class TestimonialService {
     const updated = this.testimonialsSignal().filter(t => t.id !== id);
     this.testimonialsSignal.set(updated);
     this.saveToStorage(updated);
+
+    // Call API in background
+    this.http.delete(`${this.apiUrl}/${id}`).pipe(catchError(() => of(null))).subscribe();
   }
 }
