@@ -1,16 +1,11 @@
-import { Injectable, signal, computed, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { catchError } from 'rxjs/operators';
-import { of } from 'rxjs';
+import { Injectable, signal, computed } from '@angular/core';
 import { PortfolioItem } from '../models/portfolio.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class PortfolioService {
-  private http = inject(HttpClient);
   private readonly storageKey = 'mf_portfolio_items_v2';
-  private readonly apiUrl = 'http://localhost:5000/api/portfolio';
 
   private readonly initialProjects: PortfolioItem[] = [
     {
@@ -160,34 +155,6 @@ export class PortfolioService {
     if (!localStorage.getItem(this.storageKey)) {
       this.saveToStorage(this.initialProjects);
     }
-    this.refreshFromApi();
-  }
-
-  refreshFromApi(): void {
-    this.http.get<any[]>(this.apiUrl).pipe(
-      catchError(() => of([]))
-    ).subscribe(apiProjects => {
-      if (apiProjects && apiProjects.length > 0) {
-        const mapped: PortfolioItem[] = apiProjects.map(p => ({
-          id: p.id,
-          slug: p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
-          title: p.title,
-          client: p.client,
-          industry: p.industry,
-          service: p.service,
-          thumbnailUrl: p.thumbnailUrl,
-          featured: p.featured,
-          summary: p.summary,
-          challenge: p.challenge,
-          solution: p.solution,
-          metrics: p.metrics || [],
-          galleryUrls: p.galleryUrls || [],
-          completionDate: p.completionDate
-        }));
-        this.portfolioSignal.set(mapped);
-        this.saveToStorage(mapped);
-      }
-    });
   }
 
   private loadFromStorage(): PortfolioItem[] {
@@ -224,24 +191,6 @@ export class PortfolioService {
     const updated = [newItem, ...this.portfolioSignal()];
     this.portfolioSignal.set(updated);
     this.saveToStorage(updated);
-
-    // Call API in background
-    this.http.post(this.apiUrl, {
-      title: item.title,
-      client: item.client,
-      industry: item.industry,
-      service: item.service,
-      summary: item.summary,
-      challenge: item.challenge,
-      solution: item.solution,
-      thumbnailUrl: item.thumbnailUrl,
-      featured: item.featured,
-      metricLabel: item.metrics?.[0]?.label || 'Revenue Growth',
-      metricValue: item.metrics?.[0]?.value || '+180%',
-      galleryUrls: item.galleryUrls,
-      completionDate: item.completionDate
-    }).pipe(catchError(() => of(null))).subscribe();
-
     return newItem;
   }
 
@@ -254,18 +203,11 @@ export class PortfolioService {
     });
     this.portfolioSignal.set(updated);
     this.saveToStorage(updated);
-
-    if (updates.featured !== undefined) {
-      this.http.patch(`${this.apiUrl}/${id}/featured`, { featured: updates.featured })
-        .pipe(catchError(() => of(null))).subscribe();
-    }
   }
 
   deleteItem(id: string): void {
     const updated = this.portfolioSignal().filter(item => item.id !== id);
     this.portfolioSignal.set(updated);
     this.saveToStorage(updated);
-
-    this.http.delete(`${this.apiUrl}/${id}`).pipe(catchError(() => of(null))).subscribe();
   }
 }

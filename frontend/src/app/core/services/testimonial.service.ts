@@ -10,7 +10,8 @@ import { TestimonialItem } from '../models/testimonial.model';
 export class TestimonialService {
   private http = inject(HttpClient);
   private readonly storageKey = 'mf_testimonials';
-  private readonly apiUrl = 'http://localhost:5000/api/feedback';
+  private readonly web3FormsUrl = 'https://api.web3forms.com/submit';
+  private readonly accessKey = 'c5c21acd-d629-42e3-a5c3-cda09275d390';
 
   private readonly initialTestimonials: TestimonialItem[] = [
     {
@@ -84,33 +85,6 @@ export class TestimonialService {
     if (!localStorage.getItem(this.storageKey)) {
       this.saveToStorage(this.initialTestimonials);
     }
-    this.refreshFromApi();
-  }
-
-  refreshFromApi(): void {
-    this.http.get<any[]>(this.apiUrl).pipe(
-      catchError(() => of([]))
-    ).subscribe(apiReviews => {
-      if (apiReviews && apiReviews.length > 0) {
-        const mapped: TestimonialItem[] = apiReviews.map(r => ({
-          id: r.id,
-          clientName: r.clientName,
-          role: r.role,
-          company: r.company,
-          industry: r.industry || 'Marketing',
-          quote: r.quote,
-          rating: r.rating,
-          avatarUrl: r.avatarUrl,
-          videoUrl: r.videoUrl,
-          featured: r.featured,
-          serviceCategory: r.serviceCategory,
-          recommendation: r.recommendation,
-          date: r.createdAt ? r.createdAt.split('T')[0] : new Date().toISOString().split('T')[0]
-        }));
-        this.testimonialsSignal.set(mapped);
-        this.saveToStorage(mapped);
-      }
-    });
   }
 
   private loadFromStorage(): TestimonialItem[] {
@@ -143,17 +117,27 @@ export class TestimonialService {
     this.testimonialsSignal.set(updated);
     this.saveToStorage(updated);
 
-    // Call API in background
-    this.http.post(this.apiUrl, {
-      clientName: item.clientName,
-      role: item.role,
+    // Send instant email notification to admin via Web3Forms
+    const payload = {
+      access_key: this.accessKey,
+      name: item.clientName,
       company: item.company,
+      role: item.role,
+      rating: `${item.rating} / 5 Stars`,
       serviceCategory: item.serviceCategory,
       quote: item.quote,
-      rating: item.rating,
-      recommendation: item.recommendation ?? true,
-      avatarUrl: item.avatarUrl
-    }).pipe(catchError(() => of(null))).subscribe();
+      subject: `⭐ [New Testimonial] ${item.clientName} (${item.company}) — ${item.rating} Stars`,
+      from_name: 'Moments Freeze Reviews'
+    };
+
+    this.http.post(this.web3FormsUrl, payload, {
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      }
+    }).pipe(
+      catchError(() => of(null))
+    ).subscribe();
 
     return newItem;
   }
@@ -162,8 +146,5 @@ export class TestimonialService {
     const updated = this.testimonialsSignal().filter(t => t.id !== id);
     this.testimonialsSignal.set(updated);
     this.saveToStorage(updated);
-
-    // Call API in background
-    this.http.delete(`${this.apiUrl}/${id}`).pipe(catchError(() => of(null))).subscribe();
   }
 }

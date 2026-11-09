@@ -100,22 +100,19 @@ Clicking any creative pillar from the home showcase opens a dedicated, elaborate
 ---
 
 ## 7. Client Feedback & Lead System (`#feedback` & `#contact`)
-- **Consultation Form**: Intake for client name, phone, email, service requested, and message brief. Persists to SQL Server (`ConsultationLeads`) and dispatches dual emails.
+- **Consultation Form**: Intake for client name, phone, email, service requested, and message brief.
+- **Direct Serverless Email Gateway (Option 2)**: Uses Web3Forms (`c5c21acd-d629-42e3-a5c3-cda09275d390`) to dispatch leads directly to `smanojkumarselvam@gmail.com` with zero database or backend server hosting costs.
 - **Interactive Star Rating**: 1 to 5 glowing gold stars with real-time hover and click states.
 - **Input Fields**: Client Full Name, Company / Brand, Service Category selector, Suggestions / Review Message, and Recommendation toggle.
-- **Data Persistence**: Saves to SQL Server (`FeedbackReviews`) via `TestimonialService` and the .NET 10 Web API.
 - **Confirmation State**: Replaces the form with an animated gold confirmation card upon submission.
+- **Local Persistence & Admin Portal**: Backed up to browser `localStorage` so the Admin Portal (`/admin/dashboard`) and case studies continue to operate offline/online seamlessly.
+- **One-Click Static Deployment**: Includes `public/_redirects` (Netlify) and `vercel.json` (Vercel) for 100% free hosting with custom domain and SSL.
 
 ---
 
-## 8. Backend Architecture & Email System (.NET 10 LTS)
-- **Framework**: ASP.NET Core Web API on **.NET 10 LTS** (`MomentsFreeze.Api`), Solution `MomentsFreeze.slnx`.
-- **Database & ORM**: Microsoft SQL Server with Entity Framework Core (`MomentsFreezeDbContext`), auto-seeding default admin and showcase data (`DbInitializer`).
-- **Authentication**: JWT Bearer Token authentication with BCrypt password hashing for staff/admin dashboard routes.
-- **Dual-Email System (MailKit)**:
-  - **User Confirmation**: Branded luxury champagne gold (`#C5A15A`) HTML confirmation email sent to prospective clients acknowledging their inquiry within 24 hours.
-  - **Admin Notification Alert**: Instant lead notification alert sent directly to `smanojkumarselvam@gmail.com` with complete lead details and deep link to the Admin Portal.
-  - **Fail-Safe Logging**: Gracefully logs email content without disrupting database persistence or HTTP responses if SMTP credentials are being configured.
+## 8. Backend & Dual-Mode Architecture
+- **Option 2 (Production Active)**: Direct Serverless Email Gateway (Web3Forms) — 100% Free Forever, Zero Database Hosting Required.
+- **Option 1 (Alternative Self-Hosted Backend)**: .NET 10 LTS Web API (`MomentsFreeze.Api`) with MailKit SMTP (`smtp.gmail.com`) available in `backend/` for self-hosted infrastructure.
 - **Admin Lead Inspection**: Real-time "View Details" modal in the Admin Dashboard with full client brief, click-to-email (`mailto:`), click-to-call (`tel:`), status workflow (`New`, `InProgress`, `Contacted`, `Closed`), and staff notes.
 
 ---
