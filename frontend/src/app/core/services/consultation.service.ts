@@ -11,9 +11,8 @@ export class ConsultationService {
   private http = inject(HttpClient);
   private readonly storageKey = 'mf_consultations';
 
-  // Option 2: Direct Serverless Email Gateway (Web3Forms — 100% Free, Zero Database Required)
-  private readonly web3FormsUrl = 'https://api.web3forms.com/submit';
-  private readonly accessKey = 'c5c21acd-d629-42e3-a5c3-cda09275d390';
+  // .NET 10 API Gateway (Dispatches confirmation email to client + alert to admin)
+  private readonly apiUrl = 'http://localhost:5000/api/consultations';
 
   private consultationsSignal = signal<ConsultationRequest[]>(this.loadFromStorage());
   readonly items = this.consultationsSignal.asReadonly();
@@ -50,9 +49,9 @@ export class ConsultationService {
   }
 
   /**
-   * Submits a new consultation inquiry directly to Web3Forms:
-   * 1. Instantly delivers the lead details to smanojkumarselvam@gmail.com
-   * 2. Dynamically sends confirmation to the client's email address
+   * Submits a new consultation inquiry to .NET 10 API:
+   * 1. Instantly delivers the lead alert to smanojkumarselvam@gmail.com
+   * 2. Dynamically delivers luxury confirmation email to the client's inbox
    * 3. Stores the lead locally for inspection in the Admin Portal
    */
   submitInquiry(request: ConsultationRequest): Observable<{ success: boolean; message: string; id?: string }> {
@@ -63,37 +62,27 @@ export class ConsultationService {
       status: 'New'
     };
 
-    const payload = {
-      access_key: this.accessKey,
+    return this.http.post<{ success: boolean; message?: string; id?: string }>(this.apiUrl, {
       name: request.name,
       email: request.email,
       phone: request.phone,
       serviceInterested: request.serviceInterested,
-      message: request.message,
-      subject: `🚨 [New Lead] ${request.name} — ${request.serviceInterested}`,
-      from_name: 'Moments Freeze Agency',
-      replyto: request.email
-    };
-
-    return this.http.post<{ success: boolean; message?: string }>(this.web3FormsUrl, payload, {
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      }
+      message: request.message
     }).pipe(
       map(res => {
-        const updated = [newEntry, ...this.consultationsSignal().filter(x => x.id !== newEntry.id)];
+        const leadId = res.id || newEntry.id;
+        const updated = [{ ...newEntry, id: leadId }, ...this.consultationsSignal().filter(x => x.id !== newEntry.id)];
         this.consultationsSignal.set(updated);
         this.saveToStorage(updated);
 
         return {
           success: true,
-          message: 'Thank you! Your consultation request has been received. Our team will contact you within 24 hours.',
-          id: newEntry.id
+          message: res.message || 'Thank you! Your consultation request has been received. Our team will contact you within 24 hours.',
+          id: leadId
         };
       }),
       catchError(err => {
-        // Safe fallback: persist locally and confirm
+        // Safe fallback: save locally and acknowledge
         const updated = [newEntry, ...this.consultationsSignal().filter(x => x.id !== newEntry.id)];
         this.consultationsSignal.set(updated);
         this.saveToStorage(updated);

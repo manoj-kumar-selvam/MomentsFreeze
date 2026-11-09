@@ -41,6 +41,7 @@ public class ConsultationsController : ControllerBase
 
         var lead = new ConsultationLead
         {
+            Id = Guid.NewGuid(),
             Name = dto.Name.Trim(),
             Email = dto.Email.Trim().ToLowerInvariant(),
             Phone = dto.Phone.Trim(),
@@ -50,17 +51,26 @@ public class ConsultationsController : ControllerBase
             CreatedAt = DateTime.UtcNow
         };
 
-        await _context.ConsultationLeads.AddAsync(lead);
-        await _context.SaveChangesAsync();
-
-        _logger.LogInformation("New consultation lead created with ID: {Id} for {Name} ({Email})", lead.Id, lead.Name, lead.Email);
+        // Resilient database save: Never fail email delivery if SQL Server is absent or offline
+        try
+        {
+            await _context.ConsultationLeads.AddAsync(lead);
+            await _context.SaveChangesAsync();
+            _logger.LogInformation("New consultation lead saved to database with ID: {Id} for {Name} ({Email})", lead.Id, lead.Name, lead.Email);
+        }
+        catch (Exception dbEx)
+        {
+            _logger.LogWarning("Database offline ({Message}). Proceeding with direct live email dispatching.", dbEx.Message);
+        }
 
         try
         {
             // 1. Send personalized confirmation email directly to the user's dynamic email address
+            _logger.LogInformation("Dispatching client confirmation email to: {Email}", lead.Email);
             await _emailService.SendConsultationConfirmationAsync(lead);
 
             // 2. Send instant lead notification to admin recipient (smanojkumarselvam@gmail.com)
+            _logger.LogInformation("Dispatching admin notification to: smanojkumarselvam@gmail.com");
             await _emailService.SendAdminConsultationAlertAsync(lead);
         }
         catch (Exception ex)
