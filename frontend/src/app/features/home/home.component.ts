@@ -90,22 +90,45 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   private inView = false;
   private userPaused = false;
 
+  // Featured portfolio carousel: advances every 2.5 seconds.
+  private readonly PORTFOLIO_AUTOPLAY_MS = 2000;
+  private portfolioAutoplayTimer?: ReturnType<typeof setInterval>;
+  private portfolioResumeTimer?: ReturnType<typeof setTimeout>;
+  private portfolioObserver?: IntersectionObserver;
+  private portfolioInView = false;
+  private portfolioUserPaused = false;
+
   ngAfterViewInit(): void {
     if (!isPlatformBrowser(this.platformId)) return;
-    const track = document.getElementById('pillar-carousel-track');
-    if (!track || !('IntersectionObserver' in window)) return;
-    // Only auto-slide while the carousel is actually visible on screen
-    this.observer = new IntersectionObserver(([entry]) => {
-      this.inView = entry.isIntersecting;
-      this.inView ? this.startAutoplay() : this.stopAutoplay();
-    }, { threshold: 0.4 });
-    this.observer.observe(track);
+
+    // Creative pillars carousel (existing behaviour).
+    const pillarTrack = document.getElementById('pillar-carousel-track');
+    if (pillarTrack && 'IntersectionObserver' in window) {
+      this.observer = new IntersectionObserver(([entry]) => {
+        this.inView = entry.isIntersecting;
+        this.inView ? this.startAutoplay() : this.stopAutoplay();
+      }, { threshold: 0.4 });
+      this.observer.observe(pillarTrack);
+    }
+
+    // Featured portfolio slider. It only moves while visible on screen.
+    const portfolioTrack = document.getElementById('portfolio-slider-track');
+    if (portfolioTrack && 'IntersectionObserver' in window) {
+      this.portfolioObserver = new IntersectionObserver(([entry]) => {
+        this.portfolioInView = entry.isIntersecting;
+        this.portfolioInView ? this.startPortfolioAutoplay() : this.stopPortfolioAutoplay();
+      }, { threshold: 0.25 });
+      this.portfolioObserver.observe(portfolioTrack);
+    }
   }
 
   ngOnDestroy(): void {
     this.stopAutoplay();
     clearTimeout(this.resumeTimer);
     this.observer?.disconnect();
+    this.stopPortfolioAutoplay();
+    clearTimeout(this.portfolioResumeTimer);
+    this.portfolioObserver?.disconnect();
   }
 
   private canAutoplay(): boolean {
@@ -194,8 +217,65 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     if (best !== this.activeSlideIndex()) this.activeSlideIndex.set(best);
   }
 
+  // ---------------------------------------------------------------------------
+  // Featured portfolio auto-slider (2 seconds)
+  // ---------------------------------------------------------------------------
+  private canAutoplayPortfolio(): boolean {
+    if (!isPlatformBrowser(this.platformId)) return false;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return !reducedMotion && this.portfolioInView && !this.portfolioUserPaused;
+  }
+
+  startPortfolioAutoplay(): void {
+    this.stopPortfolioAutoplay();
+    if (!this.canAutoplayPortfolio()) return;
+
+    this.portfolioAutoplayTimer = setInterval(() => {
+      if (!this.canAutoplayPortfolio()) return;
+      const track = document.getElementById('portfolio-slider-track');
+      if (!track) return;
+      const cards = Array.from(track.querySelectorAll<HTMLElement>('.portfolio-card'));
+      if (cards.length < 2) return;
+
+      const currentIndex = cards.reduce((closest, card, index) => {
+        const currentDistance = Math.abs((cards[closest].offsetLeft - track.offsetLeft) - track.scrollLeft);
+        const nextDistance = Math.abs((card.offsetLeft - track.offsetLeft) - track.scrollLeft);
+        return nextDistance < currentDistance ? index : closest;
+      }, 0);
+      const nextIndex = (currentIndex + 1) % cards.length;
+      track.scrollTo({ left: cards[nextIndex].offsetLeft - track.offsetLeft, behavior: 'smooth' });
+    }, this.PORTFOLIO_AUTOPLAY_MS);
+  }
+
+  stopPortfolioAutoplay(): void {
+    if (this.portfolioAutoplayTimer) clearInterval(this.portfolioAutoplayTimer);
+    this.portfolioAutoplayTimer = undefined;
+  }
+
+  pausePortfolioAutoplay(): void {
+    this.portfolioUserPaused = true;
+    this.stopPortfolioAutoplay();
+    if (this.portfolioResumeTimer) clearTimeout(this.portfolioResumeTimer);
+  }
+
+  resumePortfolioAutoplaySoon(): void {
+    if (this.portfolioResumeTimer) clearTimeout(this.portfolioResumeTimer);
+    this.portfolioResumeTimer = setTimeout(() => {
+      this.portfolioUserPaused = false;
+      this.startPortfolioAutoplay();
+    }, 4000);
+  }
+
   setCategory(cat: string): void {
     this.activeCategory.set(cat);
+    // Return the newly filtered slider to its first card.
+    if (isPlatformBrowser(this.platformId)) {
+      requestAnimationFrame(() => {
+        const track = document.getElementById('portfolio-slider-track');
+        if (track) track.scrollTo({ left: 0, behavior: 'smooth' });
+        this.startPortfolioAutoplay();
+      });
+    }
   }
 
   openModal(item: PortfolioItem, event: Event): void {

@@ -1154,3 +1154,69 @@
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+
+/* Featured portfolio slider: horizontal movement stays inside the gallery. */
+.portfolio-integrated-wrap {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.portfolio-grid {
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  gap: 1.25rem;
+  padding: 0.35rem 0.15rem 1.25rem;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.portfolio-grid .portfolio-card {
+  flex: 0 0 calc((100% - 2.5rem) / 3);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+@media (max-width: 1023px) {
+  .portfolio-grid .portfolio-card {
+    flex-basis: calc((100% - 1.25rem) / 2);
+  }
+}
+
+@media (max-width: 639px) {
+  .portfolio-grid {
+    gap: 1rem;
+    margin-right: -1rem;
+    padding-right: 1rem;
+  }
+
+  .portfolio-grid .portfolio-card {
+    flex-basis: min(86%, 340px);
+  }
+
+  .portfolio-card .portfolio-image-wrap {
+    height: 210px;
+  }
+
+  .portfolio-card .portfolio-info {
+    padding: 1.1rem;
+  }
+
+  .portfolio-card .client-meta {
+    flex-wrap: wrap;
+    gap: 0.35rem 0.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-grid {
+    scroll-behavior: auto;
+  }
+}

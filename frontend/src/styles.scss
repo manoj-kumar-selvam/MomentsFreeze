@@ -540,3 +540,70 @@ button {
     transform: none !important;
   }
 }
+
+
+/* Mobile viewport safeguards: stop document-level sideways scrolling while
+   preserving intentional horizontal sliders inside their own containers. */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+app-root {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+}
+
+.main-wrapper,
+main,
+router-outlet {
+  min-width: 0;
+  max-width: 100%;
+}
+
+img, video, canvas, iframe, svg {
+  max-width: 100%;
+}
+
+@media (max-width: 767px) {
+  .container,
+  .container-narrow {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .hero-grid,
+  .hero-content,
+  .hero-visual-wrap,
+  .showcase-card,
+  .marketing-screen,
+  .main-wrapper,
+  section {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .hero-trust .trust-tags {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.35rem;
+  }
+
+  .showcase-catalogue-row {
+    width: 100%;
+    max-width: 100%;
+    overscroll-behavior-x: contain;
+  }
+
+  .showcase-catalogue-row .catalogue-card {
+    flex: 0 0 min(85vw, 360px);
+    min-width: min(290px, calc(100vw - 2rem));
+  }
+}

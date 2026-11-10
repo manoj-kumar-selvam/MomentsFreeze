@@ -261,8 +261,15 @@
         }
       </div>
 
-      <!-- Gallery Grid -->
-      <div class="portfolio-grid">
+      <!-- Auto-sliding featured portfolio gallery (2.5 seconds per card) -->
+      <div
+        id="portfolio-slider-track"
+        class="portfolio-grid"
+        aria-label="Featured portfolio projects"
+        (touchstart)="pausePortfolioAutoplay()"
+        (touchend)="resumePortfolioAutoplaySoon()"
+        (mouseenter)="pausePortfolioAutoplay()"
+        (mouseleave)="resumePortfolioAutoplaySoon()">
         @for (item of filteredPortfolio(); track item.id; let idx = $index) {
           <article 
             class="portfolio-card"
