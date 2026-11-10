@@ -57,6 +57,10 @@
       </button>
     </div>
   </div>
+</header>
+
+<!-- Drawer lives OUTSIDE <header>: the header uses backdrop-filter, which makes it the
+     containing block for position:fixed children and caused the sideways overflow. -->
 
   <!-- Mobile Drawer Backdrop -->
   @if (mobileMenuOpen()) {
@@ -94,4 +98,3 @@
       </a>
     </div>
   </div>
-</header>

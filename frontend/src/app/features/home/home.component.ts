@@ -1,4 +1,5 @@
-import { Component, inject, OnInit, signal, computed } from '@angular/core';
+import { Component, inject, OnInit, OnDestroy, AfterViewInit, signal, computed, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { RouterLink, ActivatedRoute } from '@angular/router';
 import { ServiceDataService } from '../../core/services/service-data.service';
 import { PortfolioService } from '../../core/services/portfolio.service';
@@ -30,11 +31,12 @@ import { TiltDirective } from '../../shared/directives/tilt.directive';
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
-export class HomeComponent implements OnInit {
+export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   private route = inject(ActivatedRoute);
   private serviceData = inject(ServiceDataService);
   private portfolioService = inject(PortfolioService);
   private seo = inject(SeoService);
+  private platformId = inject(PLATFORM_ID);
 
   // Core Creative Pillars & Services Data
   categories = this.serviceData.getCategories();
@@ -77,37 +79,119 @@ export class HomeComponent implements OnInit {
     });
   }
 
-  // Carousel Controls
+  // ---------------------------------------------------------------------------
+  // Carousel Controls + gentle auto-play (mobile only)
+  // ---------------------------------------------------------------------------
+  private readonly AUTOPLAY_MS = 4500;       // time each pillar stays on screen
+  private readonly RESUME_AFTER_MS = 8000;   // wait after the visitor touches it
+  private autoplayTimer?: ReturnType<typeof setInterval>;
+  private resumeTimer?: ReturnType<typeof setTimeout>;
+  private observer?: IntersectionObserver;
+  private inView = false;
+  private userPaused = false;
+
+  ngAfterViewInit(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    const track = document.getElementById('pillar-carousel-track');
+    if (!track || !('IntersectionObserver' in window)) return;
+    // Only auto-slide while the carousel is actually visible on screen
+    this.observer = new IntersectionObserver(([entry]) => {
+      this.inView = entry.isIntersecting;
+      this.inView ? this.startAutoplay() : this.stopAutoplay();
+    }, { threshold: 0.4 });
+    this.observer.observe(track);
+  }
+
+  ngOnDestroy(): void {
+    this.stopAutoplay();
+    clearTimeout(this.resumeTimer);
+    this.observer?.disconnect();
+  }
+
+  private canAutoplay(): boolean {
+    if (!isPlatformBrowser(this.platformId)) return false;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isMobileCarousel = window.matchMedia('(max-width: 1023px)').matches; // desktop shows a grid
+    return !reduced && isMobileCarousel && this.inView && !this.userPaused;
+  }
+
+  startAutoplay(): void {
+    this.stopAutoplay();
+    if (!this.canAutoplay()) return;
+    this.autoplayTimer = setInterval(() => {
+      if (this.canAutoplay()) {
+        this.goTo((this.activeSlideIndex() + 1) % this.categories.length);
+      }
+    }, this.AUTOPLAY_MS);
+  }
+
+  stopAutoplay(): void {
+    clearInterval(this.autoplayTimer);
+    this.autoplayTimer = undefined;
+  }
+
+  /** Visitor touched / hovered the carousel: stop auto-sliding, resume later. */
+  pauseAutoplay(): void {
+    this.userPaused = true;
+    this.stopAutoplay();
+    clearTimeout(this.resumeTimer);
+  }
+
+  /** Visitor let go: resume auto-play after a calm delay. */
+  resumeAutoplaySoon(): void {
+    clearTimeout(this.resumeTimer);
+    this.resumeTimer = setTimeout(() => {
+      this.userPaused = false;
+      this.startAutoplay();
+    }, this.RESUME_AFTER_MS);
+  }
+
   nextSlide(): void {
-    const next = (this.activeSlideIndex() + 1) % this.categories.length;
-    this.scrollToSlide(next);
+    this.pauseAutoplay();
+    this.goTo((this.activeSlideIndex() + 1) % this.categories.length);
+    this.resumeAutoplaySoon();
   }
 
   prevSlide(): void {
-    const prev = (this.activeSlideIndex() - 1 + this.categories.length) % this.categories.length;
-    this.scrollToSlide(prev);
+    this.pauseAutoplay();
+    this.goTo((this.activeSlideIndex() - 1 + this.categories.length) % this.categories.length);
+    this.resumeAutoplaySoon();
   }
 
   scrollToSlide(index: number): void {
+    this.pauseAutoplay();
+    this.goTo(index);
+    this.resumeAutoplaySoon();
+  }
+
+  /**
+   * Slides the track right-to-left to the given card.
+   * Uses scrollTo on the track only, so the PAGE never jumps up/down or sideways
+   * (scrollIntoView could scroll the whole page).
+   */
+  private goTo(index: number): void {
     this.activeSlideIndex.set(index);
     const container = document.getElementById('pillar-carousel-track');
-    if (container) {
-      const cards = container.querySelectorAll('.catalogue-card');
-      if (cards[index]) {
-        (cards[index] as HTMLElement).scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-      }
-    }
+    if (!container) return;
+    const card = container.querySelectorAll('.catalogue-card')[index] as HTMLElement | undefined;
+    if (!card) return;
+    const left = card.offsetLeft - container.offsetLeft - (container.clientWidth - card.offsetWidth) / 2;
+    container.scrollTo({ left, behavior: 'smooth' });
   }
 
   onCarouselScroll(event: Event): void {
     const el = event.target as HTMLElement;
     if (!el) return;
-    const scrollLeft = el.scrollLeft;
-    const cardWidth = el.offsetWidth * 0.85;
-    const index = Math.round(scrollLeft / cardWidth);
-    if (index >= 0 && index < this.categories.length && index !== this.activeSlideIndex()) {
-      this.activeSlideIndex.set(index);
-    }
+    // Find the card whose centre is closest to the centre of the track
+    const centre = el.scrollLeft + el.clientWidth / 2;
+    const cards = el.querySelectorAll('.catalogue-card');
+    let best = 0, bestDist = Infinity;
+    cards.forEach((c, i) => {
+      const card = c as HTMLElement;
+      const dist = Math.abs(card.offsetLeft - el.offsetLeft + card.offsetWidth / 2 - centre);
+      if (dist < bestDist) { bestDist = dist; best = i; }
+    });
+    if (best !== this.activeSlideIndex()) this.activeSlideIndex.set(best);
   }
 
   setCategory(cat: string): void {

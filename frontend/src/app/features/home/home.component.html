@@ -144,7 +144,9 @@
     </div>
 
     <!-- Horizontal Carousel Container -->
-    <div class="carousel-wrapper">
+    <div class="carousel-wrapper"
+         (touchstart)="pauseAutoplay()" (touchend)="resumeAutoplaySoon()"
+         (mouseenter)="pauseAutoplay()" (mouseleave)="resumeAutoplaySoon()">
       <div 
         id="pillar-carousel-track" 
         class="showcase-catalogue-row"
