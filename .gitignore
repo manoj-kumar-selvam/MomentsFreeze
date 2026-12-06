@@ -40,3 +40,7 @@ tmp/
 MomentsFreeze/
 
 .vs/
+
+# Large demo videos (>100MB GitHub limit; keep local for dev and host on CDN/R2 for live)
+frontend/public/assets/videos/demos/
+

@@ -5,6 +5,7 @@ import { ServiceDataService } from '../../../core/services/service-data.service'
 import { ServiceItem, CreativeCategory, ShortFilmSample, PhotoshootStyle } from '../../../core/models/service.model';
 import { SeoService } from '../../../core/services/seo.service';
 import { TestimonialService } from '../../../core/services/testimonial.service';
+import { resolveMediaUrl } from '../../../core/services/portfolio.service';
 import { SectionHeadingComponent } from '../../../shared/components/section-heading/section-heading.component';
 import { ConsultationFormComponent } from '../../../shared/components/consultation-form/consultation-form.component';
 import { ScrollRevealDirective } from '../../../shared/directives/scroll-reveal.directive';
@@ -40,6 +41,43 @@ export class ServiceDetailComponent implements OnInit {
   shortFilmSamples = this.serviceData.getShortFilmSamples();
   photoshootStyles = this.serviceData.getPhotoshootStyles();
 
+  // Active full-clarity video preview modal
+  activeVideoModal = signal<{
+    title: string;
+    subtitle: string;
+    videoUrl: string;
+    posterUrl: string;
+    aspectRatio: '9:16' | '16:9';
+    description: string;
+  } | null>(null);
+
+  getMediaUrl(path?: string): string {
+    return resolveMediaUrl(path || '');
+  }
+
+  openVideoModal(item: {
+    title: string;
+    subtitle: string;
+    videoUrl?: string;
+    posterUrl: string;
+    aspectRatio?: '9:16' | '16:9';
+    description: string;
+  }): void {
+    if (!item.videoUrl) return;
+    this.activeVideoModal.set({
+      title: item.title,
+      subtitle: item.subtitle,
+      videoUrl: item.videoUrl,
+      posterUrl: item.posterUrl,
+      aspectRatio: item.aspectRatio || '16:9',
+      description: item.description
+    });
+  }
+
+  closeVideoModal(): void {
+    this.activeVideoModal.set(null);
+  }
+
   // Client Testimonials & Reviews
   allTestimonials = this.testimonialService.items;
   reviews = computed(() => {
@@ -73,9 +111,10 @@ export class ServiceDetailComponent implements OnInit {
         this.category.set(matchedCat);
         this.service.set(undefined);
         this.seo.updateMeta(
-          `${matchedCat.title} — Moments Freeze`,
+          matchedCat.title,
           matchedCat.shortDesc,
-          matchedCat.imageUrl
+          matchedCat.imageUrl,
+          `/services/${matchedCat.slug}`
         );
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
@@ -87,9 +126,10 @@ export class ServiceDetailComponent implements OnInit {
         this.service.set(matchedService);
         this.category.set(undefined);
         this.seo.updateMeta(
-          `${matchedService.title} — Moments Freeze`,
+          matchedService.title,
           matchedService.shortDescription,
-          matchedService.heroImage
+          matchedService.heroImage,
+          `/services/${matchedService.slug}`
         );
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;

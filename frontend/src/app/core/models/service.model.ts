@@ -32,6 +32,8 @@ export interface ClientWorkShowcase {
   metricLabel: string;
   description: string;
   imageUrl: string;
+  videoUrl?: string;
+  aspectRatio?: '9:16' | '16:9';
   deliverables: string[];
 }
 
@@ -54,6 +56,8 @@ export interface ShortFilmSample {
   duration: string;
   category: string;
   thumbnailUrl: string;
+  videoUrl?: string;
+  aspectRatio?: '9:16' | '16:9';
   description: string;
 }
 

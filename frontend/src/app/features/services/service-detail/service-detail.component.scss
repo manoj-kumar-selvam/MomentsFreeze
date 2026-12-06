@@ -883,3 +883,249 @@
 .review-actions {
   margin-top: 1.5rem;
 }
+
+.empty-reviews-card {
+  background: #ffffff;
+  border: 1px dashed var(--color-border-gold);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 1.5rem;
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+}
+
+/* Full-Clarity Reels & Films Showcase Grid */
+.films-showcase-wrap {
+  margin-top: 3.5rem;
+}
+
+.short-films-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.film-demo-card {
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s var(--ease-fluid), border-color 0.35s ease, box-shadow 0.35s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    border-color: var(--color-gold-primary);
+    box-shadow: var(--shadow-card-hover), var(--shadow-gold);
+
+    .film-thumb-img { transform: scale(1.05); }
+    .film-play-overlay { opacity: 1; }
+  }
+
+  .film-thumb-wrap {
+    position: relative;
+    height: 240px;
+    background: #171717;
+    overflow: hidden;
+
+    .film-thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s var(--ease-fluid);
+    }
+
+    .film-cat-pill {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      background: rgba(23, 23, 23, 0.85);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(197, 161, 90, 0.4);
+    }
+
+    .film-dur-pill {
+      position: absolute;
+      bottom: 0.75rem;
+      right: 0.75rem;
+      background: rgba(23, 23, 23, 0.88);
+      color: #f3e4c3;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .film-play-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(23, 23, 23, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.88;
+      transition: opacity 0.25s ease;
+
+      .film-play-btn {
+        background: rgba(255, 255, 255, 0.96);
+        color: #171717;
+        font-size: 0.84rem;
+        font-weight: 700;
+        padding: 0.55rem 1.15rem;
+        border-radius: var(--radius-full);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      }
+    }
+  }
+
+  .film-card-body {
+    padding: 1.25rem 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+
+    .film-client-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--color-gold-dark);
+    }
+
+    .film-card-title {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      line-height: 1.35;
+    }
+
+    .film-card-desc {
+      font-size: 0.86rem;
+      color: var(--color-text-secondary);
+      line-height: 1.5;
+    }
+  }
+}
+
+.work-card.has-video {
+  cursor: pointer;
+
+  .work-play-chip {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    background: rgba(255, 255, 255, 0.94);
+    color: #171717;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-full);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* Full-Clarity Video Modal */
+.video-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(23, 23, 23, 0.72);
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+}
+
+.video-modal-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(92vw, 860px);
+  max-height: 92vh;
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-gold);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.32);
+  z-index: 2001;
+  overflow-y: auto;
+
+  .video-modal-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 1rem;
+    font-size: 1.9rem;
+    line-height: 1;
+    color: #ffffff;
+    background: rgba(23, 23, 23, 0.7);
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    z-index: 10;
+  }
+
+  .video-modal-player-wrap {
+    background: #0f0f0f;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-height: 70vh;
+
+    &.portrait-wrap .video-modal-element {
+      max-height: 68vh;
+      width: auto;
+      aspect-ratio: 9 / 16;
+    }
+
+    .video-modal-element {
+      width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+      display: block;
+    }
+  }
+
+  .video-modal-info {
+    padding: 1.25rem 1.5rem;
+
+    .video-modal-sub {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--color-gold-dark);
+      letter-spacing: 0.05em;
+      margin-bottom: 0.25rem;
+    }
+
+    .video-modal-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--color-text-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .video-modal-desc {
+      font-size: 0.9rem;
+      color: var(--color-text-secondary);
+      line-height: 1.5;
+    }
+  }
+}

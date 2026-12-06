@@ -34,16 +34,16 @@ export class TestimonialsComponent implements OnInit {
 
   videoStories = [
     {
-      title: 'How Lumina Filled Their Dining Room Every Weekend',
-      client: 'Julian Vance, Lumina Dining',
-      duration: '2:14 min',
-      thumbnail: 'https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=800&q=80'
+      title: 'Olive Cafe — Kitchen & Food Promo Reel',
+      client: 'Olive Cafe',
+      duration: '0:41 min',
+      thumbnail: '/assets/photos/posters/olive-cafe.jpg'
     },
     {
-      title: 'Selling Out Luxury Estates in Record Time',
-      client: 'Elena Rostova, Haven Properties',
-      duration: '1:48 min',
-      thumbnail: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80'
+      title: 'College — 4K Campus Showcase Film',
+      client: 'College',
+      duration: '0:45 min',
+      thumbnail: '/assets/photos/posters/college-landscape.jpg'
     }
   ];
 }

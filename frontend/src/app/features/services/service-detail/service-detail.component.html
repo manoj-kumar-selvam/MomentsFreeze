@@ -8,22 +8,22 @@
     <div class="pillar-thematic-backdrop" [class]="'backdrop-' + cat.slug" aria-hidden="true">
       <div class="thematic-image-wrap">
         @if (cat.slug === 'digital-marketing') {
-          <img 
-            src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=80" 
-            alt="Digital Marketing Campaign Analytics & Social Growth" 
-            class="thematic-bg-img" 
+          <img
+            src="/assets/photos/posters/olive-cafe-alt.jpg"
+            alt="Moments Freeze digital marketing and cafe food production"
+            class="thematic-bg-img"
           />
         } @else if (cat.slug === 'photoshoot') {
-          <img 
-            src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=1600&q=80" 
-            alt="Professional Commercial Photography Camera & Studio Lighting" 
-            class="thematic-bg-img" 
+          <img
+            src="/assets/photos/posters/model-reel-kavi.jpg"
+            alt="Moments Freeze portrait and editorial photoshoot work"
+            class="thematic-bg-img"
           />
         } @else if (cat.slug === 'short-films') {
-          <img 
-            src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1600&q=80" 
-            alt="Cinematic Filmmaking & Movie Shooting Production Set" 
-            class="thematic-bg-img" 
+          <img
+            src="/assets/photos/posters/college-landscape.jpg"
+            alt="Moments Freeze 4K short film and reel production"
+            class="thematic-bg-img"
           />
         }
         <div class="thematic-duotone-wash"></div>
@@ -133,9 +133,9 @@
     <section class="section-padding bg-surface" id="cinema-process">
       <div class="container">
         <app-section-heading
-          badge="Cinema Production"
-          title="From Creative Scripting to 4K Master"
-          subtitle="Our cinema crew utilizes Hollywood-calibre optics, stabilization rigs, and sound design to create unforgettable visual impact."
+          badge="How We Shoot"
+          title="From First Idea to Final 4K Video"
+          subtitle="We handle planning, 4K camera work, clean audio, and crisp final edits for websites, Instagram Reels, and YouTube."
           appScrollReveal="up"
           [revealDelay]="100">
         </app-section-heading>
@@ -143,23 +143,58 @@
         <div class="cinema-steps-grid">
           <div class="cinema-step-card" appScrollReveal="up" [revealDelay]="100" appTilt>
             <div class="step-num">01</div>
-            <h4>Pre-Production & Storyboarding</h4>
-            <p>Creative direction, visual shot lists, locations scout, and scripted narrative arcs focused on audience emotion.</p>
+            <h4>Planning &amp; Shot List</h4>
+            <p>Simple story outline, scene checklist, and lighting plan tailored to your space and audience.</p>
           </div>
           <div class="cinema-step-card" appScrollReveal="up" [revealDelay]="200" appTilt>
             <div class="step-num">02</div>
-            <h4>4K Cinema On-Location Shoot</h4>
-            <p>4K RAW sensor cameras, cinema prime lenses, studio dynamic lighting, and licensed aerial drone operations.</p>
+            <h4>4K On-Location Shoot</h4>
+            <p>Crisp 4K filming at your cafe, college, salon, or outdoor location with stable motion rigs.</p>
           </div>
           <div class="cinema-step-card" appScrollReveal="up" [revealDelay]="300" appTilt>
             <div class="step-num">03</div>
-            <h4>DaVinci Grading & Foley Sound</h4>
-            <p>Frame-by-frame color science, tactile audio design, licensed orchestral score, and voiceover mastering.</p>
+            <h4>Editing &amp; Clean Audio</h4>
+            <p>Sharp cuts, natural colour grading, clear mic sound, and music paced to match your brand.</p>
           </div>
           <div class="cinema-step-card" appScrollReveal="up" [revealDelay]="400" appTilt>
             <div class="step-num">04</div>
-            <h4>Omnichannel Master Delivery</h4>
-            <p>16:9 widescreen master for web/YouTube and high-tempo 9:16 vertical cuts optimized for Instagram & TikTok.</p>
+            <h4>Widescreen &amp; Vertical Delivery</h4>
+            <p>Ready-to-post 16:9 landscape films for websites plus crisp 9:16 reels for Instagram and YouTube Shorts.</p>
+          </div>
+        </div>
+
+        <div class="films-showcase-wrap" id="reel-library">
+          <app-section-heading
+            badge="All Demo Reels &amp; Films"
+            title="Watch Our Recent Productions"
+            subtitle="Click any film or vertical reel below to watch it in full clarity."
+            appScrollReveal="up"
+            [revealDelay]="100">
+          </app-section-heading>
+
+          <div class="short-films-grid">
+            @for (film of shortFilmSamples; track film.title; let idx = $index) {
+              <article
+                class="film-demo-card"
+                appScrollReveal="up"
+                [revealDelay]="(idx % 3 + 1) * 100"
+                (click)="openVideoModal({ title: film.title, subtitle: film.client + ' • ' + film.category, videoUrl: film.videoUrl, posterUrl: film.thumbnailUrl, aspectRatio: film.aspectRatio, description: film.description })"
+                appTilt>
+                <div class="film-thumb-wrap">
+                  <img [src]="film.thumbnailUrl" [alt]="film.title" class="film-thumb-img" loading="lazy" />
+                  <span class="film-cat-pill">{{ film.category }}</span>
+                  <span class="film-dur-pill">{{ film.duration }}</span>
+                  <div class="film-play-overlay">
+                    <span class="film-play-btn">▶ Watch Reel</span>
+                  </div>
+                </div>
+                <div class="film-card-body">
+                  <span class="film-client-tag">{{ film.client }}</span>
+                  <h4 class="film-card-title">{{ film.title }}</h4>
+                  <p class="film-card-desc">{{ film.description }}</p>
+                </div>
+              </article>
+            }
           </div>
         </div>
       </div>
@@ -210,18 +245,22 @@
   <section class="section-padding" id="what-we-did">
     <div class="container">
       <app-section-heading
-        badge="Proven Track Record"
-        [title]="'What We Did For Our Clients in ' + cat.title"
-        subtitle="Real regional brands, concrete deliverables, and verifiable revenue outcomes engineered by Moments Freeze."
+        badge="Real Sample Work"
+        [title]="'What We Created for ' + cat.title"
+        subtitle="Real reels, films, and photo work shot by Moments Freeze—click any video project to watch in full clarity."
         appScrollReveal="up"
         [revealDelay]="100">
       </app-section-heading>
 
       <div class="client-work-grid">
-        @for (work of cat.clientWork; track work.clientName; let idx = $index) {
-          <div class="work-card" appScrollReveal="up" [revealDelay]="(idx + 1) * 140" appTilt>
+        @for (work of cat.clientWork; track work.projectTitle; let idx = $index) {
+          <div class="work-card" [class.has-video]="!!work.videoUrl" appScrollReveal="up" [revealDelay]="(idx + 1) * 140"
+               (click)="work.videoUrl && openVideoModal({ title: work.projectTitle, subtitle: work.clientName + ' • ' + work.industry, videoUrl: work.videoUrl, posterUrl: work.imageUrl, aspectRatio: work.aspectRatio, description: work.description })" appTilt>
             <div class="work-media">
               <img [src]="work.imageUrl" [alt]="work.projectTitle" class="work-img" />
+              @if (work.videoUrl) {
+                <span class="work-play-chip">▶ Watch Video</span>
+              }
               <div class="metric-ribbon">
                 <span class="metric-number">{{ work.metric }}</span>
                 <span class="metric-sub">{{ work.metricLabel }}</span>
@@ -257,36 +296,44 @@
     <div class="container">
       <app-section-heading
         badge="Client Feedback"
-        title="What Our Clients Say"
-        [subtitle]="'Verified reviews and endorsements from brand owners and business partners who accelerated with ' + cat.title + '.'"
+        title="What Clients Say"
+        [subtitle]="'Honest feedback submitted by business owners and partners who worked with us on ' + cat.title + '.'"
         appScrollReveal="up"
         [revealDelay]="100">
       </app-section-heading>
 
-      <div class="reviews-grid">
-        @for (review of reviews(); track review.id; let idx = $index) {
-          <div class="review-card card-glass" appScrollReveal="up" [revealDelay]="(idx % 3 + 1) * 120" appTilt>
-            <div class="review-header">
-              <div class="stars" aria-label="5 out of 5 stars">
-                ★★★★★
+      @if (reviews().length > 0) {
+        <div class="reviews-grid">
+          @for (review of reviews(); track review.id; let idx = $index) {
+            <div class="review-card card-glass" appScrollReveal="up" [revealDelay]="(idx % 3 + 1) * 120" appTilt>
+              <div class="review-header">
+                <div class="stars" aria-label="5 out of 5 stars">
+                  ★★★★★
+                </div>
+                <span class="review-industry">{{ review.industry }}</span>
               </div>
-              <span class="review-industry">{{ review.industry }}</span>
-            </div>
 
-            <blockquote class="review-quote">
-              "{{ review.quote }}"
-            </blockquote>
+              <blockquote class="review-quote">
+                "{{ review.quote }}"
+              </blockquote>
 
-            <div class="reviewer-meta">
-              <img [src]="review.avatarUrl" [alt]="review.clientName" class="reviewer-avatar" loading="lazy">
-              <div class="reviewer-details">
-                <div class="reviewer-name">{{ review.clientName }}</div>
-                <div class="reviewer-role">{{ review.role }}, {{ review.company }}</div>
+              <div class="reviewer-meta">
+                @if (review.avatarUrl) {
+                  <img [src]="review.avatarUrl" [alt]="review.clientName" class="reviewer-avatar" loading="lazy">
+                }
+                <div class="reviewer-details">
+                  <div class="reviewer-name">{{ review.clientName }}</div>
+                  <div class="reviewer-role">{{ review.role }}, {{ review.company }}</div>
+                </div>
               </div>
             </div>
-          </div>
-        }
-      </div>
+          }
+        </div>
+      } @else {
+        <div class="empty-reviews-card" appScrollReveal="up" [revealDelay]="120">
+          <p>Client reviews appear here automatically once submitted. Worked with Moments Freeze? Share your honest experience below.</p>
+        </div>
+      }
 
       <div class="review-actions text-center" appScrollReveal="up" [revealDelay]="200">
         <a routerLink="/" fragment="feedback" class="btn btn-outline">
@@ -333,14 +380,38 @@
   <section class="section-padding" id="pillar-consultation">
     <div class="container container-narrow" appScrollReveal="up" [revealDelay]="100">
       <app-section-heading
-        badge="Begin Your Journey"
-        [title]="'Ready to Deploy ' + cat.title + '?'"
-        subtitle="Tell us about your brand and growth goals. Our directors will prepare an actionable execution roadmap within 24 hours.">
+        badge="Start Your Project"
+        [title]="'Interested in ' + cat.title + '?'"
+        subtitle="Tell us a little about your business and what you need. Our team will reply within 24 hours with a simple plan.">
       </app-section-heading>
 
       <app-consultation-form></app-consultation-form>
     </div>
   </section>
+
+  <!-- Full-Clarity Video Lightbox Modal -->
+  @if (activeVideoModal(); as modal) {
+    <div class="video-modal-backdrop" (click)="closeVideoModal()" aria-hidden="true"></div>
+    <div class="video-modal-dialog" role="dialog" aria-modal="true" [attr.aria-label]="modal.title">
+      <button type="button" class="video-modal-close" (click)="closeVideoModal()" aria-label="Close video">&times;</button>
+      <div class="video-modal-player-wrap" [class.portrait-wrap]="modal.aspectRatio === '9:16'">
+        <video
+          [src]="getMediaUrl(modal.videoUrl)"
+          [poster]="modal.posterUrl"
+          controls
+          autoplay
+          playsinline
+          preload="metadata"
+          class="video-modal-element">
+        </video>
+      </div>
+      <div class="video-modal-info">
+        <span class="video-modal-sub">{{ modal.subtitle }}</span>
+        <h3 class="video-modal-title">{{ modal.title }}</h3>
+        <p class="video-modal-desc">{{ modal.description }}</p>
+      </div>
+    </div>
+  }
 }
 
 <!-- ==========================================================================

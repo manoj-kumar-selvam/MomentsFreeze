@@ -2,12 +2,12 @@
      SECTION 1: HOME / HERO (Digital Marketing Focus)
      ========================================================================== -->
 <section id="home" class="hero-section">
-  <!-- Behind-the-Scenes (BTS) Cafe Food & Reel Commercial Shoot Backdrop -->
+  <!-- Behind-the-Scenes (BTS) Cafe Shoot Backdrop -->
   <div class="hero-bts-backdrop" aria-hidden="true">
     <div class="bts-image-wrap">
-      <img 
-        src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1600&q=80" 
-        alt="Behind The Scenes Cafe Food Shoot & Reel Production" 
+      <img
+        src="/assets/photos/posters/olive-cafe-alt.jpg"
+        alt="Behind the scenes food and reel shoot by Moments Freeze"
         class="bts-photo"
       />
       <div class="bts-duotone-wash"></div>
@@ -26,96 +26,38 @@
         <div class="hero-badge" appScrollReveal="left" [revealDelay]="100">
           <span class="badge-gold">
             <span class="pulse-dot" aria-hidden="true"></span>
-            Boutique Creative Agency & Production
+            Digital Marketing &amp; Video Production
           </span>
         </div>
 
         <h1 class="hero-title" appScrollReveal="left" [revealDelay]="200">
-          Freeze Your Golden Moments into <span class="gold-gradient-text gold-shimmer">Unstoppable Growth</span>.
+          Freeze Your Golden Moments. <span class="gold-gradient-text gold-shimmer">Grow Your Business</span>.
         </h1>
 
         <p class="hero-description" appScrollReveal="left" [revealDelay]="300">
-          We bridge the gap between cinema-grade visual storytelling and aggressive local customer acquisition. From high-production short films and commercial photoshoots to local SEO and targeted ads, we make regional businesses the undisputed market leaders.
+          We create crisp 4K short films, social reels, and photoshoots paired with practical digital marketing—helping local businesses get seen, trusted, and visited every day.
         </p>
 
         <div class="hero-actions" appScrollReveal="left" [revealDelay]="400">
           <a href="#contact" class="btn btn-gold btn-lg" (click)="scrollToSection('contact', $event)">
-            Claim Free Growth Consultation
+            Get a Free Consultation
             <span class="btn-arrow" aria-hidden="true">→</span>
           </a>
           <a href="#portfolio" class="btn btn-outline btn-lg" (click)="scrollToSection('portfolio', $event)">
-            View Portfolio
+            Watch Our Reels
           </a>
         </div>
 
         <div class="hero-trust" appScrollReveal="left" [revealDelay]="500">
-          <span class="trust-label">Trusted by standout local brands in</span>
+          <span class="trust-label">Real shoots for businesses in</span>
           <div class="trust-tags">
-            <span class="tag">Hospitality</span>
+            <span class="tag">Cafes</span>
             <span class="dot">•</span>
-            <span class="tag">Real Estate</span>
+            <span class="tag">Colleges</span>
             <span class="dot">•</span>
-            <span class="tag">Retail</span>
+            <span class="tag">Ice Cream Shops</span>
             <span class="dot">•</span>
-            <span class="tag">Healthcare</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Right Column: Digital Marketing Performance & Analytics Visual Showcase -->
-      <div class="hero-visual-wrap" appScrollReveal="right" [revealDelay]="300">
-        <div class="showcase-card marketing-showcase-card" appTilt>
-          <div class="marketing-screen">
-            <div class="screen-header">
-              <div class="browser-dots">
-                <span class="b-dot"></span>
-                <span class="b-dot"></span>
-                <span class="b-dot"></span>
-              </div>
-              <span class="screen-badge">Digital Growth Suite</span>
-            </div>
-
-            <div class="marketing-media-container">
-              <img 
-                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80" 
-                alt="Digital Marketing Campaign Analytics & Performance" 
-                class="marketing-img" 
-              />
-              <div class="marketing-overlay-stats">
-                <div class="stat-pill">
-                  <span class="stat-pill-label">Local ROAS</span>
-                  <span class="stat-pill-val">4.8x</span>
-                </div>
-                <div class="stat-pill">
-                  <span class="stat-pill-label">Qualified Leads</span>
-                  <span class="stat-pill-val">+240%</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="marketing-screen-footer">
-              <div class="pulse-indicator">
-                <span class="active-pulse"></span> Live Campaign Funnels
-              </div>
-              <span class="status-tag">Google &amp; Meta Ads</span>
-            </div>
-          </div>
-
-          <!-- Floating Badges -->
-          <div class="floating-badge badge-top">
-            <span class="f-icon">📈</span>
-            <div class="f-text">
-              <span class="f-title">+240% Footfall</span>
-              <span class="f-sub">Hyper-Local Ad Funnels</span>
-            </div>
-          </div>
-
-          <div class="floating-badge badge-bottom">
-            <span class="f-icon">🎯</span>
-            <div class="f-text">
-              <span class="f-title">#1 Google Ranking</span>
-              <span class="f-sub">Local Map Pack Dominance</span>
-            </div>
+            <span class="tag">Salons &amp; Models</span>
           </div>
         </div>
       </div>
@@ -129,9 +71,9 @@
 <section id="portfolio" class="section-padding bg-surface">
   <div class="container">
     <app-section-heading
-      badge="Our Creative Disciplines"
-      title="Portfolio &amp; Creative Pillars"
-      subtitle="Explore our core disciplines. Each combines high-converting digital marketing with cinema-grade visual storytelling. Click any card or image to view services and client results."
+      badge="What We Do"
+      title="Portfolio &amp; Services"
+      subtitle="Explore our core services combining clear digital marketing with crisp 4K video and photography. Click any card to view details and real sample work."
       appScrollReveal="up"
       [revealDelay]="100">
     </app-section-heading>
@@ -144,21 +86,17 @@
     </div>
 
     <!-- Horizontal Carousel Container -->
-    <div class="carousel-wrapper"
-         (touchstart)="pauseAutoplay()" (touchend)="resumeAutoplaySoon()"
-         (mouseenter)="pauseAutoplay()" (mouseleave)="resumeAutoplaySoon()">
-      <div 
-        id="pillar-carousel-track" 
+    <div class="carousel-wrapper" appScrollReveal="up" [revealDelay]="120">
+      <div
+        id="pillar-carousel-track"
         class="showcase-catalogue-row"
         (scroll)="onCarouselScroll($event)">
-        
+
         @for (category of categories; track category.id; let idx = $index) {
           <!-- Entire card, image, and text are clickable links -->
-          <a 
-            [routerLink]="['/services', category.slug]" 
-            class="catalogue-card" 
-            appScrollReveal="up" 
-            [revealDelay]="(idx + 1) * 120"
+          <a
+            [routerLink]="['/services', category.slug]"
+            class="catalogue-card"
             appTilt>
             
             <!-- Card Image Media (Clickable) -->
@@ -235,18 +173,18 @@
     </div>
 
     <!-- ======================================================================
-         CURATED CLIENT WORK / PORTFOLIO WITH INDUSTRY FILTERS
+         CATEGORY-WISE VIDEOS & WORK SHOWCASE
          ====================================================================== -->
     <div class="portfolio-integrated-wrap">
       <div class="portfolio-subheading">
-        <span class="sub-badge">Featured Case Studies</span>
-        <h3 class="sub-title">Proven Local Results Across Industries</h3>
+        <span class="sub-badge">Category-Wise Reels &amp; Shoots</span>
+        <h3 class="sub-title">Explore Our Work by Category</h3>
         <p class="sub-desc">
-          Filter our work by industry to inspect the visual craft, lead generation funnels, and verified revenue growth.
+          Browse College, Model, Photoshoot, Cafe, Lifestyle, and Future Works separately below—click any video to watch in full clarity.
         </p>
       </div>
 
-      <!-- Filter Tabs -->
+      <!-- Category Filter Tabs -->
       <div class="filter-bar" role="tablist" aria-label="Portfolio Categories">
         @for (cat of categoriesFilter; track cat) {
           <button
@@ -261,45 +199,65 @@
         }
       </div>
 
-      <!-- Auto-sliding featured portfolio gallery (2.5 seconds per card) -->
-      <div
-        id="portfolio-slider-track"
-        class="portfolio-grid"
-        aria-label="Featured portfolio projects"
-        (touchstart)="pausePortfolioAutoplay()"
-        (touchend)="resumePortfolioAutoplaySoon()"
-        (mouseenter)="pausePortfolioAutoplay()"
-        (mouseleave)="resumePortfolioAutoplaySoon()">
-        @for (item of filteredPortfolio(); track item.id; let idx = $index) {
-          <article 
-            class="portfolio-card"
-            appScrollReveal="up"
-            [revealDelay]="(idx % 3 + 1) * 100"
-            (click)="openModal(item, $event)"
-            appTilt>
-            <div class="portfolio-image-wrap">
-              <img [src]="item.thumbnailUrl" [alt]="item.title" class="portfolio-img zoom-img" loading="lazy">
-              <div class="portfolio-overlay">
-                <span class="view-btn">Inspect Case Study ↗</span>
+      <!-- Separated Category Sections -->
+      <div class="category-groups-stack" aria-label="Category-wise portfolio works">
+        @for (group of groupedPortfolio(); track group.key) {
+          <div class="category-group-block" [attr.id]="'cat-' + group.key.toLowerCase()">
+            <div class="category-group-header">
+              <div>
+                <h4 class="group-title">{{ group.label }}</h4>
+                <p class="group-subtitle">{{ group.subtitle }}</p>
               </div>
-              <span class="category-badge">{{ item.industry }}</span>
+              <span class="group-count-pill">
+                {{ group.items.length }} {{ group.items.length === 1 ? 'Work' : 'Works' }}
+              </span>
             </div>
 
-            <div class="portfolio-info">
-              <div class="client-meta">
-                <span class="client-name">{{ item.client }}</span>
-                @if (item.metrics.length > 0) {
-                  <span class="roi-metric">{{ item.metrics[0].value }} {{ item.metrics[0].label }}</span>
-                }
-              </div>
-              <h4 class="project-title">{{ item.title }}</h4>
-              <p class="project-desc">{{ item.summary }}</p>
-              <div class="deliverable-tags">
-                <span class="tag">#{{ item.service }}</span>
-                <span class="tag">#{{ item.industry }}</span>
-              </div>
+            <div class="portfolio-grid">
+              @for (item of group.items; track item.id; let idx = $index) {
+                <article
+                  class="portfolio-card"
+                  appScrollReveal="up"
+                  [revealDelay]="(idx % 3 + 1) * 80"
+                  (click)="openModal(item, $event)"
+                  appTilt>
+                  <div class="portfolio-image-wrap">
+                    <img [src]="item.thumbnailUrl" [alt]="item.title" class="portfolio-img zoom-img" loading="lazy">
+                    <div class="portfolio-overlay">
+                      <span class="view-btn">
+                        @if (item.videoUrl) {
+                          ▶ Watch Full-Clarity Video
+                        } @else if (item.mediaType === 'upcoming') {
+                          📅 Book Next Shoot
+                        } @else {
+                          🔍 View Photo Details
+                        }
+                      </span>
+                    </div>
+                    <span class="category-badge">{{ group.label }}</span>
+                    @if (item.duration) {
+                      <span class="duration-badge">{{ item.duration }}</span>
+                    }
+                  </div>
+
+                  <div class="portfolio-info">
+                    <div class="client-meta">
+                      <span class="client-name">{{ item.client }}</span>
+                      @if (item.metrics.length > 0) {
+                        <span class="roi-metric">{{ item.metrics[0].value }} {{ item.metrics[0].note || item.metrics[0].label }}</span>
+                      }
+                    </div>
+                    <h4 class="project-title">{{ item.title }}</h4>
+                    <p class="project-desc">{{ item.summary }}</p>
+                    <div class="deliverable-tags">
+                      <span class="tag">#{{ item.service }}</span>
+                      <span class="tag">#{{ group.label }}</span>
+                    </div>
+                  </div>
+                </article>
+              }
             </div>
-          </article>
+          </div>
         }
       </div>
     </div>
@@ -313,9 +271,9 @@
 <section id="feedback" class="section-padding">
   <div class="container">
     <app-section-heading
-      badge="Client Voice &amp; Reviews"
-      title="Freeze Your Experience With Moments Freeze"
-      subtitle="We measure our success by the enduring partnerships we build and the measurable business growth we generate. Submit your feedback below."
+      badge="Client Reviews"
+      title="Share Your Experience With Moments Freeze"
+      subtitle="Worked with us on a shoot or marketing campaign? Leave an honest review below to share how the experience went."
       appScrollReveal="up"
       [revealDelay]="100">
     </app-section-heading>
@@ -327,14 +285,14 @@
 </section>
 
 <!-- ==========================================================================
-     SECTION 4: CONTACT & VIP GROWTH AUDIT
+     SECTION 4: CONTACT & FREE CONSULTATION
      ========================================================================== -->
 <section id="contact" class="section-padding bg-surface">
   <div class="container container-narrow" appScrollReveal="up" [revealDelay]="100">
     <app-section-heading
-      badge="Let's Build Unstoppable Growth"
-      title="Request Your Private Growth Audit"
-      subtitle="Complete the form below. Within 24 business hours, our directors will analyze your local presence, review your competitors, and deliver a tailored strategy roadmap.">
+      badge="Let's Work Together"
+      title="Book Your Free Consultation"
+      subtitle="Fill out the form below. Within 24 hours, our team will review your business and share clear ideas for your videos, photos, and online marketing.">
     </app-section-heading>
 
     <div class="contact-form-wrapper" appTilt>
@@ -351,8 +309,21 @@
   <div class="portfolio-modal-dialog" role="dialog" aria-modal="true" [attr.aria-label]="modalItem.title">
     <button type="button" class="modal-close-btn" (click)="closeModal()" aria-label="Close modal">&times;</button>
     <div class="modal-grid">
-      <div class="modal-media">
-        <img [src]="modalItem.thumbnailUrl" [alt]="modalItem.title" class="modal-img" />
+      <div class="modal-media" [class.portrait-frame]="modalItem.aspectRatio === '9:16'">
+        @if (modalItem.videoUrl) {
+          <video
+            [src]="getMediaUrl(modalItem.videoUrl)"
+            [poster]="modalItem.thumbnailUrl"
+            controls
+            autoplay
+            playsinline
+            preload="metadata"
+            class="modal-video"
+            [class.portrait-video]="modalItem.aspectRatio === '9:16'">
+          </video>
+        } @else {
+          <img [src]="modalItem.thumbnailUrl" [alt]="modalItem.title" class="modal-img" />
+        }
       </div>
       <div class="modal-content">
         <div class="modal-meta-row">
@@ -364,19 +335,19 @@
 
         @if (modalItem.metrics.length > 0) {
           <div class="modal-roi-box">
-            <span class="roi-label">Verified Client Outcome:</span>
-            <span class="roi-val gold-gradient-text">{{ modalItem.metrics[0].value }} {{ modalItem.metrics[0].label }}</span>
+            <span class="roi-label">Deliverable Specs:</span>
+            <span class="roi-val gold-gradient-text">{{ modalItem.metrics[0].value }} {{ modalItem.metrics[0].note || modalItem.metrics[0].label }}</span>
           </div>
         }
 
         <div class="modal-deliv-block">
-          <h4 class="deliv-title">Strategic Solution:</h4>
+          <h4 class="deliv-title">What We Did:</h4>
           <p class="modal-desc">{{ modalItem.solution }}</p>
         </div>
 
         <div class="modal-cta-row">
-          <a href="#contact" class="btn btn-gold w-100" (click)="closeModal(); scrollToSection('contact')">
-            Book a Campaign Like This →
+          <a href="#contact" class="btn btn-gold w-100" (click)="closeModal(); scrollToSection('contact', $event)">
+            Book a Shoot Like This →
           </a>
         </div>
       </div>

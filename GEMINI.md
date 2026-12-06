@@ -45,10 +45,10 @@ The public website combines a continuous single-page home overview with dedicate
    - **Horizontal Carousel on Mobile**: Touch-friendly swipeable carousel (cards slide from right and left with peek, gold dots, and arrows).
    - **Clickable Cards**: Entire card, image, and title navigate directly to the dedicated pillar page.
    - **Three Creative Pillars**:
-     - *Digital Marketing* (with client milestone: Lumina Dining +240% footfall)
-     - *Short Films* (with client milestone: Velour Hotel 480K views)
-     - *Photoshoot* (with client milestone: Maison Gourmet 180+ assets)
-   - **Curated Case Studies Gallery**: Industry filter tabs (All, Hospitality, Real Estate, Retail, Healthcare, Education) with full-screen lightbox modal.
+     - *Digital Marketing* (featuring real reels: Olive Cafe, Ice Cream Shop, McKingston Salon)
+     - *Short Films* (featuring real 4K work: College Showcase Film, Orientation Highlights, Model Reel)
+     - *Photoshoot* (commercial food, salon, campus & portrait photography stills)
+   - **Real Portfolio Video Gallery**: Separated category-wise showcase sections and filter tabs (`All`, `College`, `Model`, `Photoshoot`, `Cafe`, `Lifestyle`, `Future`) with a full-clarity HTML5 `<video>` modal player (`9:16` vertical and `16:9` widescreen support).
 3. **Client Feedback (`#feedback`)**: Interactive review & feedback submission form with 5-star rating selector.
 4. **Contact (`#contact`)**: Free growth consultation form with business intake and budget selection.
 
@@ -66,27 +66,26 @@ Clicking any creative pillar from the home showcase opens a dedicated, elaborate
      5. Conversion-Focused Email Marketing & Retention
      6. Brand Strategy, Identity & Conversion Websites
    - **"Our Works" Action**: Direct same-page smooth scroll to the client results showcase (`#what-we-did`).
-   - **"What We Did For Our Clients"**: Featured case studies with verifiable metrics (e.g. Lumina Dining +240% footfall, Haven Estates $14.2M sales, Aurora Handcrafted 4.8x ROAS).
-   - **Client Reviews & Endorsements (`#client-reviews`)**: Verified 5-star testimonials with quotes, avatars, client details, and link to share feedback.
+   - **"What We Created"**: Real work showcases featuring Olive Cafe, Ice Cream Shop, and McKingston Salon with full-clarity video playback.
+   - **Client Reviews (`#client-reviews`)**: Live review display (populated by real client feedback submissions) and direct link to share feedback.
    - Dedicated consultation booking action.
 
 2. **Short Films (`/services/short-films`)**:
-   - 4K cinema gear (RED, Sony FX, anamorphic glass, aerial drones, 60 FPS).
-   - **4-Stage Cinema Production Roadmap**:
-     - Stage 01: Pre-Production & Storyboarding
-     - Stage 02: 4K Cinema Shoot On-Location
-     - Stage 03: DaVinci Grading & Foley Sound Design
-     - Stage 04: Omnichannel Master Delivery (16:9 Cinema & 9:16 Social Cuts)
-   - **"What We Did For Our Clients"**: Film showcases (Velour Boutique Hotel, Artisan Chronometry, Verdant Living Estates).
-   - Dedicated cinema booking action.
+   - **4-Stage Production Roadmap**:
+     - Stage 01: Planning & Shot List
+     - Stage 02: 4K On-Location Shoot
+     - Stage 03: Editing & Clean Audio
+     - Stage 04: Widescreen (16:9) & Vertical (9:16) Delivery
+   - **Recent Productions Library**: Interactive 9-video showcase covering College films/reels, Olive Cafe, Ice Cream Shop, McKingston Salon, and Model Reels with full-clarity modal playback.
+   - Dedicated booking action.
 
 3. **Photoshoot (`/services/photoshoot`)**:
-   - **4 Specialized Commercial Photography Packages**:
-     - Commercial Product & Food Still Life
-     - Architectural & Interior Design Spaces
-     - Executive Leadership & Founder Portraits
-     - Editorial Lifestyle & Brand Atmosphere
-   - **"What We Did For Our Clients"**: Lookbooks and client galleries (Maison Gourmet Patisserie, Glass Pavilion Residence, Apex Advisory Partners).
+   - **4 Photography Packages**:
+     - Food, Cafe & Product
+     - Spaces, Campuses & Stores
+     - Model & Personal Portraits
+     - Events & Real Moments
+   - **"What We Created"**: Olive Cafe & Dessert Bar, McKingston Salon, and Model Reel photography showcases.
    - Dedicated photoshoot inquiry action.
 
 ---

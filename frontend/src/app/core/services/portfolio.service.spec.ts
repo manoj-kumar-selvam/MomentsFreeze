@@ -20,9 +20,9 @@ describe('PortfolioService', () => {
   });
 
   it('should find item by slug', () => {
-    const item = service.getItemBySlug('lumina-dining-lounge');
+    const item = service.getItemBySlug('olive-cafe-reel');
     expect(item).toBeTruthy();
-    expect(item?.client).toBe('Lumina Hospitality Group');
+    expect(item?.client).toBe('Olive Cafe');
   });
 
   it('should add a new project and update signals and storage', () => {
@@ -30,12 +30,12 @@ describe('PortfolioService', () => {
     const added = service.addItem({
       title: 'New Luxury Brand',
       client: 'Acme Co',
-      industry: 'Retail',
+      industry: 'Cafe',
       service: 'Branding',
       summary: 'A short summary',
       challenge: 'The challenge',
       solution: 'The solution',
-      thumbnailUrl: 'https://example.com/thumb.jpg',
+      thumbnailUrl: '/assets/photos/posters/olive-cafe.jpg',
       featured: true,
       metrics: [{ label: 'Growth', value: '+150%' }],
       galleryUrls: [],

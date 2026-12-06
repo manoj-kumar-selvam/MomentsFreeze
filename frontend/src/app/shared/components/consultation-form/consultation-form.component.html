@@ -31,7 +31,7 @@
             type="text" 
             id="consultation-name" 
             formControlName="name" 
-            placeholder="e.g. Marcus Vance" 
+            placeholder="e.g. Karthik Raja" 
             autocomplete="name"
             [attr.aria-invalid]="f['name'].touched && f['name'].invalid"
             aria-describedby="name-error">
@@ -47,7 +47,7 @@
             type="tel" 
             id="consultation-phone" 
             formControlName="phone" 
-            placeholder="e.g. +1 (555) 019-2834" 
+            placeholder="e.g. +91 98765 43210" 
             autocomplete="tel"
             [attr.aria-invalid]="f['phone'].touched && f['phone'].invalid"
             aria-describedby="phone-error">
@@ -99,7 +99,7 @@
           id="consultation-message" 
           rows="4" 
           formControlName="message" 
-          placeholder="Briefly describe what you do, your target clientele, and what you want to achieve..."
+          placeholder="Tell us about your cafe, shop, college, or shoot idea..."
           [attr.aria-invalid]="f['message'].touched && f['message'].invalid"
           aria-describedby="message-error"></textarea>
         @if (f['message'].touched && f['message'].invalid) {

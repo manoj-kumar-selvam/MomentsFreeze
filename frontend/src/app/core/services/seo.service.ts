@@ -1,4 +1,5 @@
 import { Injectable, inject } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
 import { Title, Meta } from '@angular/platform-browser';
 
 @Injectable({
@@ -7,25 +8,49 @@ import { Title, Meta } from '@angular/platform-browser';
 export class SeoService {
   private titleService = inject(Title);
   private metaService = inject(Meta);
+  private document = inject(DOCUMENT);
 
-  private readonly defaultTitle = 'Moments Freeze — Digital Marketing Agency | Freeze Your Golden Moments';
-  private readonly defaultDescription = 'Moments Freeze is a boutique digital marketing agency blending cinematic visual storytelling (photo/video) with targeted performance marketing for growing local businesses.';
+  private readonly siteUrl = 'https://momentsfreeze.com';
+  private readonly defaultTitle = 'Moments Freeze — Digital Marketing, 4K Reels & Short Films';
+  private readonly defaultDescription = 'Moments Freeze helps local brands grow with 4K reels, short films, commercial photoshoots, SEO, and paid social ads. Freeze your golden moments.';
+  private readonly defaultImage = 'https://momentsfreeze.com/assets/photos/posters/college-landscape.jpg';
 
   /**
-   * Updates page title and standard SEO meta tags.
+   * Updates page title, SEO meta tags, Open Graph/Twitter cards, and canonical URL.
    */
-  updateMeta(title?: string, description?: string, ogImage?: string): void {
-    const fullTitle = title ? `${title} | Moments Freeze` : this.defaultTitle;
+  updateMeta(title?: string, description?: string, ogImage?: string, routePath = '/'): void {
+    const fullTitle = title
+      ? (title.includes('Moments Freeze') ? title : `${title} | Moments Freeze`)
+      : this.defaultTitle;
     const finalDesc = description || this.defaultDescription;
+    const canonicalUrl = `${this.siteUrl}${routePath.startsWith('/') ? routePath : '/' + routePath}`;
+    const resolvedImage = ogImage
+      ? (/^https?:\/\//i.test(ogImage) ? ogImage : `${this.siteUrl}${ogImage.startsWith('/') ? ogImage : '/' + ogImage}`)
+      : this.defaultImage;
 
     this.titleService.setTitle(fullTitle);
 
     this.metaService.updateTag({ name: 'description', content: finalDesc });
     this.metaService.updateTag({ property: 'og:title', content: fullTitle });
     this.metaService.updateTag({ property: 'og:description', content: finalDesc });
+    this.metaService.updateTag({ property: 'og:url', content: canonicalUrl });
+    this.metaService.updateTag({ property: 'og:image', content: resolvedImage });
 
-    if (ogImage) {
-      this.metaService.updateTag({ property: 'og:image', content: ogImage });
+    this.metaService.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
+    this.metaService.updateTag({ name: 'twitter:title', content: fullTitle });
+    this.metaService.updateTag({ name: 'twitter:description', content: finalDesc });
+    this.metaService.updateTag({ name: 'twitter:image', content: resolvedImage });
+
+    this.setCanonicalLink(canonicalUrl);
+  }
+
+  private setCanonicalLink(url: string): void {
+    let canonical = this.document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonical) {
+      canonical = this.document.createElement('link') as HTMLLinkElement;
+      canonical.setAttribute('rel', 'canonical');
+      this.document.head.appendChild(canonical);
     }
+    canonical.setAttribute('href', url);
   }
 }

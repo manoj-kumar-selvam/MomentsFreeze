@@ -6,7 +6,7 @@ import { AuthService } from '../../../core/services/auth.service';
 import { PortfolioService } from '../../../core/services/portfolio.service';
 import { TestimonialService } from '../../../core/services/testimonial.service';
 import { ConsultationService } from '../../../core/services/consultation.service';
-import { PortfolioItem } from '../../../core/models/portfolio.model';
+import { PortfolioItem, PortfolioIndustry } from '../../../core/models/portfolio.model';
 import { TestimonialItem } from '../../../core/models/testimonial.model';
 import { ConsultationRequest, LeadStatus } from '../../../core/models/consultation.model';
 import { SeoService } from '../../../core/services/seo.service';
@@ -42,16 +42,16 @@ export class AdminDashboardComponent {
   newProject = {
     title: '',
     client: '',
-    industry: 'Retail' as 'Retail' | 'Hospitality' | 'Real Estate' | 'Healthcare' | 'Education' | 'Lifestyle',
-    service: 'Visual Production & Social Media',
+    industry: 'Cafe' as PortfolioIndustry,
+    service: '4K Vertical Reel & Social Media',
     summary: '',
     challenge: '',
     solution: '',
-    thumbnailUrl: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1000&q=80',
+    thumbnailUrl: '/assets/photos/posters/olive-cafe.jpg',
     featured: true,
-    metricLabel: 'Revenue Growth',
-    metricValue: '+180%',
-    galleryUrl: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1200&q=80'
+    metricLabel: 'Video Quality',
+    metricValue: '4K',
+    galleryUrl: '/assets/photos/posters/olive-cafe.jpg'
   };
 
   // New Testimonial Form state
@@ -60,10 +60,10 @@ export class AdminDashboardComponent {
     clientName: '',
     role: '',
     company: '',
-    industry: 'Retail',
+    industry: 'Cafe',
     quote: '',
     rating: 5,
-    avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
+    avatarUrl: '/assets/photos/posters/model-reel-1.jpg',
     featured: true
   };
 
@@ -167,16 +167,16 @@ export class AdminDashboardComponent {
     this.newProject = {
       title: '',
       client: '',
-      industry: 'Retail',
-      service: 'Visual Production & Social Media',
+      industry: 'Cafe',
+      service: '4K Vertical Reel & Social Media',
       summary: '',
       challenge: '',
       solution: '',
-      thumbnailUrl: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1000&q=80',
+      thumbnailUrl: '/assets/photos/posters/olive-cafe.jpg',
       featured: true,
-      metricLabel: 'Revenue Growth',
-      metricValue: '+180%',
-      galleryUrl: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1200&q=80'
+      metricLabel: 'Video Quality',
+      metricValue: '4K',
+      galleryUrl: '/assets/photos/posters/olive-cafe.jpg'
     };
   }
 
@@ -213,10 +213,10 @@ export class AdminDashboardComponent {
       clientName: '',
       role: '',
       company: '',
-      industry: 'Retail',
+      industry: 'Cafe',
       quote: '',
       rating: 5,
-      avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
+      avatarUrl: '/assets/photos/posters/model-reel-1.jpg',
       featured: true
     };
   }

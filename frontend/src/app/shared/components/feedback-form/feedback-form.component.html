@@ -48,7 +48,7 @@
             id="fb-name" 
             type="text" 
             formControlName="clientName" 
-            placeholder="e.g. Julian Vance"
+            placeholder="e.g. Karthik Raja"
             [class.invalid]="feedbackForm.get('clientName')?.touched && feedbackForm.get('clientName')?.invalid"
           />
           @if (feedbackForm.get('clientName')?.touched && feedbackForm.get('clientName')?.invalid) {
@@ -62,7 +62,7 @@
             id="fb-company" 
             type="text" 
             formControlName="company" 
-            placeholder="e.g. Lumina Dining & Lounge"
+            placeholder="e.g. Olive Cafe"
             [class.invalid]="feedbackForm.get('company')?.touched && feedbackForm.get('company')?.invalid"
           />
           @if (feedbackForm.get('company')?.touched && feedbackForm.get('company')?.invalid) {
