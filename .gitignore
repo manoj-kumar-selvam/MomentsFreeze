@@ -41,6 +41,6 @@ MomentsFreeze/
 
 .vs/
 
-# Large demo videos (>100MB GitHub limit; keep local for dev and host on CDN/R2 for live)
-frontend/public/assets/videos/demos/
+# Keep 4K video backups local only (web-optimized 1080p demos in frontend/public/assets/videos/demos/ are under GitHub's 100MB limit)
+media-backup-4k/
 

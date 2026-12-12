@@ -1,18 +1,19 @@
+<!--
+  Purpose: Top bar markup with Moments Freeze official logo mark, desktop single-page nav links, CTA button, and mobile drawer.
+  Impact if changed: Editing nav links or mobile menu toggle breaks top navigation across all public pages.
+-->
 <header class="site-header" [class.scrolled]="isScrolled()">
   <div class="container header-container">
     <!-- Brand Logo -->
-    <a href="#home" class="brand-logo" (click)="scrollToSection('home', $event) ">
+    <a href="#home" class="brand-logo" (click)="scrollToSection('home', $event)">
       <div class="logo-mark" aria-hidden="true">
-        <svg viewBox="0 0 40 40" width="36" height="36" fill="none">
-          <circle cx="20" cy="20" r="18" stroke="url(#goldGradLight)" stroke-width="2"/>
-          <path d="M20 9L23.5 16.5L31.5 17.5L25.5 23L27 31L20 27L13 31L14.5 23L8.5 17.5L16.5 16.5L20 9Z" fill="url(#goldGradLight)"/>
-          <defs>
-            <linearGradient id="goldGradLight" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#d4af37"/>
-              <stop offset="1" stop-color="#b89552"/>
-            </linearGradient>
-          </defs>
-        </svg>
+        <img
+          src="assets/photos/logo-mark.png"
+          alt=""
+          width="68"
+          height="36"
+          class="logo-img"
+        />
       </div>
       <div class="brand-text">
         <span class="brand-name">Moments<span class="gold-accent">Freeze</span></span>
@@ -38,10 +39,13 @@
 
     <!-- Header Action Button -->
     <div class="header-action">
-      <a href="#contact" class="btn btn-gold btn-header" (click)="scrollToSection('contact', $event)">
+      <button
+        type="button"
+        class="btn btn-gold btn-header"
+        (click)="openQuickInquiry()">
         Book Now
         <span class="btn-arrow" aria-hidden="true">→</span>
-      </a>
+      </button>
 
       <!-- Mobile Menu Hamburger Button -->
       <button 
@@ -70,7 +74,17 @@
   <!-- Mobile Slide Drawer -->
   <div class="mobile-drawer" [class.open]="mobileMenuOpen()" [attr.aria-hidden]="!mobileMenuOpen()">
     <div class="drawer-header">
-      <div class="brand-name">Moments<span class="gold-accent">Freeze</span></div>
+      <div class="drawer-brand">
+        <img
+          src="assets/photos/logo-mark.png"
+          alt=""
+          width="52"
+          height="28"
+          class="drawer-logo-img"
+          aria-hidden="true"
+        />
+        <div class="brand-name">Moments<span class="gold-accent">Freeze</span></div>
+      </div>
       <button type="button" class="drawer-close" (click)="closeMobileMenu()" aria-label="Close menu">&times;</button>
     </div>
 
@@ -86,15 +100,17 @@
             </a>
           </li>
         }
-        <li class="admin-link-item">
-          <a routerLink="/admin" (click)="closeMobileMenu()">Admin Portal →</a>
-        </li>
       </ul>
     </nav>
 
     <div class="drawer-footer">
-      <a href="#contact" class="btn btn-gold w-100" (click)="scrollToSection('contact', $event)">
-        Claim Growth Audit
+      <a
+        href="https://wa.me/919962684482?text=Hi%20Moments%20Freeze%20team%2C%20I%20would%20like%20to%20inquire%20about%20your%20digital%20marketing%20and%20video%20production%20services."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-gold w-100"
+        (click)="closeMobileMenu()">
+        Chat on WhatsApp
       </a>
     </div>
   </div>

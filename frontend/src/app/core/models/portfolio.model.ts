@@ -1,3 +1,7 @@
+/**
+ * Purpose: TypeScript types for portfolio items, categories, metrics, and video/photo metadata.
+ * Impact if changed: Editing PortfolioIndustry or PortfolioItem fields affects PortfolioService, HomeComponent filters, and CaseStudyDetailComponent.
+ */
 export interface ProjectMetric {
   label: string;
   value: string;
@@ -10,7 +14,6 @@ export type PortfolioIndustry =
   | 'Photoshoot'
   | 'Cafe'
   | 'Lifestyle'
-  | 'Future'
   | 'Retail'
   | 'Hospitality'
   | 'Real Estate'
@@ -24,7 +27,7 @@ export interface PortfolioItem {
   client: string;
   industry: PortfolioIndustry;
   service: string;
-  mediaType?: 'video' | 'photo' | 'upcoming';
+  mediaType?: 'video' | 'photo';
   thumbnailUrl: string;
   videoUrl?: string;
   aspectRatio?: '9:16' | '16:9';

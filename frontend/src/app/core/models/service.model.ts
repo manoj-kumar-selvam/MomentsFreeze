@@ -1,3 +1,7 @@
+/**
+ * Purpose: TypeScript interfaces for service categories, sub-services, short film samples, client showcases, and photoshoot styles.
+ * Impact if changed: Modifying field names affects ServiceDataService, HomeComponent pillar cards, and ServiceDetailComponent templates.
+ */
 export interface ServiceProcessStep {
   step: number;
   title: string;
@@ -44,6 +48,7 @@ export interface CreativeCategory {
   tagline: string;
   shortDesc: string;
   fullDesc: string;
+  iconSvg: string;
   imageUrl: string;
   targetSectionId: string;
   highlights: string[];

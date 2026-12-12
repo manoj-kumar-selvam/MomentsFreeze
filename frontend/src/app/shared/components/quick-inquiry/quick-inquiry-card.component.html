@@ -1,0 +1,138 @@
+<!--
+  Purpose: Single-view 4-field Contact form (Name, Email, Phone, Service dropdown) using Web3Forms silent JSON fetch plus a WhatsApp shortcut.
+  Impact if changed: Altering form submit handlers or field bindings changes Web3Forms lead delivery and validation behavior.
+-->
+<div class="inquiry-card" [class.in-modal]="inModal()" aria-live="polite">
+  @if (!isSubmitted()) {
+    <form
+      class="contact-form"
+      (submit)="submitContactForm($event)"
+      novalidate>
+      <div class="contact-fields-grid">
+        <div class="field-group">
+          <label class="field-label" [attr.for]="inModal() ? 'cf-name-modal' : 'cf-name-inline'">
+            Name <span class="required-star" aria-hidden="true">*</span>
+          </label>
+          <input
+            [id]="inModal() ? 'cf-name-modal' : 'cf-name-inline'"
+            name="name"
+            type="text"
+            class="field-input"
+            placeholder="Your full name"
+            [value]="visitorName()"
+            (input)="onFieldChange('name', $any($event.target).value)"
+            [disabled]="isSubmitting()"
+            required
+            autocomplete="name" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" [attr.for]="inModal() ? 'cf-email-modal' : 'cf-email-inline'">
+            Email <span class="required-star" aria-hidden="true">*</span>
+          </label>
+          <input
+            [id]="inModal() ? 'cf-email-modal' : 'cf-email-inline'"
+            name="email"
+            type="email"
+            class="field-input"
+            placeholder="you&#64;example.com"
+            [value]="visitorEmail()"
+            (input)="onFieldChange('email', $any($event.target).value)"
+            [disabled]="isSubmitting()"
+            required
+            autocomplete="email" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" [attr.for]="inModal() ? 'cf-phone-modal' : 'cf-phone-inline'">
+            Phone <span class="required-star" aria-hidden="true">*</span>
+          </label>
+          <input
+            [id]="inModal() ? 'cf-phone-modal' : 'cf-phone-inline'"
+            name="phone"
+            type="tel"
+            class="field-input"
+            placeholder="+91 98XXX XXXXX"
+            [value]="visitorPhone()"
+            (input)="onFieldChange('phone', $any($event.target).value)"
+            [disabled]="isSubmitting()"
+            required
+            autocomplete="tel" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" [attr.for]="inModal() ? 'cf-service-modal' : 'cf-service-inline'">
+            Service <span class="required-star" aria-hidden="true">*</span>
+          </label>
+          <select
+            [id]="inModal() ? 'cf-service-modal' : 'cf-service-inline'"
+            name="service"
+            class="field-input field-select"
+            [value]="selectedService()"
+            (change)="onFieldChange('service', $any($event.target).value)"
+            [disabled]="isSubmitting()"
+            required>
+            <option value="" disabled>Select a service</option>
+            @for (service of serviceOptions; track service) {
+              <option [value]="service">{{ service }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      @if (validationError()) {
+        <p class="form-alert error" role="alert">{{ validationError() }}</p>
+      }
+
+      @if (submitError()) {
+        <p class="form-alert error" role="alert">{{ submitError() }}</p>
+      }
+
+      <div class="submit-actions">
+        <button
+          type="submit"
+          class="btn btn-gold submit-primary-btn"
+          [disabled]="isSubmitting()">
+          <span>{{ isSubmitting() ? 'Sending...' : 'Send Message' }}</span>
+          @if (!isSubmitting()) {
+            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+          }
+        </button>
+
+        <a
+          [href]="whatsappHref()"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline submit-alt-btn">
+          Chat on WhatsApp Instead
+        </a>
+      </div>
+    </form>
+  } @else {
+    <!-- Confirmation State -->
+    <div class="submitted-state">
+      <div class="success-badge" aria-hidden="true">&#10003;</div>
+      <h3 class="step-question">Message Sent!</h3>
+      <p class="step-helper">
+        Thank you, <strong>{{ visitorName() }}</strong>. We received your inquiry for <strong>{{ selectedService() }}</strong> and will reply to <strong>{{ visitorEmail() }}</strong> or call <strong>{{ visitorPhone() }}</strong> shortly.
+      </p>
+      <p class="spam-note">
+        Please check your <strong>Spam / Junk folder</strong> as well if you don’t see our email reply.
+      </p>
+
+      <div class="submitted-actions">
+        <a
+          [href]="whatsappHref()"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-gold">
+          Also Chat on WhatsApp
+          <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <button type="button" class="btn btn-outline" (click)="reset()">
+          Send Another Message
+        </button>
+      </div>
+    </div>
+  }
+</div>

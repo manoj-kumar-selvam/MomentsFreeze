@@ -1,4 +1,9 @@
-import { Injectable, signal, computed } from '@angular/core';
+/**
+ * Purpose: Holds seeded real demo reels/photos, resolves video CDN/local URLs, and manages portfolio items in localStorage.
+ * Impact if changed: Changing storageKey, resolveMediaUrl, or initialProjects immediately updates HomeComponent category sections and CaseStudyDetailComponent.
+ */
+import { Injectable, computed, signal } from '@angular/core';
+
 import { PortfolioItem } from '../models/portfolio.model';
 import { environment } from '../../../environments/environment';
 
@@ -7,8 +12,12 @@ export function resolveMediaUrl(relativePath: string): string {
   if (!relativePath) return '';
   if (/^https?:\/\//i.test(relativePath)) return relativePath;
   const base = (environment.mediaBaseUrl || '').replace(/\/+$/, '');
-  const clean = relativePath.startsWith('/') ? relativePath : `/${relativePath}`;
-  return `${base}${encodeURI(clean)}`;
+  const trimmed = relativePath.replace(/^\/+/, '');
+  if (!base) {
+    // Keep path relative to <base href> so assets load on both root domains and GitHub Pages subpaths.
+    return encodeURI(trimmed);
+  }
+  return `${base}${encodeURI('/' + trimmed)}`;
 }
 
 @Injectable({
@@ -16,8 +25,8 @@ export function resolveMediaUrl(relativePath: string): string {
 })
 export class PortfolioService {
   // Bumped storage key + purge of legacy keys ensures real demos appear immediately in all browsers.
-  private readonly storageKey = 'mf_portfolio_items_v4';
-  private readonly legacyKeys = ['mf_portfolio_items', 'mf_portfolio_items_v2', 'mf_portfolio_items_v3'];
+  private readonly storageKey = 'mf_portfolio_items_v6';
+  private readonly legacyKeys = ['mf_portfolio_items', 'mf_portfolio_items_v2', 'mf_portfolio_items_v3', 'mf_portfolio_items_v4', 'mf_portfolio_items_v5'];
 
   private readonly initialProjects: PortfolioItem[] = [
     // =========================================================================
@@ -31,8 +40,8 @@ export class PortfolioService {
       industry: 'College',
       service: '4K Widescreen Film',
       mediaType: 'video',
-      thumbnailUrl: '/assets/photos/posters/college-landscape.jpg',
-      videoUrl: '/assets/videos/demos/COLLEGE KCS/Colllege landscape.mp4',
+      thumbnailUrl: 'assets/photos/posters/college-landscape.jpg',
+      videoUrl: 'assets/videos/demos/COLLEGE KCS/Colllege landscape.mp4',
       aspectRatio: '16:9',
       duration: '0:45',
       featured: true,
@@ -43,7 +52,7 @@ export class PortfolioService {
         { label: 'Quality', value: '4K', note: '16:9 Landscape Film' },
         { label: 'Duration', value: '0:45', note: 'Full Clarity Master' }
       ],
-      galleryUrls: ['/assets/photos/posters/college-landscape.jpg'],
+      galleryUrls: ['assets/photos/posters/college-landscape.jpg'],
       completionDate: '2026-09-25'
     },
     {
@@ -54,8 +63,8 @@ export class PortfolioService {
       industry: 'College',
       service: 'Event Coverage & Vertical Reel',
       mediaType: 'video',
-      thumbnailUrl: '/assets/photos/posters/college-orientation.jpg',
-      videoUrl: '/assets/videos/demos/COLLEGE KCS/orientations.mp4',
+      thumbnailUrl: 'assets/photos/posters/college-orientation.jpg',
+      videoUrl: 'assets/videos/demos/COLLEGE KCS/orientations.mp4',
       aspectRatio: '9:16',
       duration: '0:31',
       featured: true,
@@ -66,7 +75,7 @@ export class PortfolioService {
         { label: 'Quality', value: '4K', note: '9:16 Vertical Reel' },
         { label: 'Duration', value: '0:31', note: 'Event Recap' }
       ],
-      galleryUrls: ['/assets/photos/posters/college-orientation.jpg'],
+      galleryUrls: ['assets/photos/posters/college-orientation.jpg'],
       completionDate: '2026-08-20'
     },
     {
@@ -77,8 +86,8 @@ export class PortfolioService {
       industry: 'College',
       service: 'Creative Split-Screen Edit',
       mediaType: 'video',
-      thumbnailUrl: '/assets/photos/posters/college-grid.jpg',
-      videoUrl: '/assets/videos/demos/COLLEGE KCS/grid 26.mp4',
+      thumbnailUrl: 'assets/photos/posters/college-grid.jpg',
+      videoUrl: 'assets/videos/demos/COLLEGE KCS/grid 26.mp4',
       aspectRatio: '9:16',
       duration: '0:40',
       featured: false,
@@ -89,7 +98,7 @@ export class PortfolioService {
         { label: 'Quality', value: 'HD', note: '9:16 Split-Grid Cut' },
         { label: 'Duration', value: '0:40', note: 'Social Edit' }
       ],
-      galleryUrls: ['/assets/photos/posters/college-grid.jpg'],
+      galleryUrls: ['assets/photos/posters/college-grid.jpg'],
       completionDate: '2026-08-12'
     },
 
@@ -104,8 +113,8 @@ export class PortfolioService {
       industry: 'Model',
       service: '4K Model Reel Production',
       mediaType: 'video',
-      thumbnailUrl: '/assets/photos/posters/model-reel-1.jpg',
-      videoUrl: '/assets/videos/demos/MODEL REEL/finalswe_1.mp4',
+      thumbnailUrl: 'assets/photos/posters/model-reel-1.jpg',
+      videoUrl: 'assets/videos/demos/MODEL REEL/finalswe_1.mp4',
       aspectRatio: '9:16',
       duration: '0:41',
       featured: true,
@@ -116,7 +125,7 @@ export class PortfolioService {
         { label: 'Quality', value: '4K', note: '9:16 Vertical Reel' },
         { label: 'Duration', value: '0:41', note: 'Outdoor Shoot' }
       ],
-      galleryUrls: ['/assets/photos/posters/model-reel-1.jpg'],
+      galleryUrls: ['assets/photos/posters/model-reel-1.jpg'],
       completionDate: '2026-08-28'
     },
     {
@@ -127,8 +136,8 @@ export class PortfolioService {
       industry: 'Model',
       service: 'Creative Motion & Collage Reel',
       mediaType: 'video',
-      thumbnailUrl: '/assets/photos/posters/model-reel-kavi.jpg',
-      videoUrl: '/assets/videos/demos/MODEL REEL/kavi.mp4',
+      thumbnailUrl: 'assets/photos/posters/model-reel-kavi.jpg',
+      videoUrl: 'assets/videos/demos/MODEL REEL/kavi.mp4',
       aspectRatio: '9:16',
       duration: '0:18',
       featured: true,
@@ -139,7 +148,7 @@ export class PortfolioService {
         { label: 'Quality', value: 'HD', note: '9:16 Vertical Reel' },
         { label: 'Duration', value: '0:18', note: 'Collage Motion' }
       ],
-      galleryUrls: ['/assets/photos/posters/model-reel-kavi.jpg'],
+      galleryUrls: ['assets/photos/posters/model-reel-kavi.jpg'],
       completionDate: '2026-08-05'
     },
     {
@@ -150,8 +159,8 @@ export class PortfolioService {
       industry: 'Model',
       service: 'Widescreen Portrait Film',
       mediaType: 'video',
-      thumbnailUrl: '/assets/photos/posters/model-reel-sequence.jpg',
-      videoUrl: '/assets/videos/demos/MODEL REEL/Sequence 01.mp4',
+      thumbnailUrl: 'assets/photos/posters/model-reel-sequence.jpg',
+      videoUrl: 'assets/videos/demos/MODEL REEL/Sequence 01.mp4',
       aspectRatio: '16:9',
       duration: '0:20',
       featured: false,
@@ -162,7 +171,7 @@ export class PortfolioService {
         { label: 'Quality', value: 'HD', note: '16:9 Landscape Cut' },
         { label: 'Duration', value: '0:20', note: 'Lookbook Sequence' }
       ],
-      galleryUrls: ['/assets/photos/posters/model-reel-sequence.jpg'],
+      galleryUrls: ['assets/photos/posters/model-reel-sequence.jpg'],
       completionDate: '2026-07-28'
     },
 
@@ -177,8 +186,8 @@ export class PortfolioService {
       industry: 'Cafe',
       service: '4K Vertical Reel & Food Shoot',
       mediaType: 'video',
-      thumbnailUrl: '/assets/photos/posters/olive-cafe.jpg',
-      videoUrl: '/assets/videos/demos/CAFE/Olive cafe.mp4',
+      thumbnailUrl: 'assets/photos/posters/olive-cafe.jpg',
+      videoUrl: 'assets/videos/demos/CAFE/Olive cafe.mp4',
       aspectRatio: '9:16',
       duration: '0:41',
       featured: true,
@@ -189,7 +198,7 @@ export class PortfolioService {
         { label: 'Quality', value: '4K', note: '9:16 Vertical Reel' },
         { label: 'Duration', value: '0:41', note: 'Cafe Promo' }
       ],
-      galleryUrls: ['/assets/photos/posters/olive-cafe.jpg', '/assets/photos/posters/olive-cafe-alt.jpg'],
+      galleryUrls: ['assets/photos/posters/olive-cafe.jpg', 'assets/photos/posters/olive-cafe-alt.jpg'],
       completionDate: '2026-10-01'
     },
     {
@@ -200,8 +209,8 @@ export class PortfolioService {
       industry: 'Cafe',
       service: 'Presenter Reel & Store Shoot',
       mediaType: 'video',
-      thumbnailUrl: '/assets/photos/posters/ice-cream-shop.jpg',
-      videoUrl: '/assets/videos/demos/ICE CREAM SHOPS/final content ice.mp4',
+      thumbnailUrl: 'assets/photos/posters/ice-cream-shop.jpg',
+      videoUrl: 'assets/videos/demos/ICE CREAM SHOPS/final content ice.mp4',
       aspectRatio: '9:16',
       duration: '1:31',
       featured: true,
@@ -212,7 +221,7 @@ export class PortfolioService {
         { label: 'Quality', value: '4K', note: '9:16 Vertical Reel' },
         { label: 'Duration', value: '1:31', note: 'Store Walkthrough' }
       ],
-      galleryUrls: ['/assets/photos/posters/ice-cream-shop.jpg', '/assets/photos/posters/olive-cafe-alt.jpg'],
+      galleryUrls: ['assets/photos/posters/ice-cream-shop.jpg', 'assets/photos/posters/olive-cafe-alt.jpg'],
       completionDate: '2026-09-18'
     },
 
@@ -227,7 +236,7 @@ export class PortfolioService {
       industry: 'Photoshoot',
       service: 'Food & Dessert Stills',
       mediaType: 'photo',
-      thumbnailUrl: '/assets/photos/posters/olive-cafe-alt.jpg',
+      thumbnailUrl: 'assets/photos/posters/olive-cafe-alt.jpg',
       featured: true,
       summary: 'Sharp close-up food and sundae photography made for cafe menus, delivery apps, and Instagram.',
       challenge: 'Highlight colour, texture, and freshness on printed and online menus.',
@@ -235,7 +244,7 @@ export class PortfolioService {
       metrics: [
         { label: 'Deliverable', value: 'Stills', note: 'Menus & Delivery Apps' }
       ],
-      galleryUrls: ['/assets/photos/posters/olive-cafe-alt.jpg', '/assets/photos/posters/olive-cafe.jpg'],
+      galleryUrls: ['assets/photos/posters/olive-cafe-alt.jpg', 'assets/photos/posters/olive-cafe.jpg'],
       completionDate: '2026-10-01'
     },
     {
@@ -246,7 +255,7 @@ export class PortfolioService {
       industry: 'Photoshoot',
       service: 'Space & Action Photography',
       mediaType: 'photo',
-      thumbnailUrl: '/assets/photos/posters/mckinston-salon-alt.jpg',
+      thumbnailUrl: 'assets/photos/posters/mckinston-salon-alt.jpg',
       featured: true,
       summary: 'Warm salon interior, tools, and barber action frames prepared for Google Business and websites.',
       challenge: 'Build instant customer confidence before their first haircut visit.',
@@ -254,7 +263,7 @@ export class PortfolioService {
       metrics: [
         { label: 'Deliverable', value: 'Stills', note: 'Google Maps & Social' }
       ],
-      galleryUrls: ['/assets/photos/posters/mckinston-salon-alt.jpg', '/assets/photos/posters/mckinston-salon.jpg'],
+      galleryUrls: ['assets/photos/posters/mckinston-salon-alt.jpg', 'assets/photos/posters/mckinston-salon.jpg'],
       completionDate: '2026-09-10'
     },
     {
@@ -265,7 +274,7 @@ export class PortfolioService {
       industry: 'Photoshoot',
       service: 'Outdoor & Editorial Stills',
       mediaType: 'photo',
-      thumbnailUrl: '/assets/photos/posters/model-reel-1.jpg',
+      thumbnailUrl: 'assets/photos/posters/model-reel-1.jpg',
       featured: false,
       summary: 'Natural daylight portraits and stylized lookbook frames for talent and personal brands.',
       challenge: 'Capture relaxed, sharp portrait frames that look natural across web and social profiles.',
@@ -273,7 +282,7 @@ export class PortfolioService {
       metrics: [
         { label: 'Deliverable', value: 'Lookbook', note: 'Portrait Collection' }
       ],
-      galleryUrls: ['/assets/photos/posters/model-reel-1.jpg', '/assets/photos/posters/model-reel-kavi.jpg'],
+      galleryUrls: ['assets/photos/posters/model-reel-1.jpg', 'assets/photos/posters/model-reel-kavi.jpg'],
       completionDate: '2026-08-28'
     },
 
@@ -288,8 +297,8 @@ export class PortfolioService {
       industry: 'Lifestyle',
       service: '4K Lifestyle & Grooming Reel',
       mediaType: 'video',
-      thumbnailUrl: '/assets/photos/posters/mckinston-salon.jpg',
-      videoUrl: '/assets/videos/demos/SALOONS/mckinston.mp4',
+      thumbnailUrl: 'assets/photos/posters/mckinston-salon.jpg',
+      videoUrl: 'assets/videos/demos/SALOONS/mckinston.mp4',
       aspectRatio: '9:16',
       duration: '0:45',
       featured: true,
@@ -300,31 +309,8 @@ export class PortfolioService {
         { label: 'Quality', value: '4K', note: '9:16 Lifestyle Reel' },
         { label: 'Duration', value: '0:45', note: 'Full Clarity' }
       ],
-      galleryUrls: ['/assets/photos/posters/mckinston-salon.jpg', '/assets/photos/posters/mckinston-salon-alt.jpg'],
+      galleryUrls: ['assets/photos/posters/mckinston-salon.jpg', 'assets/photos/posters/mckinston-salon-alt.jpg'],
       completionDate: '2026-09-10'
-    },
-
-    // =========================================================================
-    // CATEGORY 6: FUTURE (Upcoming Productions & Next Releases)
-    // =========================================================================
-    {
-      id: 'proj-future-showcase',
-      slug: 'upcoming-brand-productions',
-      title: 'Upcoming Productions & Client Reels',
-      client: 'Moments Freeze',
-      industry: 'Future',
-      service: 'Booking Open — Next Releases',
-      mediaType: 'upcoming',
-      thumbnailUrl: '/assets/photos/posters/college-landscape.jpg',
-      featured: false,
-      summary: 'New lifestyle campaigns, brand films, and commercial photo series are in the pipeline and will be published here.',
-      challenge: 'Want your cafe, store, salon, college, or personal brand featured in our next release?',
-      solution: 'Reserve a shoot slot with Moments Freeze—full 4K video, still photography, and digital ads ready for launch.',
-      metrics: [
-        { label: 'Status', value: 'Open', note: 'Taking Bookings Now' }
-      ],
-      galleryUrls: ['/assets/photos/posters/college-landscape.jpg'],
-      completionDate: '2026-12-06'
     }
   ];
 

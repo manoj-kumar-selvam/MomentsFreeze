@@ -1,3 +1,7 @@
+/**
+ * Purpose: Legacy filterable portfolio gallery component backed by PortfolioService signals.
+ * Impact if changed: Scoped to PortfolioGalleryComponent if routed directly (/portfolio currently redirects to Home #portfolio).
+ */
 import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PortfolioService } from '../../../core/services/portfolio.service';

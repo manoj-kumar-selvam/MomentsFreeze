@@ -1,3 +1,7 @@
+/**
+ * Purpose: Legacy Services overview component listing the 6 digital marketing sub-services from ServiceDataService.
+ * Impact if changed: Scoped to ServicesListComponent (/services currently redirects to Home #portfolio via FragmentRedirectComponent).
+ */
 import { Component, OnInit, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ServiceDataService } from '../../../core/services/service-data.service';

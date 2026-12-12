@@ -1,8 +1,13 @@
+/**
+ * Purpose: Sticky top navigation bar with live scroll-spy section highlighting, smooth scrolling, and mobile drawer toggle.
+ * Impact if changed: Modifying navItems, scroll offsets, or scrollToSection breaks sticky header active states and mobile menu navigation.
+ */
 import { Component, signal, HostListener, OnInit, OnDestroy, inject, PLATFORM_ID } from '@angular/core';
-import { Router, RouterLink, NavigationEnd } from '@angular/router';
+import { Router, NavigationEnd } from '@angular/router';
 import { isPlatformBrowser } from '@angular/common';
 import { filter } from 'rxjs/operators';
 import { Subscription } from 'rxjs';
+import { QuickInquiryModalService } from '../../services/quick-inquiry-modal.service';
 
 /**
  * HeaderComponent
@@ -12,27 +17,27 @@ import { Subscription } from 'rxjs';
  * - Smoothly scrolls to target section accounting for sticky header offset
  * - Dynamically updates active navigation indicator as visitor scrolls
  * - Animates active indicator/underline smoothly
- * - Keeps Admin area separate
  */
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [RouterLink],
+  imports: [],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss'
 })
 export class HeaderComponent implements OnInit, OnDestroy {
   private router = inject(Router);
   private platformId = inject(PLATFORM_ID);
+  private quickInquiryModal = inject(QuickInquiryModalService);
 
   isScrolled = signal<boolean>(false);
   mobileMenuOpen = signal<boolean>(false);
-  activeSection = signal<string>('home');
+  activeSection = signal<string>('');
 
   navItems = [
-    { id: 'home', label: 'Home' },
-    { id: 'portfolio', label: 'Portfolio' },
-    { id: 'feedback', label: 'Feedback' },
+    { id: 'services', label: 'Services' },
+    { id: 'results', label: 'Results' },
+    { id: 'why-us', label: 'Why Us' },
     { id: 'contact', label: 'Contact' }
   ];
 
@@ -71,9 +76,13 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
     const currentUrl = this.router.url;
 
-    // If viewing a deep service pillar or portfolio route, mark portfolio as active
-    if (currentUrl.startsWith('/services') || currentUrl.startsWith('/portfolio')) {
-      this.activeSection.set('portfolio');
+    // If viewing a deep service page, mark Services as active; portfolio route marks Results
+    if (currentUrl.startsWith('/services')) {
+      this.activeSection.set('services');
+      return;
+    }
+    if (currentUrl.startsWith('/portfolio')) {
+      this.activeSection.set('results');
       return;
     }
 
@@ -95,8 +104,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
     const offsetBuffer = 140;
     const currentPosition = scrollY + offsetBuffer;
 
-    // Check sections from bottom to top: contact -> feedback -> portfolio -> home
-    const sectionIds = ['contact', 'feedback', 'portfolio', 'home'];
+    // Check sections from bottom to top: contact -> why-us -> results -> services
+    const sectionIds = ['contact', 'why-us', 'results', 'services'];
     for (const id of sectionIds) {
       const el = document.getElementById(id);
       if (el) {
@@ -108,8 +117,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
       }
     }
 
-    // Default to home when at the very top
-    this.activeSection.set('home');
+    // Clear active nav underline while viewing top Hero banner
+    this.activeSection.set('');
   }
 
   scrollToSection(sectionId: string, event?: Event): void {
@@ -138,6 +147,11 @@ export class HeaderComponent implements OnInit, OnDestroy {
         }, 150);
       });
     }
+  }
+
+  openQuickInquiry(): void {
+    this.closeMobileMenu();
+    this.quickInquiryModal.open();
   }
 
   toggleMobileMenu(): void {

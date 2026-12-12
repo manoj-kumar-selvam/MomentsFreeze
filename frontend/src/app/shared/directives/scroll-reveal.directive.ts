@@ -1,3 +1,7 @@
+/**
+ * Purpose: IntersectionObserver directive that reveals sections/cards with smooth up, left, right, scale, or fade animations as they scroll into view.
+ * Impact if changed: Removing or changing CSS classes breaks element visibility (.reveal-init stays opacity: 0) anywhere appScrollReveal is used.
+ */
 import { Directive, ElementRef, Input, OnInit, OnDestroy, Renderer2, inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 

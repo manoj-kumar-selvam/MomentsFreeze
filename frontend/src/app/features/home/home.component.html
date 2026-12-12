@@ -1,13 +1,17 @@
+<!--
+  Purpose: Single-page Home template containing Hero (#home), Services (#services), Results (#results), Why Us (#why-us), and full-clarity Video/Photo modal.
+  Impact if changed: Editing section IDs (#home, #services, #results, #why-us) breaks header scroll-spy and anchor links; changing modal bindings breaks video playback.
+-->
 <!-- ==========================================================================
      SECTION 1: HOME / HERO (Digital Marketing Focus)
      ========================================================================== -->
 <section id="home" class="hero-section">
-  <!-- Behind-the-Scenes (BTS) Cafe Shoot Backdrop -->
+  <!-- Short Films & Cinema Camera Studio Backdrop -->
   <div class="hero-bts-backdrop" aria-hidden="true">
     <div class="bts-image-wrap">
       <img
-        src="/assets/photos/posters/olive-cafe-alt.jpg"
-        alt="Behind the scenes food and reel shoot by Moments Freeze"
+        src="assets/photos/hero-short-films.jpg"
+        alt="Cinema 4K camera rig and short film production setup by Moments Freeze"
         class="bts-photo"
       />
       <div class="bts-duotone-wash"></div>
@@ -39,12 +43,25 @@
         </p>
 
         <div class="hero-actions" appScrollReveal="left" [revealDelay]="400">
-          <a href="#contact" class="btn btn-gold btn-lg" (click)="scrollToSection('contact', $event)">
-            Get a Free Consultation
+          <a
+            href="https://wa.me/919962684482?text=Hi%20Moments%20Freeze%20team%2C%20I%20would%20like%20to%20inquire%20about%20your%20digital%20marketing%20and%20video%20production%20services."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-gold btn-lg">
+            Chat on WhatsApp
             <span class="btn-arrow" aria-hidden="true">→</span>
           </a>
-          <a href="#portfolio" class="btn btn-outline btn-lg" (click)="scrollToSection('portfolio', $event)">
-            Watch Our Reels
+          <a
+            href="tel:+919962684482"
+            class="btn btn-outline btn-lg"
+            aria-label="Call Moments Freeze at +91 99626 84482">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            Call Us
+          </a>
+          <a href="#results" class="btn btn-outline btn-lg" (click)="scrollToSection('results', $event)">
+            Watch Our Work
           </a>
         </div>
 
@@ -66,14 +83,14 @@
 </section>
 
 <!-- ==========================================================================
-     SECTION 2: PORTFOLIO (CREATIVE PILLARS + HORIZONTAL CAROUSEL + CASE STUDIES)
+     SECTION 2: SERVICES (6 SERVICE CARDS + HORIZONTAL CAROUSEL ON MOBILE)
      ========================================================================== -->
-<section id="portfolio" class="section-padding bg-surface">
+<section id="services" class="section-padding bg-surface services-section">
   <div class="container">
     <app-section-heading
-      badge="What We Do"
-      title="Portfolio &amp; Services"
-      subtitle="Explore our core services combining clear digital marketing with crisp 4K video and photography. Click any card to view details and real sample work."
+      badge="What We Offer"
+      title="Our Services"
+      subtitle="Explore our digital marketing, video, photography, SEO, social media, and web design services. Click any card to explore details and real client work."
       appScrollReveal="up"
       [revealDelay]="100">
     </app-section-heading>
@@ -81,41 +98,48 @@
     <!-- Mobile Swipe Guidance Notice -->
     <div class="mobile-swipe-hint">
       <span class="hint-icon">⟵</span>
-      <span>Swipe left &amp; right to explore pillars</span>
+      <span>Swipe left &amp; right to explore services</span>
       <span class="hint-icon">⟶</span>
     </div>
 
-    <!-- Horizontal Carousel Container -->
-    <div class="carousel-wrapper" appScrollReveal="up" [revealDelay]="120">
+    <!-- Horizontal Carousel on Mobile / 3-Column Service Grid on Desktop -->
+    <div
+      class="carousel-wrapper"
+      appScrollReveal="up"
+      [revealDelay]="120"
+      (mouseenter)="pauseAutoSlide()"
+      (mouseleave)="resumeAutoSlide()"
+      (touchstart)="pauseAutoSlide()"
+      (touchend)="resumeAutoSlide(1500)">
       <div
         id="pillar-carousel-track"
         class="showcase-catalogue-row"
         (scroll)="onCarouselScroll($event)">
 
         @for (category of categories; track category.id; let idx = $index) {
-          <!-- Entire card, image, and text are clickable links -->
           <a
             [routerLink]="['/services', category.slug]"
             class="catalogue-card"
             appTilt>
-            
-            <!-- Card Image Media (Clickable) -->
+
+            <!-- Card Image Media -->
             <div class="card-media-wrap">
               <img [src]="category.imageUrl" [alt]="category.title" class="zoom-img" loading="lazy" />
               <div class="card-gradient-overlay" aria-hidden="true"></div>
-              <span class="pillar-number">0{{ idx + 1 }}</span>
-              <span class="category-pill">{{ category.title }}</span>
-              <span class="click-hint">Click to Explore →</span>
+              <span class="service-icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                  <path [attr.d]="category.iconSvg" />
+                </svg>
+              </span>
             </div>
 
-            <!-- Card Content (Clickable) -->
+            <!-- Card Content -->
             <div class="card-body">
-              <div class="card-header-row">
-                <span class="pillar-label">Creative Pillar 0{{ idx + 1 }}</span>
+              <div class="card-title-row">
+                <h3 class="pillar-title">{{ category.title }}</h3>
+                <span class="service-index" aria-hidden="true">0{{ idx + 1 }}</span>
               </div>
 
-              <h3 class="pillar-title">{{ category.title }}</h3>
-              <p class="pillar-tagline">{{ category.tagline }}</p>
               <p class="pillar-desc">{{ category.shortDesc }}</p>
 
               <!-- Capability Highlights -->
@@ -128,10 +152,10 @@
                 }
               </div>
 
-              <!-- Card Action Button -->
+              <!-- Card Action Link -->
               <div class="pillar-card-actions">
-                <span class="btn btn-gold btn-pillar">
-                  Explore {{ category.title }} &amp; Work
+                <span class="explore-service-link">
+                  Explore Service
                   <span class="arrow" aria-hidden="true">→</span>
                 </span>
               </div>
@@ -140,17 +164,17 @@
         }
       </div>
 
-      <!-- Carousel Navigation Controls (Arrows & Pagination Dots) -->
+      <!-- Carousel Navigation Controls (Arrows & Pagination Dots on Mobile) -->
       <div class="carousel-controls">
-        <button 
-          type="button" 
-          class="carousel-nav-btn prev" 
-          (click)="prevSlide()" 
-          aria-label="Previous service pillar">
+        <button
+          type="button"
+          class="carousel-nav-btn prev"
+          (click)="prevSlide()"
+          aria-label="Previous service">
           ‹
         </button>
-        
-        <div class="carousel-dots" role="tablist" aria-label="Creative Pillars Pagination">
+
+        <div class="carousel-dots" role="tablist" aria-label="Services Pagination">
           @for (category of categories; track category.id; let idx = $index) {
             <button
               type="button"
@@ -162,27 +186,33 @@
           }
         </div>
 
-        <button 
-          type="button" 
-          class="carousel-nav-btn next" 
-          (click)="nextSlide()" 
-          aria-label="Next service pillar">
+        <button
+          type="button"
+          class="carousel-nav-btn next"
+          (click)="nextSlide()"
+          aria-label="Next service">
           ›
         </button>
       </div>
     </div>
+  </div>
+</section>
 
-    <!-- ======================================================================
-         CATEGORY-WISE VIDEOS & WORK SHOWCASE
-         ====================================================================== -->
-    <div class="portfolio-integrated-wrap">
-      <div class="portfolio-subheading">
-        <span class="sub-badge">Category-Wise Reels &amp; Shoots</span>
-        <h3 class="sub-title">Explore Our Work by Category</h3>
-        <p class="sub-desc">
-          Browse College, Model, Photoshoot, Cafe, Lifestyle, and Future Works separately below—click any video to watch in full clarity.
-        </p>
-      </div>
+<!-- ==========================================================================
+     SECTION 3: RESULTS (CATEGORY-WISE VIDEOS & REAL WORK SHOWCASE)
+     ========================================================================== -->
+<section id="results" class="section-padding results-section">
+  <div class="container">
+    <app-section-heading
+      badge="Real Client Work"
+      title="Explore Our Work by Category"
+      subtitle="Browse College, Model, Photoshoot, Cafe, and Lifestyle separately below—click any video or photo to view in full clarity."
+      appScrollReveal="up"
+      [revealDelay]="100">
+    </app-section-heading>
+
+    <!-- Category-Wise Videos & Work Showcase -->
+    <div class="portfolio-integrated-wrap results-gallery-wrap">
 
       <!-- Category Filter Tabs -->
       <div class="filter-bar" role="tablist" aria-label="Portfolio Categories">
@@ -208,12 +238,17 @@
                 <h4 class="group-title">{{ group.label }}</h4>
                 <p class="group-subtitle">{{ group.subtitle }}</p>
               </div>
-              <span class="group-count-pill">
-                {{ group.items.length }} {{ group.items.length === 1 ? 'Work' : 'Works' }}
-              </span>
+              <div class="group-header-meta">
+                @if (activeCategory() === 'All' && group.items.length > 1) {
+                  <span class="group-swipe-hint" aria-hidden="true">Swipe &rarr;</span>
+                }
+                <span class="group-count-pill">
+                  {{ group.items.length }} {{ group.items.length === 1 ? 'Work' : 'Works' }}
+                </span>
+              </div>
             </div>
 
-            <div class="portfolio-grid">
+            <div class="portfolio-grid" [class.is-single-category]="activeCategory() !== 'All'">
               @for (item of group.items; track item.id; let idx = $index) {
                 <article
                   class="portfolio-card"
@@ -223,12 +258,13 @@
                   appTilt>
                   <div class="portfolio-image-wrap">
                     <img [src]="item.thumbnailUrl" [alt]="item.title" class="portfolio-img zoom-img" loading="lazy">
+                    @if (item.videoUrl) {
+                      <span class="mobile-play-chip" aria-hidden="true">&#9654; Play</span>
+                    }
                     <div class="portfolio-overlay">
                       <span class="view-btn">
                         @if (item.videoUrl) {
                           ▶ Watch Full-Clarity Video
-                        } @else if (item.mediaType === 'upcoming') {
-                          📅 Book Next Shoot
                         } @else {
                           🔍 View Photo Details
                         }
@@ -266,37 +302,59 @@
 </section>
 
 <!-- ==========================================================================
-     SECTION 3: CLIENT FEEDBACK (INTERACTIVE SUBMISSION FORM)
+     SECTION 4: WHY US (AGENCY STORY, HIGHLIGHTS & CLIENT COUNTERS)
      ========================================================================== -->
-<section id="feedback" class="section-padding">
+<section id="why-us" class="section-padding bg-surface why-us-section">
   <div class="container">
     <app-section-heading
-      badge="Client Reviews"
-      title="Share Your Experience With Moments Freeze"
-      subtitle="Worked with us on a shoot or marketing campaign? Leave an honest review below to share how the experience went."
+      badge="Why Us"
+      title="Moments Freeze"
+      subtitle="An independent digital marketing, 4K short film, and commercial shoot studio helping local businesses stand out and turn local attention into daily visits."
       appScrollReveal="up"
       [revealDelay]="100">
     </app-section-heading>
 
-    <div appScrollReveal="up" [revealDelay]="150">
-      <app-feedback-form></app-feedback-form>
+    <div class="about-story-grid">
+      <!-- Left: Framed On-Location Shoot Visual -->
+      <div class="about-media-card" appScrollReveal="left" [revealDelay]="120" appTilt>
+        <img
+          src="assets/photos/posters/college-landscape.jpg"
+          alt="Moments Freeze 4K on-location video and marketing production"
+          class="about-media-img"
+          loading="lazy"
+        />
+        <div class="about-media-badge">
+          <span class="badge-num">4K</span>
+          <span class="badge-label">On-Location Studio</span>
+        </div>
+      </div>
+
+      <!-- Right: Studio Story & 4 Trust Highlights -->
+      <div class="about-copy-col" appScrollReveal="right" [revealDelay]="180">
+        <h3 class="about-lead-heading">
+          Real storytelling paired with practical local marketing.
+        </h3>
+        <p class="about-copy">
+          Many local businesses struggle with agencies that rely on recycled templates and unclear reports. At Moments Freeze, our crew visits your space, films authentic 4K reels and photos that reflect your craft, and pairs them with local SEO and targeted Google &amp; Meta campaigns built to bring real customers to your door.
+        </p>
+
+        <div class="about-pillars-grid">
+          @for (pillar of aboutPillars; track pillar.title) {
+            <div class="about-pillar-item">
+              <span class="pillar-mark" aria-hidden="true">✦</span>
+              <div>
+                <h4 class="pillar-item-title">{{ pillar.title }}</h4>
+                <p class="pillar-item-desc">{{ pillar.desc }}</p>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
     </div>
-  </div>
-</section>
 
-<!-- ==========================================================================
-     SECTION 4: CONTACT & FREE CONSULTATION
-     ========================================================================== -->
-<section id="contact" class="section-padding bg-surface">
-  <div class="container container-narrow" appScrollReveal="up" [revealDelay]="100">
-    <app-section-heading
-      badge="Let's Work Together"
-      title="Book Your Free Consultation"
-      subtitle="Fill out the form below. Within 24 hours, our team will review your business and share clear ideas for your videos, photos, and online marketing.">
-    </app-section-heading>
-
-    <div class="contact-form-wrapper" appTilt>
-      <app-consultation-form></app-consultation-form>
+    <!-- Client & Project Track Record Counters -->
+    <div class="about-stats-wrap" appScrollReveal="up" [revealDelay]="150">
+      <app-stat-counter></app-stat-counter>
     </div>
   </div>
 </section>
@@ -311,16 +369,12 @@
     <div class="modal-grid">
       <div class="modal-media" [class.portrait-frame]="modalItem.aspectRatio === '9:16'">
         @if (modalItem.videoUrl) {
-          <video
+          <app-video-player
             [src]="getMediaUrl(modalItem.videoUrl)"
             [poster]="modalItem.thumbnailUrl"
-            controls
-            autoplay
-            playsinline
-            preload="metadata"
-            class="modal-video"
-            [class.portrait-video]="modalItem.aspectRatio === '9:16'">
-          </video>
+            [aspectRatio]="modalItem.aspectRatio || '16:9'"
+            [title]="modalItem.title">
+          </app-video-player>
         } @else {
           <img [src]="modalItem.thumbnailUrl" [alt]="modalItem.title" class="modal-img" />
         }
@@ -346,8 +400,13 @@
         </div>
 
         <div class="modal-cta-row">
-          <a href="#contact" class="btn btn-gold w-100" (click)="closeModal(); scrollToSection('contact', $event)">
-            Book a Shoot Like This →
+          <a
+            href="https://wa.me/919962684482?text=Hi%20Moments%20Freeze%20team%2C%20I%20would%20like%20to%20inquire%20about%20a%20shoot%20like%20this."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-gold w-100"
+            (click)="closeModal()">
+            Book a Shoot Like This on WhatsApp →
           </a>
         </div>
       </div>

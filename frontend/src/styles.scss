@@ -1,4 +1,8 @@
 /* ==========================================================================
+   Purpose: Global design tokens (colors, fonts, spacing, shadows, reveal animations, and buttons) used across every page.
+   Impact if changed: Editing variables or shared button/reveal classes updates colors, fonts, and scroll animations across the whole site.
+   ========================================================================== */
+/* ==========================================================================
    Moments Freeze — Design System & Global Styles
    Strictly handcrafted SCSS (No UI Libraries).
    Color Palette: Clean White Canvas (#FFFFFF), Near-Black (#171717), Warm Elegant Gold (#B89552).
@@ -74,6 +78,9 @@ html {
   font-size: 16px;
   background-color: var(--color-bg-primary);
   color: var(--color-text-primary);
+  /* Remove default iOS/Android gray-blue tap flash and prevent landscape text inflation */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -163,6 +170,21 @@ select:-webkit-autofill {
   box-shadow: 0 0 0px 1000px #ffffff inset !important;
   transition: background-color 5000s ease-in-out 0s;
   font-family: var(--font-body) !important;
+}
+
+button,
+a,
+[role="button"] {
+  /* Eliminate 300ms double-tap zoom click delay on mobile controls */
+  touch-action: manipulation;
+}
+
+button,
+[role="button"] {
+  /* Prevent accidental text selection / callout when pressing controls on touchscreens */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 button {
@@ -310,6 +332,9 @@ button {
   position: relative;
   overflow: hidden;
   will-change: transform, box-shadow;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
 
   &:disabled {
     opacity: 0.6;
@@ -319,6 +344,7 @@ button {
 
   &:active {
     transform: scale(0.97) !important;
+    transition-duration: 100ms;
   }
 
   .btn-arrow {
@@ -326,8 +352,10 @@ button {
     transition: transform 0.3s var(--ease-fluid);
   }
 
-  &:hover .btn-arrow {
-    transform: translateX(4px);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover .btn-arrow {
+      transform: translateX(4px);
+    }
   }
 }
 
@@ -351,15 +379,17 @@ button {
     pointer-events: none;
   }
 
-  &:hover {
-    background: #C5A15A;
-    border-color: #C5A15A;
-    color: #ffffff;
-    box-shadow: 0 8px 24px -4px rgba(197, 161, 90, 0.4);
-    transform: translateY(-3px);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: #C5A15A;
+      border-color: #C5A15A;
+      color: #ffffff;
+      box-shadow: 0 8px 24px -4px rgba(197, 161, 90, 0.4);
+      transform: translateY(-3px);
 
-    &::before {
-      animation: goldSheenSweep 0.85s var(--ease-fluid) forwards;
+      &::before {
+        animation: goldSheenSweep 0.85s var(--ease-fluid) forwards;
+      }
     }
   }
 }
@@ -370,12 +400,14 @@ button {
   border: 1px solid var(--color-border);
   box-shadow: var(--shadow-sm);
 
-  &:hover {
-    border-color: #C5A15A;
-    color: #171717;
-    background: #ffffff;
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px -4px rgba(197, 161, 90, 0.2);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      border-color: #C5A15A;
+      color: #171717;
+      background: #ffffff;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px -4px rgba(197, 161, 90, 0.2);
+    }
   }
 }
 

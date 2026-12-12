@@ -1,14 +1,20 @@
-import { Component, inject, OnInit, signal, computed } from '@angular/core';
-import { RouterLink, ActivatedRoute } from '@angular/router';
-import { ServiceDataService } from '../../core/services/service-data.service';
+/**
+ * Purpose: Main Home page controller managing Hero actions, About Us story & client metrics, mobile pillar swipe carousel, separated category-wise portfolio groups, and video/photo lightbox modal.
+ * Impact if changed: Editing PORTFOLIO_CATEGORY_META, categoriesFilter, aboutPillars, or modal methods directly changes the main landing page (/) and reel playback.
+ */
+
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { PortfolioService, resolveMediaUrl } from '../../core/services/portfolio.service';
-import { SeoService } from '../../core/services/seo.service';
+
 import { PortfolioItem } from '../../core/models/portfolio.model';
-import { SectionHeadingComponent } from '../../shared/components/section-heading/section-heading.component';
-import { ConsultationFormComponent } from '../../shared/components/consultation-form/consultation-form.component';
-import { FeedbackFormComponent } from '../../shared/components/feedback-form/feedback-form.component';
 import { ScrollRevealDirective } from '../../shared/directives/scroll-reveal.directive';
+import { SectionHeadingComponent } from '../../shared/components/section-heading/section-heading.component';
+import { SeoService } from '../../core/services/seo.service';
+import { ServiceDataService } from '../../core/services/service-data.service';
+import { StatCounterComponent } from '../../shared/components/stat-counter/stat-counter.component';
 import { TiltDirective } from '../../shared/directives/tilt.directive';
+import { VideoPlayerComponent } from '../../shared/components/video-player/video-player.component';
 
 export interface PortfolioCategoryGroup {
   key: string;
@@ -23,14 +29,13 @@ const PORTFOLIO_CATEGORY_META: { key: string; label: string; subtitle: string }[
   { key: 'Photoshoot', label: 'Photoshoot', subtitle: 'Commercial food, salon, and lookbook photography stills' },
   { key: 'Cafe', label: 'Cafe & Dessert', subtitle: 'Food, kitchen, and ice cream shop promo reels' },
   { key: 'Lifestyle', label: 'Lifestyle', subtitle: 'Grooming, store atmosphere, and everyday lifestyle shoots' },
-  { key: 'Future', label: 'Future Works', subtitle: 'Upcoming client campaigns and next scheduled shoots' }
 ];
 
 /**
  * HomeComponent
  * Single-Page Public Architecture for Moments Freeze.
  * Unifies Home, Services Showcase (Horizontal Carousel on Mobile),
- * Separated Category-Wise Portfolio Gallery, Client Feedback Form, and Contact.
+ * and Separated Category-Wise Portfolio Gallery.
  */
 @Component({
   selector: 'app-home',
@@ -38,15 +43,15 @@ const PORTFOLIO_CATEGORY_META: { key: string; label: string; subtitle: string }[
   imports: [
     RouterLink,
     SectionHeadingComponent,
-    ConsultationFormComponent,
-    FeedbackFormComponent,
+    StatCounterComponent,
     ScrollRevealDirective,
-    TiltDirective
+    TiltDirective,
+    VideoPlayerComponent
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
-export class HomeComponent implements OnInit {
+export class HomeComponent implements OnInit, OnDestroy {
   private route = inject(ActivatedRoute);
   private serviceData = inject(ServiceDataService);
   private portfolioService = inject(PortfolioService);
@@ -55,11 +60,35 @@ export class HomeComponent implements OnInit {
   // Core Creative Pillars & Services Data
   categories = this.serviceData.getCategories();
 
-  // Mobile Carousel State
+  // About Us Value Highlights
+  aboutPillars = [
+    {
+      title: 'On-Location Originality',
+      desc: 'Every reel, short film, and photo is shot inside your cafe, campus, or store—never generic stock footage.'
+    },
+    {
+      title: 'Clear Results, No Jargon',
+      desc: 'Focused on Google Maps visibility, local reach, and real enquiries instead of confusing vanity metrics.'
+    },
+    {
+      title: 'Single Point of Contact',
+      desc: 'Direct coordination with our creative and marketing team over WhatsApp and phone calls.'
+    },
+    {
+      title: 'End-to-End Under One Roof',
+      desc: 'Concept planning, 4K filming, editing, and local paid campaigns handled together smoothly.'
+    }
+  ];
+
+  // Mobile Carousel State & 2.5s Auto-Slide Timer
   activeSlideIndex = signal<number>(0);
+  private readonly autoSlideIntervalMs = 2500;
+  private autoSlideTimer: ReturnType<typeof setInterval> | null = null;
+  private resumeTimer: ReturnType<typeof setTimeout> | null = null;
+  private isCarouselPaused = false;
 
   // Category-Wise Portfolio Filter & Lightbox Modal
-  categoriesFilter = ['All', 'College', 'Model', 'Photoshoot', 'Cafe', 'Lifestyle', 'Future'];
+  categoriesFilter = ['All', 'College', 'Model', 'Photoshoot', 'Cafe', 'Lifestyle'];
   activeCategory = signal<string>('All');
   allPortfolioItems = this.portfolioService.items;
 
@@ -97,7 +126,7 @@ export class HomeComponent implements OnInit {
     this.seo.updateMeta(
       'Moments Freeze — Digital Marketing, 4K Reels & Short Films',
       'Moments Freeze helps local brands grow with 4K reels, short films, photoshoots, SEO, and paid social ads. Freeze your golden moments.',
-      '/assets/photos/posters/college-landscape.jpg',
+      'assets/photos/posters/college-landscape.jpg',
       '/'
     );
 
@@ -112,21 +141,86 @@ export class HomeComponent implements OnInit {
         }, 150);
       }
     });
+    // Start 2.5-second auto-slide for the mobile Services carousel (respects reduced motion)
+    if (typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      this.startAutoSlide();
+    }
+  }
+
+  ngOnDestroy(): void {
+    this.stopAutoSlide();
+    if (this.resumeTimer) {
+      clearTimeout(this.resumeTimer);
+      this.resumeTimer = null;
+    }
   }
 
   // ---------------------------------------------------------------------------
-  // Creative Pillars Carousel Controls (manual swipe, dots, and arrows on mobile)
+  // Creative Pillars Carousel Controls (2.5s mobile auto-slide + swipe, dots, arrows)
   // ---------------------------------------------------------------------------
+  pauseAutoSlide(): void {
+    this.isCarouselPaused = true;
+    if (this.resumeTimer) {
+      clearTimeout(this.resumeTimer);
+      this.resumeTimer = null;
+    }
+  }
+
+  resumeAutoSlide(delayMs = 0): void {
+    if (this.resumeTimer) {
+      clearTimeout(this.resumeTimer);
+      this.resumeTimer = null;
+    }
+    if (delayMs > 0) {
+      this.resumeTimer = setTimeout(() => {
+        this.isCarouselPaused = false;
+        this.resetAutoSlideTimer();
+      }, delayMs);
+    } else {
+      this.isCarouselPaused = false;
+      this.resetAutoSlideTimer();
+    }
+  }
+
   nextSlide(): void {
     this.goTo((this.activeSlideIndex() + 1) % this.categories.length);
+    this.resetAutoSlideTimer();
   }
 
   prevSlide(): void {
     this.goTo((this.activeSlideIndex() - 1 + this.categories.length) % this.categories.length);
+    this.resetAutoSlideTimer();
   }
 
   scrollToSlide(index: number): void {
     this.goTo(index);
+    this.resetAutoSlideTimer();
+  }
+
+  private startAutoSlide(): void {
+    this.stopAutoSlide();
+    this.autoSlideTimer = setInterval(() => {
+      if (this.isCarouselPaused || this.activeModalItem() !== null) return;
+      if (typeof document !== 'undefined' && document.hidden) return;
+      const container = document.getElementById('pillar-carousel-track');
+      // Only auto-slide when the track is horizontally scrollable (mobile/tablet < 1024px)
+      if (!container || container.scrollWidth <= container.clientWidth + 4) return;
+      this.goTo((this.activeSlideIndex() + 1) % this.categories.length);
+    }, this.autoSlideIntervalMs);
+  }
+
+  private stopAutoSlide(): void {
+    if (this.autoSlideTimer) {
+      clearInterval(this.autoSlideTimer);
+      this.autoSlideTimer = null;
+    }
+  }
+
+  private resetAutoSlideTimer(): void {
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+    this.startAutoSlide();
   }
 
   private goTo(index: number): void {
@@ -135,7 +229,9 @@ export class HomeComponent implements OnInit {
     if (!container) return;
     const card = container.querySelectorAll('.catalogue-card')[index] as HTMLElement | undefined;
     if (!card) return;
-    const left = card.offsetLeft - container.offsetLeft - (container.clientWidth - card.offsetWidth) / 2;
+    const maxScroll = Math.max(0, container.scrollWidth - container.clientWidth);
+    const rawLeft = card.offsetLeft - container.offsetLeft - (container.clientWidth - card.offsetWidth) / 2;
+    const left = Math.max(0, Math.min(maxScroll, rawLeft));
     container.scrollTo({ left, behavior: 'smooth' });
   }
 

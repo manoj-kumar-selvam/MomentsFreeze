@@ -1,3 +1,7 @@
+<!--
+  Purpose: Renders the 4-column grid of agency stat counter cards.
+  Impact if changed: Editing CSS classes or bindings changes KPI layout anywhere <app-stat-counter> is rendered.
+-->
 <div class="stat-counter-grid">
   @for (stat of stats; track stat.label) {
     <div class="stat-card">

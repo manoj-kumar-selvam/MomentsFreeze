@@ -1,3 +1,7 @@
+/**
+ * Purpose: Adds subtle 3D mouse-hover tilt perspective on cards (automatically disabled on touchscreens and reduced-motion setups).
+ * Impact if changed: Changing appTilt inputs or hover transforms alters card hover behavior across HomeComponent, ServiceDetailComponent, and portfolio cards.
+ */
 import { Directive, ElementRef, HostListener, Input, Renderer2, inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 

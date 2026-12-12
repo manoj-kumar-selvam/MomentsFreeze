@@ -1,15 +1,18 @@
-import { Component, OnInit, inject, signal, computed } from '@angular/core';
+/**
+ * Purpose: Dedicated Pillar & Sub-Service page controller for /services/:slug (Digital Marketing, Short Films, Photoshoot), managing SEO and the full-clarity video modal.
+ * Impact if changed: Editing slug lookup or video modal state affects /services/digital-marketing, /services/short-films, and /services/photoshoot.
+ */
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { ServiceDataService } from '../../../core/services/service-data.service';
-import { ServiceItem, CreativeCategory, ShortFilmSample, PhotoshootStyle } from '../../../core/models/service.model';
+import { ServiceItem, CreativeCategory } from '../../../core/models/service.model';
 import { SeoService } from '../../../core/services/seo.service';
-import { TestimonialService } from '../../../core/services/testimonial.service';
 import { resolveMediaUrl } from '../../../core/services/portfolio.service';
 import { SectionHeadingComponent } from '../../../shared/components/section-heading/section-heading.component';
-import { ConsultationFormComponent } from '../../../shared/components/consultation-form/consultation-form.component';
 import { ScrollRevealDirective } from '../../../shared/directives/scroll-reveal.directive';
 import { TiltDirective } from '../../../shared/directives/tilt.directive';
+import { VideoPlayerComponent } from '../../../shared/components/video-player/video-player.component';
 
 @Component({
   selector: 'app-service-detail',
@@ -18,9 +21,9 @@ import { TiltDirective } from '../../../shared/directives/tilt.directive';
     CommonModule,
     RouterLink,
     SectionHeadingComponent,
-    ConsultationFormComponent,
     ScrollRevealDirective,
-    TiltDirective
+    TiltDirective,
+    VideoPlayerComponent
   ],
   templateUrl: './service-detail.component.html',
   styleUrl: './service-detail.component.scss'
@@ -29,7 +32,6 @@ export class ServiceDetailComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private serviceData = inject(ServiceDataService);
-  private testimonialService = inject(TestimonialService);
   private seo = inject(SeoService);
 
   category = signal<CreativeCategory | undefined>(undefined);
@@ -78,34 +80,34 @@ export class ServiceDetailComponent implements OnInit {
     this.activeVideoModal.set(null);
   }
 
-  // Client Testimonials & Reviews
-  allTestimonials = this.testimonialService.items;
-  reviews = computed(() => {
-    const items = this.allTestimonials();
-    const cat = this.category();
-    if (!cat) return items.slice(0, 3);
-    
-    // Tailor reviews by matching industry relevance or show top 3
-    if (cat.slug === 'digital-marketing') {
-      const matched = items.filter(t => t.industry === 'Hospitality' || t.industry === 'Real Estate' || t.industry === 'Retail');
-      return matched.length > 0 ? matched : items.slice(0, 3);
-    }
-    if (cat.slug === 'short-films') {
-      const matched = items.filter(t => t.industry === 'Hospitality' || t.industry === 'Real Estate');
-      return matched.length > 0 ? matched : items.slice(0, 3);
-    }
-    return items.slice(0, 3);
-  });
-
   ngOnInit(): void {
     this.route.paramMap.subscribe(params => {
-      const slug = params.get('slug');
-      if (!slug) {
+      const rawSlug = params.get('slug');
+      if (!rawSlug) {
         this.router.navigate(['/']);
         return;
       }
+      const slug = rawSlug === 'short-films' ? 'reels-and-videos' : rawSlug;
 
-      // Check if it matches one of the 3 primary creative categories
+      // Dedicated sub-services (SEO, Social Media, Web Design & Apps) render full Deliverables + Execution Roadmap
+      const dedicatedServiceSlugs = ['seo', 'social-media', 'web-design-development', 'google-ads-ppc', 'content-marketing', 'email-marketing', 'branding'];
+      if (dedicatedServiceSlugs.includes(slug)) {
+        const matchedService = this.serviceData.getServiceBySlug(slug);
+        if (matchedService) {
+          this.service.set(matchedService);
+          this.category.set(undefined);
+          this.seo.updateMeta(
+            matchedService.title,
+            matchedService.shortDescription,
+            matchedService.heroImage,
+            `/services/${matchedService.slug}`
+          );
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+      }
+
+      // Primary rich showcase categories (Digital Marketing & Ads, Reels & Brand Videos, Commercial Photoshoot)
       const matchedCat = this.serviceData.getCategoryBySlug(slug);
       if (matchedCat) {
         this.category.set(matchedCat);

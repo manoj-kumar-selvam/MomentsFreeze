@@ -1,3 +1,7 @@
+/**
+ * Purpose: Decorative fixed background layer displaying floating soft-gold orbs and dust particles across public pages.
+ * Impact if changed: Changing template or styles affects visual backdrop depth on all routes via AppComponent.
+ */
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 /**

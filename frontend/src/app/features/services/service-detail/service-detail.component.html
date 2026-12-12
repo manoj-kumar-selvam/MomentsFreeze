@@ -1,3 +1,7 @@
+<!--
+  Purpose: Template for /services/:slug pages rendering pillar backdrops, 6 digital marketing sub-services, 9-video Short Films library, 4 Photoshoot packages, client work, and video modal.
+  Impact if changed: Editing slugs or element IDs (#what-we-did) breaks pillar navigation, video modal playback, or anchor scrolling.
+-->
 <!-- ==========================================================================
      CASE 1: CREATIVE PILLAR CATEGORY PAGE (Digital Marketing, Short Films, Photoshoot)
      ========================================================================== -->
@@ -9,20 +13,20 @@
       <div class="thematic-image-wrap">
         @if (cat.slug === 'digital-marketing') {
           <img
-            src="/assets/photos/posters/olive-cafe-alt.jpg"
+            src="assets/photos/posters/olive-cafe-alt.jpg"
             alt="Moments Freeze digital marketing and cafe food production"
             class="thematic-bg-img"
           />
         } @else if (cat.slug === 'photoshoot') {
           <img
-            src="/assets/photos/posters/model-reel-kavi.jpg"
+            src="assets/photos/posters/model-reel-kavi.jpg"
             alt="Moments Freeze portrait and editorial photoshoot work"
             class="thematic-bg-img"
           />
-        } @else if (cat.slug === 'short-films') {
+        } @else if (cat.slug === 'reels-and-videos') {
           <img
-            src="/assets/photos/posters/college-landscape.jpg"
-            alt="Moments Freeze 4K short film and reel production"
+            src="assets/photos/posters/college-landscape.jpg"
+            alt="Moments Freeze reels and brand video production"
             class="thematic-bg-img"
           />
         }
@@ -35,7 +39,7 @@
       <div class="breadcrumb-trail" appScrollReveal="left" [revealDelay]="50">
         <a routerLink="/">Home</a>
         <span class="sep">/</span>
-        <a routerLink="/" fragment="portfolio">Portfolio</a>
+        <a routerLink="/" fragment="services">Services</a>
         <span class="sep">/</span>
         <span class="current">{{ cat.title }}</span>
       </div>
@@ -63,8 +67,12 @@
           </div>
 
           <div class="hero-actions">
-            <a href="#pillar-consultation" (click)="scrollToSection('pillar-consultation', $event)" class="btn btn-gold btn-lg">
-              Book {{ cat.title }} Consultation
+            <a
+              href="https://wa.me/919962684482?text=Hi%20Moments%20Freeze%20team%2C%20I%20would%20like%20to%20inquire%20about%20your%20services."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-gold btn-lg">
+              Chat on WhatsApp
               <span class="btn-arrow" aria-hidden="true">→</span>
             </a>
             <a href="#what-we-did" (click)="scrollToSection('what-we-did', $event)" class="btn btn-outline btn-lg">
@@ -129,7 +137,7 @@
     </section>
   }
 
-  @if (cat.slug === 'short-films') {
+  @if (cat.slug === 'reels-and-videos') {
     <section class="section-padding bg-surface" id="cinema-process">
       <div class="container">
         <app-section-heading
@@ -290,60 +298,6 @@
   </section>
 
   <!-- ==========================================================================
-       CLIENT REVIEWS & VERIFIED ENDORSEMENTS
-       ========================================================================== -->
-  <section class="section-padding bg-surface" id="client-reviews">
-    <div class="container">
-      <app-section-heading
-        badge="Client Feedback"
-        title="What Clients Say"
-        [subtitle]="'Honest feedback submitted by business owners and partners who worked with us on ' + cat.title + '.'"
-        appScrollReveal="up"
-        [revealDelay]="100">
-      </app-section-heading>
-
-      @if (reviews().length > 0) {
-        <div class="reviews-grid">
-          @for (review of reviews(); track review.id; let idx = $index) {
-            <div class="review-card card-glass" appScrollReveal="up" [revealDelay]="(idx % 3 + 1) * 120" appTilt>
-              <div class="review-header">
-                <div class="stars" aria-label="5 out of 5 stars">
-                  ★★★★★
-                </div>
-                <span class="review-industry">{{ review.industry }}</span>
-              </div>
-
-              <blockquote class="review-quote">
-                "{{ review.quote }}"
-              </blockquote>
-
-              <div class="reviewer-meta">
-                @if (review.avatarUrl) {
-                  <img [src]="review.avatarUrl" [alt]="review.clientName" class="reviewer-avatar" loading="lazy">
-                }
-                <div class="reviewer-details">
-                  <div class="reviewer-name">{{ review.clientName }}</div>
-                  <div class="reviewer-role">{{ review.role }}, {{ review.company }}</div>
-                </div>
-              </div>
-            </div>
-          }
-        </div>
-      } @else {
-        <div class="empty-reviews-card" appScrollReveal="up" [revealDelay]="120">
-          <p>Client reviews appear here automatically once submitted. Worked with Moments Freeze? Share your honest experience below.</p>
-        </div>
-      }
-
-      <div class="review-actions text-center" appScrollReveal="up" [revealDelay]="200">
-        <a routerLink="/" fragment="feedback" class="btn btn-outline">
-          Share Your Experience →
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================================================
        OTHER CREATIVE PILLARS EXPLORATION
        ========================================================================== -->
   <section class="section-padding bg-surface">
@@ -376,34 +330,18 @@
     </div>
   </section>
 
-  <!-- Consultation Booking Section -->
-  <section class="section-padding" id="pillar-consultation">
-    <div class="container container-narrow" appScrollReveal="up" [revealDelay]="100">
-      <app-section-heading
-        badge="Start Your Project"
-        [title]="'Interested in ' + cat.title + '?'"
-        subtitle="Tell us a little about your business and what you need. Our team will reply within 24 hours with a simple plan.">
-      </app-section-heading>
-
-      <app-consultation-form></app-consultation-form>
-    </div>
-  </section>
-
   <!-- Full-Clarity Video Lightbox Modal -->
   @if (activeVideoModal(); as modal) {
     <div class="video-modal-backdrop" (click)="closeVideoModal()" aria-hidden="true"></div>
     <div class="video-modal-dialog" role="dialog" aria-modal="true" [attr.aria-label]="modal.title">
       <button type="button" class="video-modal-close" (click)="closeVideoModal()" aria-label="Close video">&times;</button>
       <div class="video-modal-player-wrap" [class.portrait-wrap]="modal.aspectRatio === '9:16'">
-        <video
+        <app-video-player
           [src]="getMediaUrl(modal.videoUrl)"
           [poster]="modal.posterUrl"
-          controls
-          autoplay
-          playsinline
-          preload="metadata"
-          class="video-modal-element">
-        </video>
+          [aspectRatio]="modal.aspectRatio"
+          [title]="modal.title">
+        </app-video-player>
       </div>
       <div class="video-modal-info">
         <span class="video-modal-sub">{{ modal.subtitle }}</span>
@@ -423,7 +361,7 @@
       <div class="breadcrumb-trail" appScrollReveal="left" [revealDelay]="50">
         <a routerLink="/">Home</a>
         <span class="sep">/</span>
-        <a routerLink="/services/digital-marketing">Digital Marketing</a>
+        <a routerLink="/" fragment="services">Services</a>
         <span class="sep">/</span>
         <span class="current">{{ svc.title }}</span>
       </div>
@@ -446,8 +384,12 @@
             </div>
           </div>
           <div class="hero-cta-row">
-            <a href="#service-consultation" class="btn btn-gold">
-              Inquire for Your Business
+            <a
+              href="https://wa.me/919962684482?text=Hi%20Moments%20Freeze%20team%2C%20I%20would%20like%20to%20inquire%20about%20your%20services."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-gold">
+              Chat on WhatsApp
               <span class="btn-arrow" aria-hidden="true">→</span>
             </a>
             <a routerLink="/services/digital-marketing" class="btn btn-outline">
@@ -506,18 +448,6 @@
           </div>
         }
       </div>
-    </div>
-  </section>
-
-  <section class="section-padding bg-surface" id="service-consultation">
-    <div class="container container-narrow" appScrollReveal="up" [revealDelay]="100">
-      <app-section-heading
-        badge="Start Today"
-        [title]="'Ready to Deploy ' + svc.title + '?'"
-        subtitle="Submit a quick request below. We will assess your presence and outline exact growth levers.">
-      </app-section-heading>
-
-      <app-consultation-form></app-consultation-form>
     </div>
   </section>
 }

@@ -1,0 +1,51 @@
+<!--
+  Purpose: Reusable HTML5 video player markup with buffering spinner, mobile tap-to-play fallback, and retry button.
+  Impact if changed: Affects modal video controls and loading states across HomeComponent and ServiceDetailComponent.
+-->
+<div class="mf-video-shell" [class.is-portrait]="aspectRatio() === '9:16'">
+  <video
+    #videoEl
+    [src]="src()"
+    [poster]="poster()"
+    [attr.aria-label]="title()"
+    controls
+    autoplay
+    playsinline
+    webkit-playsinline
+    preload="auto"
+    controlsList="nodownload"
+    class="mf-video-el"
+    (loadstart)="onLoadStart()"
+    (waiting)="onWaiting()"
+    (stalled)="onWaiting()"
+    (canplay)="onCanPlay()"
+    (playing)="onPlaying()"
+    (pause)="onPausedOrEnded()"
+    (ended)="onPausedOrEnded()"
+    (error)="onError()">
+  </video>
+
+  @if (isBuffering() && !hasError() && !needsTapToPlay()) {
+    <div class="mf-video-overlay mf-loading-overlay" aria-live="polite" role="status">
+      <div class="mf-spinner" aria-hidden="true"></div>
+      <span class="mf-status-text">Loading video…</span>
+    </div>
+  }
+
+  @if (needsTapToPlay() && !hasError()) {
+    <button
+      type="button"
+      class="mf-video-overlay mf-tap-overlay"
+      (click)="manualPlay()"
+      aria-label="Play video">
+      <span class="mf-tap-btn">▶ Tap to Play</span>
+    </button>
+  }
+
+  @if (hasError()) {
+    <div class="mf-video-overlay mf-error-overlay" role="alert">
+      <p class="mf-error-msg">Unable to load video on this connection.</p>
+      <button type="button" class="mf-retry-btn" (click)="retryLoad()">Retry Video</button>
+    </div>
+  }
+</div>

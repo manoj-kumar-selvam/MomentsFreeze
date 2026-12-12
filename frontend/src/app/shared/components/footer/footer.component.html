@@ -1,9 +1,19 @@
+<!--
+  Purpose: Public website footer displaying brand tagline, pillar/section links, email, and phone (+91 99626 84482).
+  Impact if changed: Editing routerLink or tel/mailto links updates sitewide footer contact details and navigation.
+-->
 <footer class="site-footer">
   <div class="container footer-container">
     <div class="footer-grid">
       <div class="footer-col brand-col">
         <a href="#home" class="footer-logo" (click)="scrollToSection('home', $event)">
-          <span class="brand-title">Moments<span class="gold-accent">Freeze</span></span>
+          <img
+            src="assets/photos/logo-full.png"
+            alt="Moments Freeze"
+            width="160"
+            height="95"
+            class="footer-logo-img"
+          />
         </a>
         <p class="tagline">"Freeze your golden moments"</p>
         <p class="desc">
@@ -12,20 +22,23 @@
       </div>
 
       <div class="footer-col">
-        <h4 class="col-title">Creative Pillars</h4>
+        <h4 class="col-title">Our Services</h4>
         <ul class="footer-links">
-          <li><a routerLink="/services/digital-marketing">Digital Marketing</a></li>
-          <li><a routerLink="/services/short-films">Short Films</a></li>
-          <li><a routerLink="/services/photoshoot">Photoshoot</a></li>
+          <li><a routerLink="/services/digital-marketing">Digital Marketing &amp; Ads</a></li>
+          <li><a routerLink="/services/reels-and-videos">Reels &amp; Brand Videos</a></li>
+          <li><a routerLink="/services/photoshoot">Commercial Photoshoot</a></li>
+          <li><a routerLink="/services/seo">SEO &amp; Google Maps</a></li>
+          <li><a routerLink="/services/social-media">Social Media Management</a></li>
+          <li><a routerLink="/services/web-design-development">Web Design &amp; Web Apps</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
         <h4 class="col-title">Navigation</h4>
         <ul class="footer-links">
-          <li><a href="#home" (click)="scrollToSection('home', $event)">Home</a></li>
-          <li><a href="#portfolio" (click)="scrollToSection('portfolio', $event)">Portfolio</a></li>
-          <li><a href="#feedback" (click)="scrollToSection('feedback', $event)">Client Feedback</a></li>
+          <li><a href="#services" (click)="scrollToSection('services', $event)">Services</a></li>
+          <li><a href="#results" (click)="scrollToSection('results', $event)">Results</a></li>
+          <li><a href="#why-us" (click)="scrollToSection('why-us', $event)">Why Us</a></li>
           <li><a href="#contact" (click)="scrollToSection('contact', $event)">Contact</a></li>
         </ul>
       </div>
@@ -51,9 +64,6 @@
 
     <div class="footer-bottom">
       <p>&copy; {{ currentYear }} Moments Freeze. All rights reserved.</p>
-      <div class="bottom-links">
-        <a routerLink="/admin" class="admin-link">Staff Login</a>
-      </div>
     </div>
   </div>
 </footer>

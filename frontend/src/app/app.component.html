@@ -1,3 +1,7 @@
+<!--
+  Purpose: Root page shell wrapping page loader, ambient gold background, sticky header/footer, and <router-outlet>.
+  Impact if changed: Removing <router-outlet> breaks route rendering across the application.
+-->
 
 <!-- Initial Page Loading Animation (first visit session) -->
 <app-page-loader></app-page-loader>
@@ -5,15 +9,14 @@
 <!-- Subtle Ambient Gold Auroras & Floating Dust -->
 <app-ambient-background></app-ambient-background>
 
-@if (!isAdminRoute) {
-  <app-header></app-header>
-}
+<app-header></app-header>
 
 <main id="main-content" class="main-wrapper">
-  <router-outlet></router-outlet>
+  <div class="route-stage">
+    <router-outlet></router-outlet>
+  </div>
+  <app-quick-inquiry></app-quick-inquiry>
 </main>
 
-@if (!isAdminRoute) {
-  <app-footer></app-footer>
-  <app-whatsapp-button></app-whatsapp-button>
-}
+<app-footer></app-footer>
+<app-whatsapp-button></app-whatsapp-button>

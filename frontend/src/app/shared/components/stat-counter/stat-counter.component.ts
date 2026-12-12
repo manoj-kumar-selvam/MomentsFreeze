@@ -1,3 +1,7 @@
+/**
+ * Purpose: Holds highlight KPI cards displayed by StatCounterComponent.
+ * Impact if changed: Updating stats array changes metric counters wherever <app-stat-counter> is used (HomeComponent #about and AboutComponent).
+ */
 import { Component } from '@angular/core';
 
 interface StatItem {
@@ -14,9 +18,9 @@ interface StatItem {
 })
 export class StatCounterComponent {
   stats: StatItem[] = [
-    { value: '250+', label: 'Campaigns Launched', detail: 'Across regional retail, food & real estate' },
-    { value: '4.8x', label: 'Average Client ROAS', detail: 'Verified return on paid ad spend' },
-    { value: '15M+', label: 'Local Impressions', detail: 'Cinematic video views & discovery reach' },
-    { value: '98%', label: 'Client Retention', detail: 'Long-term boutique growth partners' }
+    { value: '25+', label: 'Clients Served', detail: 'Cafes, colleges, salons & local brands' },
+    { value: '50+', label: 'Reels & Films Delivered', detail: 'Shot in 4K & HD on location' },
+    { value: '5', label: 'Industries Covered', detail: 'Cafe, College, Model, Photoshoot, Lifestyle' },
+    { value: '100%', label: 'Original Shoots', detail: 'Custom filmed and edited in-house' }
   ];
 }

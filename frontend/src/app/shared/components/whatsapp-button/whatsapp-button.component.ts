@@ -1,3 +1,7 @@
+/**
+ * Purpose: Builds the floating WhatsApp chat link using configurable phoneNumber and defaultMessage inputs.
+ * Impact if changed: Changing phoneNumber or URL format updates the sitewide WhatsApp chat button in AppComponent.
+ */
 import { Component, input } from '@angular/core';
 
 @Component({

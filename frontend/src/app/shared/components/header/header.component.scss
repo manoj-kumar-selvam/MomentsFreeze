@@ -1,3 +1,7 @@
+/*
+ * Purpose: Styles sticky backdrop-blur header, gold active underlines, mobile hamburger menu, and drawer transitions.
+ * Impact if changed: Changing height or z-index affects section scroll offsets and sticky header layering over modals.
+ */
 .site-header {
   position: sticky;
   top: 0;
@@ -35,17 +39,37 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: transform 0.4s var(--ease-fluid), filter 0.4s var(--ease-fluid);
+    transition: transform 0.35s var(--ease-fluid), filter 0.35s var(--ease-fluid);
+
+    .logo-img {
+      height: 36px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
   }
 
   &:hover .logo-mark {
-    transform: rotate(15deg) scale(1.08);
-    filter: drop-shadow(0 0 10px rgba(184, 149, 82, 0.4));
+    transform: translateY(-1px) scale(1.06);
+    filter: drop-shadow(0 2px 10px rgba(197, 161, 90, 0.35));
   }
 
   .brand-text {
     display: flex;
     flex-direction: column;
+
+    .drawer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+
+      .drawer-logo-img {
+        height: 28px;
+        width: auto;
+        display: block;
+        object-fit: contain;
+      }
+    }
 
     .brand-name {
       font-family: var(--font-heading);
@@ -204,7 +228,9 @@
   background: #ffffff;
   border-left: 1px solid var(--color-border);
   z-index: 1100;
-  padding: 1.75rem;
+  padding: calc(1.75rem + env(safe-area-inset-top, 0px)) 1.75rem calc(1.75rem + env(safe-area-inset-bottom, 0px));
+  overscroll-behavior: contain;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   transition: transform 0.45s var(--ease-fluid), visibility 0s linear 0.45s;
@@ -232,6 +258,19 @@
     justify-content: space-between;
     padding-bottom: 1.5rem;
     border-bottom: 1px solid var(--color-border);
+
+    .drawer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+
+      .drawer-logo-img {
+        height: 28px;
+        width: auto;
+        display: block;
+        object-fit: contain;
+      }
+    }
 
     .brand-name {
       font-family: var(--font-heading);
@@ -289,14 +328,6 @@
           background: rgba(184, 149, 82, 0.08);
           transform: translateX(4px);
         }
-      }
-
-      .admin-link-item a {
-        color: var(--color-text-muted);
-        font-size: 0.9rem;
-        margin-top: 1rem;
-        border-top: 1px dashed var(--color-border);
-        padding-top: 1rem;
       }
     }
   }

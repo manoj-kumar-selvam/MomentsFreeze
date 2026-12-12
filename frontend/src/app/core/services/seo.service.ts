@@ -1,3 +1,7 @@
+/**
+ * Purpose: Updates page <title>, meta descriptions, Open Graph/Twitter preview tags, and canonical link per route.
+ * Impact if changed: Changing siteUrl or tag names alters search engine snippets and social share previews across all pages.
+ */
 import { Injectable, inject } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { Title, Meta } from '@angular/platform-browser';

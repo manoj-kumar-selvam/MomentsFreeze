@@ -1,0 +1,56 @@
+<!--
+  Purpose: Renders the inline 4-field Contact section right above the footer on every route, plus an accessible modal/bottom sheet.
+  Impact if changed: Editing landmark ID (#contact) or dialog attributes alters header scroll-spy, anchor scrolling, and screen-reader behavior.
+-->
+<section
+  id="contact"
+  class="quick-inquiry-section section-padding"
+  aria-label="Contact Moments Freeze">
+  <div class="container">
+    <app-section-heading
+      badge="Contact Us"
+      title="Let’s Talk About Your Project"
+      subtitle="Enter your name, email, phone number, and choose a service—our team will reach out right away."
+      appScrollReveal="up"
+      [revealDelay]="80">
+    </app-section-heading>
+
+    <div class="inquiry-card-shell" appScrollReveal="up" [revealDelay]="150">
+      <app-quick-inquiry-card></app-quick-inquiry-card>
+    </div>
+  </div>
+</section>
+
+<!-- Modal / Mobile Bottom-Sheet Version (opened from "Book Now" CTAs) -->
+@if (modalService.isOpen()) {
+  <div
+    class="inquiry-modal-backdrop"
+    (click)="closeModal()"
+    aria-hidden="true">
+  </div>
+
+  <div
+    class="inquiry-modal-wrap"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Contact Moments Freeze"
+    (click)="closeModal()">
+    <div class="inquiry-modal-dialog" (click)="$event.stopPropagation()">
+      <div class="modal-top-bar">
+        <span class="modal-brand-tag">Moments Freeze &bull; Contact Us</span>
+        <button
+          type="button"
+          class="modal-close-btn"
+          (click)="closeModal()"
+          aria-label="Close contact modal">
+          &times;
+        </button>
+      </div>
+
+      <app-quick-inquiry-card
+        [inModal]="true"
+        [prefillNeed]="modalService.prefillNeed()">
+      </app-quick-inquiry-card>
+    </div>
+  </div>
+}

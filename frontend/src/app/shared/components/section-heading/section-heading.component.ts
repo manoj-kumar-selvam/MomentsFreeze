@@ -1,3 +1,7 @@
+/**
+ * Purpose: Reusable section title component accepting badge, title, subtitle, and left/center alignment inputs.
+ * Impact if changed: Changing required/optional inputs affects headings across HomeComponent, AboutComponent, and ServiceDetailComponent.
+ */
 import { Component, input } from '@angular/core';
 
 @Component({

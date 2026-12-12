@@ -1,9 +1,12 @@
+/**
+ * Purpose: Displays an individual project's full case study using the URL :slug from PortfolioService.
+ * Impact if changed: Changing route slug lookup or redirect affects deep-linked case study views when enabled.
+ */
 import { Component, OnInit, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { PortfolioService } from '../../../core/services/portfolio.service';
 import { PortfolioItem } from '../../../core/models/portfolio.model';
 import { SeoService } from '../../../core/services/seo.service';
-import { ConsultationFormComponent } from '../../../shared/components/consultation-form/consultation-form.component';
 import { ScrollRevealDirective } from '../../../shared/directives/scroll-reveal.directive';
 import { TiltDirective } from '../../../shared/directives/tilt.directive';
 
@@ -12,7 +15,6 @@ import { TiltDirective } from '../../../shared/directives/tilt.directive';
   standalone: true,
   imports: [
     RouterLink,
-    ConsultationFormComponent,
     ScrollRevealDirective,
     TiltDirective
   ],

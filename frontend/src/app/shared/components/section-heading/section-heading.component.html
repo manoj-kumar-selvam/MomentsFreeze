@@ -1,3 +1,7 @@
+<!--
+  Purpose: Renders standardized pill badge, Playfair Display H2 heading, and subtitle paragraph.
+  Impact if changed: Alters heading hierarchy and section typography rhythm everywhere <app-section-heading> is placed.
+-->
 <div class="section-heading" [class.text-left]="align() === 'left'" [class.text-center]="align() === 'center'">
   @if (badge()) {
     <div class="heading-badge">

@@ -1,3 +1,7 @@
+<!--
+  Purpose: Template rendering full project headline, metrics ribbon, challenge/solution narrative, gallery stills, and consultation CTA.
+  Impact if changed: Affects CaseStudyDetailComponent layout and binding to PortfolioItem properties.
+-->
 @if (project) {
   <section class="case-study-hero">
     <div class="container">
@@ -98,15 +102,4 @@
       </div>
     </section>
   }
-
-  <!-- Case Study Consultation Form -->
-  <section class="section-padding text-center" appScrollReveal="scale" [revealDelay]="100">
-    <div class="container container-narrow">
-      <h2>Transform Your Business Just Like {{ project.client }}</h2>
-      <p class="mt-2 mb-4 text-secondary">
-        We specialize in taking regional leaders and making their digital presence unforgettable. Schedule your audit below.
-      </p>
-      <app-consultation-form></app-consultation-form>
-    </div>
-  </section>
 }

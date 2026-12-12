@@ -1,3 +1,7 @@
+/*
+ * Purpose: Positions and animates subtle background orbs and dust particles with pointer-events disabled.
+ * Impact if changed: Removing pointer-events: none blocks clicks across the entire page; changing z-index overlaps UI content.
+ */
 .ambient-backdrop {
   position: fixed;
   inset: 0;

@@ -1,3 +1,7 @@
+/**
+ * Purpose: Displays the brief initial splash monogram loader once per browser session.
+ * Impact if changed: Changing timeouts or sessionStorage key alters initial first-load screen duration across AppComponent.
+ */
 import { Component, OnInit, signal, inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 

@@ -1,3 +1,7 @@
+/**
+ * Purpose: Legacy About page component providing agency values, 4-step workflow data, and SEO metadata.
+ * Impact if changed: Affects AboutComponent if wired to a direct route (note: /about currently redirects to Home via FragmentRedirectComponent).
+ */
 import { Component, OnInit, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SeoService } from '../../core/services/seo.service';

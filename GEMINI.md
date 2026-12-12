@@ -3,14 +3,13 @@
 ## 1. Project Overview
 - **Name**: Moments Freeze — Digital Marketing Agency website (client-facing, premium luxury look).
 - **Tagline**: "Freeze your golden moments".
-- **Assets**: Use placeholder images and dummy text until real client assets are provided.
+- **Brand Identity & Logo**: Official monochrome camera + film reel & strip logo integrated across the header, mobile drawer, initial splash loader, footer lockup, and favicon/touch icons (`frontend/public/assets/photos/logo-mark.png`, `logo-full.png`, `favicon.png`, `apple-touch-icon.png`).
+- **Assets**: Web-optimized 1080p MP4 reels (`H.264 High@4.1`, ~3 Mbps capped bitrate, `+faststart`), extracted poster stills, studio BTS photography, original service visuals (`frontend/public/assets/photos/services/`), and official transparent PNG brand logos stored locally in `frontend/public/assets/` (original 4K masters backed up in `media-backup-4k/`, gitignored).
 
 ---
 
 ## 2. Technology Stack
-- **Frontend**: Angular (latest stable 19+), standalone components, SCSS, zero third-party UI libraries.
-- **Backend**: ASP.NET Core Web API on .NET 10, Entity Framework Core.
-- **Database**: SQL Server.
+- **Frontend**: Angular (latest stable 19+), standalone components, SCSS, zero third-party UI libraries (pure frontend SPA).
 - **Libraries**: No extra libraries without explicit approval; rely on native browser APIs (e.g. `IntersectionObserver`).
 
 ---
@@ -40,91 +39,56 @@
 The public website combines a continuous single-page home overview with dedicated deep-dive pillar pages:
 
 ### Main Home Sections (Strict Order)
-1. **Home (`#home`)**: Hero section with sliding headline, value proposition, consultation CTA, Digital Marketing & growth performance showcase, and an authentic atmospheric Behind-The-Scenes (BTS) Cafe Food & Reel shoot backdrop with enhanced 0.62 visibility, warm gold duotone grading, gentle Ken Burns float, and 9:16 social reel framing overlay.
-2. **Portfolio (`#portfolio`)**: Unified showcase merging creative capabilities with real-world case studies:
-   - **Horizontal Carousel on Mobile**: Touch-friendly swipeable carousel (cards slide from right and left with peek, gold dots, and arrows).
-   - **Clickable Cards**: Entire card, image, and title navigate directly to the dedicated pillar page.
-   - **Three Creative Pillars**:
-     - *Digital Marketing* (featuring real reels: Olive Cafe, Ice Cream Shop, McKingston Salon)
-     - *Short Films* (featuring real 4K work: College Showcase Film, Orientation Highlights, Model Reel)
-     - *Photoshoot* (commercial food, salon, campus & portrait photography stills)
-   - **Real Portfolio Video Gallery**: Separated category-wise showcase sections and filter tabs (`All`, `College`, `Model`, `Photoshoot`, `Cafe`, `Lifestyle`, `Future`) with a full-clarity HTML5 `<video>` modal player (`9:16` vertical and `16:9` widescreen support).
-3. **Client Feedback (`#feedback`)**: Interactive review & feedback submission form with 5-star rating selector.
-4. **Contact (`#contact`)**: Free growth consultation form with business intake and budget selection.
+1. **Home (`#home`)**: Hero section with sliding headline, value proposition, WhatsApp CTA, Call Us CTA (`tel:+919962684482`), Watch Our Work CTA (`#results`), and an authentic atmospheric Behind-The-Scenes (BTS) cinema rig backdrop with enhanced 0.62 visibility, warm gold duotone grading, gentle Ken Burns float, and 9:16 social reel framing overlay.
+2. **Services (`#services`)**: Six clickable Service cards in a responsive grid on desktop and horizontal swipe carousel on mobile, each paired with a custom inline SVG icon badge (`iconSvg` on `CreativeCategory`, zero external dependencies):
+   - *Digital Marketing & Ads* (`/services/digital-marketing`)
+   - *Reels & Brand Videos* (`/services/reels-and-videos`, showcasing all 9 real playable videos)
+   - *Commercial Photoshoot* (`/services/photoshoot`)
+   - *SEO & Google Maps* (`/services/seo`)
+   - *Social Media Management* (`/services/social-media`)
+   - *Web Design & Web Applications* (`/services/web-design-development`)
+3. **Results (`#results`)**: Separated category-wise showcase sections and filter tabs (`All`, `College`, `Model`, `Photoshoot`, `Cafe`, `Lifestyle`) with a shared buffering-aware HTML5 `<video>` modal player (`VideoPlayerComponent`, `9:16` vertical and `16:9` widescreen support, loading spinner, mobile tap-to-play fallback, retry state, and immediate decoder teardown on close).
+4. **Why Us (`#why-us`)**: Agency overview titled **Moments Freeze** introducing the on-location 4K production and digital marketing approach, 4 core trust highlights, and client/project counters (`25+ Clients Served`, `50+ Reels & Films Delivered`, `5 Industries Covered`, `100% Original Shoots`) via `StatCounterComponent`.
+5. **Contact (`#contact`)**: Clean single-view 4-field Contact form (`Name`, `Email`, `Phone`, and `Service` dropdown) placed right above the footer and also launched from the header **"Book Now"** modal.
 
 ---
 
-## 5. Dedicated Pillar Pages (`/services/:slug`)
-Clicking any creative pillar from the home showcase opens a dedicated, elaborate page detailing the offering and concrete client results, each featuring a tailored, transparent thematic backdrop (Digital Marketing analytics, 4K filmmaking cinema rig, or commercial studio photography):
+## 5. Dedicated Service Pages (`/services/:slug`)
+Clicking any service card from `#services` opens its dedicated `/services/:slug` page:
 
-1. **Digital Marketing (`/services/digital-marketing`)**:
-   - Detailed breakdown of all **6 Core Sub-Services**:
-     1. Local SEO & Google Business Profile Optimization
-     2. High-ROI Paid Advertising (Google & Meta Ads)
-     3. Social Media Growth & Viral Content Loops
-     4. Cinematic Content Marketing & Scriptwriting
-     5. Conversion-Focused Email Marketing & Retention
-     6. Brand Strategy, Identity & Conversion Websites
-   - **"Our Works" Action**: Direct same-page smooth scroll to the client results showcase (`#what-we-did`).
-   - **"What We Created"**: Real work showcases featuring Olive Cafe, Ice Cream Shop, and McKingston Salon with full-clarity video playback.
-   - **Client Reviews (`#client-reviews`)**: Live review display (populated by real client feedback submissions) and direct link to share feedback.
-   - Dedicated consultation booking action.
-
-2. **Short Films (`/services/short-films`)**:
-   - **4-Stage Production Roadmap**:
-     - Stage 01: Planning & Shot List
-     - Stage 02: 4K On-Location Shoot
-     - Stage 03: Editing & Clean Audio
-     - Stage 04: Widescreen (16:9) & Vertical (9:16) Delivery
-   - **Recent Productions Library**: Interactive 9-video showcase covering College films/reels, Olive Cafe, Ice Cream Shop, McKingston Salon, and Model Reels with full-clarity modal playback.
-   - Dedicated booking action.
-
-3. **Photoshoot (`/services/photoshoot`)**:
-   - **4 Photography Packages**:
-     - Food, Cafe & Product
-     - Spaces, Campuses & Stores
-     - Model & Personal Portraits
-     - Events & Real Moments
-   - **"What We Created"**: Olive Cafe & Dessert Bar, McKingston Salon, and Model Reel photography showcases.
-   - Dedicated photoshoot inquiry action.
+1. **Digital Marketing & Ads (`/services/digital-marketing`)**: Core digital disciplines + real client showcases featuring Olive Cafe, Ice Cream Shop, and McKingston Salon with full-clarity video playback.
+2. **Reels & Brand Videos (`/services/reels-and-videos`)**: 4-Stage Production Roadmap + interactive 9-video showcase covering College films/reels, Olive Cafe, Ice Cream Shop, McKingston Salon, and Model Reels with full-clarity modal playback.
+3. **Commercial Photoshoot (`/services/photoshoot`)**: 4 Photography Packages + Olive Cafe & Dessert Bar, McKingston Salon, and Model Reel photography showcases.
+4. **SEO & Google Maps (`/services/seo`)**, **Social Media Management (`/services/social-media`)**, and **Web Design & Web Applications (`/services/web-design-development`)**: Full deliverables breakdown and 4-stage execution roadmap.
 
 ---
 
 ## 6. Mobile Experience & Interactions
-- **Horizontal Swipe Carousel**: On mobile phones (< 640px / < 1024px), the pillar cards no longer stack 1-by-1 vertically. Instead, they format into a horizontal swipeable carousel (`scroll-snap-type: x mandatory`).
-- **Peek Preview**: Cards show an 85vw width with right-side peek so visitors instinctively swipe left & right.
-- **Controls & Indicators**: Swipe guidance hint ("⟵ Swipe left & right to explore pillars ⟶"), interactive gold pagination dots (1, 2, 3), and next/prev buttons.
-- **Mobile Navigation Drawer**: Opens smoothly with high-contrast `#171717` typography and gold active states (`Home`, `Portfolio`, `Feedback`, `Contact`, `Admin Portal`).
+- **Horizontal Swipe Carousel + 2.5s Auto-Slide**: On mobile phones & tablets (< 1024px), the 6 service pillar cards format into a horizontal swipeable carousel (`scroll-snap-type: x mandatory`, `scroll-snap-align: center`) that automatically advances every `2500ms` (pausing on touch/hover, modal open, hidden tab, or `prefers-reduced-motion: reduce`), while preserving the 3-column grid on desktop (>= 1024px).
+- **Peek Preview**: Cards show an 80vw width with peek preview so visitors instinctively swipe left & right.
+- **Controls & Indicators**: Swipe guidance hint ("⟵ Swipe left & right to explore services ⟶"), interactive gold pagination dots, and next/prev buttons.
+- **Results Mobile Category Rows**: On mobile (`< 640px`), category filter tabs scroll horizontally in one row; when `All` is selected, each category renders as a compact left-to-right horizontal swipe row (`84%` peek cards, `scroll-snap-type: x mandatory`) with an always-visible `▶ Play` pill on video thumbnails, while single-category tabs stack cleanly and desktop (`>= 640px` / `>= 1024px`) preserves the 2–3 column grid.
+- **Mobile-Native Polish**: Includes `viewport-fit=cover` + `env(safe-area-inset-*)` padding, `-webkit-tap-highlight-color: transparent`, `touch-action: manipulation` & `user-select: none` on controls, `16px` form inputs (preventing iOS Safari auto-zoom), `@media (hover: hover) and (pointer: fine)` hover gating with `:active` press feedback, `touch-action: pan-y` on carousels, and `overscroll-behavior: contain` on drawers/modals.
+- **Mobile Navigation Drawer**: Opens smoothly with high-contrast `#171717` typography and gold active states (`Services`, `Results`, `Why Us`, `Contact`).
 
 ---
 
-## 7. Client Feedback & Lead System (`#feedback` & `#contact`)
-- **Consultation Form**: Intake for client name, phone, email, service requested, and message brief.
-- **Direct Serverless Email Gateway (Option 2)**: Uses Web3Forms (`c5c21acd-d629-42e3-a5c3-cda09275d390`) to dispatch leads directly to `smanojkumarselvam@gmail.com` with zero database or backend server hosting costs.
-- **Interactive Star Rating**: 1 to 5 glowing gold stars with real-time hover and click states.
-- **Input Fields**: Client Full Name, Company / Brand, Service Category selector, Suggestions / Review Message, and Recommendation toggle.
-- **Confirmation State**: Replaces the form with an animated gold confirmation card upon submission.
-- **Local Persistence & Admin Portal**: Backed up to browser `localStorage` so the Admin Portal (`/admin/dashboard`) and case studies continue to operate offline/online seamlessly.
-- **One-Click Static Deployment**: Includes `public/_redirects` (Netlify) and `vercel.json` (Vercel) for 100% free hosting with custom domain and SSL.
+## 7. Direct Inquiries (`Email`, `WhatsApp`, `Contact Form`, `Phone`)
+- **4-Field Contact Form (`QuickInquiryComponent`)**: A zero-backend, single-view contact form placed inline before `<app-footer>` on every page (`#contact`) and launched as an accessible modal/bottom sheet from the header **"Book Now"** button (`QuickInquiryModalService`). Visitors enter **Name**, **Email**, **Phone**, and choose a **Service** from a `<select>` dropdown (`Digital Marketing & Ads`, `Reels & Brand Videos`, `Commercial Photoshoot`, `SEO & Google Maps`, `Social Media Management`, `Web Design & Web Applications`), and submit silently via Web3Forms (`https://api.web3forms.com/submit`) with a 12s timeout guard, alongside a direct WhatsApp shortcut (`919962684482`).
+- **Direct Channels**: Floating WhatsApp quick-chat button, hero WhatsApp CTA, and footer studio email (`hello@momentsfreeze.com`) and phone (`+91 99626 84482`) links with zero backend or form-submission dependencies.
 
 ---
 
-## 8. Backend & Production Deployment Architecture
-- **Netlify Serverless Email Gateway (Primary Production)**: High-speed serverless function (`frontend/netlify/functions/consultations.js`) using `nodemailer` on port 587 (unblocked by Netlify) dispatching parallel dual emails (client confirmation + admin alert to `smanojkumarselvam@gmail.com`) in under 1.5 seconds with zero server hosting costs and 125,000 free executions/month.
-- **Active Email Gateway (.NET 10 LTS)**: Resilient API (`MomentsFreeze.Api`) with MailKit SMTP dispatching dual emails with zero database dependency and smart cloud host detection skipping localhost SQL timeouts.
-- **Production Free Hosting**:
-  - **Frontend (Netlify)**: Automated 1-click CI/CD via `netlify.toml` with global edge CDN, custom domain support, and SSL.
-  - **Backend (Render)**: Containerized web service via `backend/Dockerfile` with automatic port detection and environment variables.
-- **API Routing & SPA Fallback**: Clean rewrites (`/api/* -> /.netlify/functions/:splat`) in `netlify.toml` and `_redirects` avoiding CORS preflights and ensuring seamless single-page routing (`/* -> /index.html`).
-- **Environment Management**: Angular environment file swapping (`src/environments/environment.ts` for localhost vs `environment.prod.ts` pointing to `/api` for same-origin production dispatching).
-- **Admin Lead Inspection**: Real-time "View Details" modal in the Admin Dashboard with full client brief, click-to-email (`mailto:`), click-to-call (`tel:`), status workflow (`New`, `InProgress`, `Contacted`, `Closed`), and staff notes.
+## 8. Local Development & Pure Frontend Architecture
+- **Local Dev Mode (Primary Active Setup)**: Frontend runs locally on `http://localhost:4200/` (`ng serve`) serving web-optimized 1080p `+faststart` reels (~3 Mbps, ~132 MB total across 9 demos) and extracted posters directly from `frontend/public/assets/`, with a shared `VideoPlayerComponent` (`preload="auto"`, buffering indicator, and immediate abort/cleanup on modal close) for smooth mobile playback.
+- **Environment Management**: Angular environment file swapping (`src/environments/environment.ts` for localhost vs `environment.prod.ts` for production CDN `mediaBaseUrl` when ready to host later).
 
 ---
 
 ## 9. Premium Fluid Animations
 - **Page Loading**: Elegant initial monogram splash screen with curtain-up transition.
 - **Hero Entrance**: Left-sliding headline and copy paired with right-sliding camera viewfinder.
-- **Scroll-Spy & Navigation Sync**: Real-time viewport position tracking on `window:scroll` and route transitions, dynamically animating the warm gold active underline indicator across Home, Portfolio, Feedback, and Contact.
+- **Scroll-Spy & Navigation Sync**: Real-time viewport position tracking on `window:scroll` and route transitions, dynamically animating the warm gold active underline indicator across Services, Why Us, and Results.
 - **Scroll Reveals**: Native `ScrollRevealDirective` using `IntersectionObserver` with staggered reveals (`up`, `left`, `right`, `scale`, `fade`).
 - **Card Hover & Tilt**: Native `TiltDirective` for hardware-accelerated 3D perspective mouse tilt with mobile touch guard.
 - **Button Sheen**: Satin gold buttons with animated light sweeps on hover.
@@ -135,7 +99,7 @@ Clicking any creative pillar from the home showcase opens a dedicated, elaborate
 
 ## 9. Working Rules
 - **Plan First**: Always plan first, wait for user approval, and then code.
-- **Phasing**: Build the frontend first with dummy data; build the backend later.
+- **Pure Frontend Scope**: Keep the project strictly frontend-only with local assets and browser state.
 - **Code Preservation**: Do not rewrite or delete existing code unless explicitly asked.
 - **Change Log**: After each task, list the files changed and explain what changed.
 - **Code Quality**: Keep code simple and thoroughly commented so a beginner can maintain it.
@@ -143,5 +107,4 @@ Clicking any creative pillar from the home showcase opens a dedicated, elaborate
 - **Debugging**: Investigate the root cause of errors; do not apply random fixes.
 - **Originality**: Do not copy text, images, or layouts from other websites.
 - **Dependencies**: Do not add libraries, packages, or services without asking the user first.
-- **Admin Isolation**: Keep the `/admin` portal routes and authentication guard separate from public pages.
 - **Continuous Documentation & Git Sync**: Keep `GEMINI.md` updated whenever changes are made and push updates to Git alongside feature commits.

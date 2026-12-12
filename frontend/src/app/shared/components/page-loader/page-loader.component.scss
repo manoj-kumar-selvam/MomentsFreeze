@@ -1,3 +1,7 @@
+/*
+ * Purpose: Full-viewport overlay positioning and exit curtain transition for the initial page loader.
+ * Impact if changed: Keeping overlay visible or blocking pointer events prevents interaction with the website after load.
+ */
 .loader-overlay {
   position: fixed;
   inset: 0;
@@ -26,21 +30,16 @@
 
 .loader-logo-ring {
   position: relative;
-  width: 72px;
-  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-  .loader-svg {
-    filter: drop-shadow(0 4px 16px rgba(184, 149, 82, 0.35));
-  }
-
-  .circle-pulse {
-    transform-origin: center;
-    animation: loaderPulse 1.8s ease-in-out infinite;
-  }
-
-  .star-reveal {
-    transform-origin: center;
-    animation: loaderSpinSlow 8s linear infinite;
+  .loader-logo-img {
+    height: 72px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+    animation: loaderBreath 1.8s ease-in-out infinite;
   }
 }
 
@@ -92,24 +91,14 @@
   }
 }
 
-@keyframes loaderPulse {
+@keyframes loaderBreath {
   0%, 100% {
-    stroke-width: 2.5;
-    opacity: 0.85;
+    transform: scale(1);
+    filter: drop-shadow(0 4px 12px rgba(197, 161, 90, 0.2));
   }
   50% {
-    stroke-width: 4;
-    opacity: 1;
-    filter: drop-shadow(0 0 10px #b89552);
-  }
-}
-
-@keyframes loaderSpinSlow {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
+    transform: scale(1.04);
+    filter: drop-shadow(0 6px 18px rgba(197, 161, 90, 0.4));
   }
 }
 
