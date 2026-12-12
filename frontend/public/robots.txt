@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://momentsfreeze.com/sitemap.xml
+Sitemap: https://manoj-kumar-selvam.github.io/MomentsFreeze/sitemap.xml

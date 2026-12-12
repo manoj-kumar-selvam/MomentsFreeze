@@ -82,6 +82,7 @@ Clicking any service card from `#services` opens its dedicated `/services/:slug`
 ## 8. Local Development & Pure Frontend Architecture
 - **Local Dev Mode (Primary Active Setup)**: Frontend runs locally on `http://localhost:4200/` (`ng serve`) serving web-optimized 1080p `+faststart` reels (~3 Mbps, ~132 MB total across 9 demos) and extracted posters directly from `frontend/public/assets/`, with a shared `VideoPlayerComponent` (`preload="auto"`, buffering indicator, and immediate abort/cleanup on modal close) for smooth mobile playback.
 - **Environment Management**: Angular environment file swapping (`src/environments/environment.ts` for localhost vs `environment.prod.ts` for production CDN `mediaBaseUrl` when ready to host later).
+- **SEO Heading Hierarchy (`H1`–`H3`) & Accessibility**: Semantic non-skipping `H1 → H2 → H3 → H4` heading structure across Home (`#home`, `#services`, `#results`, `#why-us`, `#contact`), `/services/:slug`, and `<footer>`; `<app-root>` static semantic fallback (`<header>`, `<nav>`, `<main>`, `<footer>`, `H1`–`H3`, ~900 words, internal links) in `frontend/src/index.html`; skip-to-content link (`.skip-link`); WCAG AA contrast-hardened gold/muted tokens (`#7A5C20`, `#595959`); and GitHub Pages canonical, `robots.txt`, and `sitemap.xml` URLs (`https://manoj-kumar-selvam.github.io/MomentsFreeze/`).
 
 ---
 

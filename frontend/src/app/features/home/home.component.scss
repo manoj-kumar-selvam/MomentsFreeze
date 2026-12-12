@@ -614,7 +614,7 @@ section[id] {
       font-family: var(--font-body);
       font-size: 0.85rem;
       font-weight: 700;
-      color: var(--color-gold-primary);
+      color: var(--color-gold-dark);
       letter-spacing: 0.04em;
       padding-top: 0.2rem;
       flex-shrink: 0;
@@ -709,7 +709,7 @@ section[id] {
 
     &:hover {
       background: var(--color-gold-primary);
-      color: #ffffff;
+      color: #171717;
       border-color: var(--color-gold-primary);
     }
   }

@@ -151,22 +151,22 @@
         <div class="cinema-steps-grid">
           <div class="cinema-step-card" appScrollReveal="up" [revealDelay]="100" appTilt>
             <div class="step-num">01</div>
-            <h4>Planning &amp; Shot List</h4>
+            <h3>Planning &amp; Shot List</h3>
             <p>Simple story outline, scene checklist, and lighting plan tailored to your space and audience.</p>
           </div>
           <div class="cinema-step-card" appScrollReveal="up" [revealDelay]="200" appTilt>
             <div class="step-num">02</div>
-            <h4>4K On-Location Shoot</h4>
+            <h3>4K On-Location Shoot</h3>
             <p>Crisp 4K filming at your cafe, college, salon, or outdoor location with stable motion rigs.</p>
           </div>
           <div class="cinema-step-card" appScrollReveal="up" [revealDelay]="300" appTilt>
             <div class="step-num">03</div>
-            <h4>Editing &amp; Clean Audio</h4>
+            <h3>Editing &amp; Clean Audio</h3>
             <p>Sharp cuts, natural colour grading, clear mic sound, and music paced to match your brand.</p>
           </div>
           <div class="cinema-step-card" appScrollReveal="up" [revealDelay]="400" appTilt>
             <div class="step-num">04</div>
-            <h4>Widescreen &amp; Vertical Delivery</h4>
+            <h3>Widescreen &amp; Vertical Delivery</h3>
             <p>Ready-to-post 16:9 landscape films for websites plus crisp 9:16 reels for Instagram and YouTube Shorts.</p>
           </div>
         </div>
@@ -198,7 +198,7 @@
                 </div>
                 <div class="film-card-body">
                   <span class="film-client-tag">{{ film.client }}</span>
-                  <h4 class="film-card-title">{{ film.title }}</h4>
+                  <h3 class="film-card-title">{{ film.title }}</h3>
                   <p class="film-card-desc">{{ film.description }}</p>
                 </div>
               </article>
@@ -228,7 +228,7 @@
                 <span class="style-badge">{{ style.title }}</span>
               </div>
               <div class="package-body">
-                <h4 class="package-title">{{ style.title }}</h4>
+                <h3 class="package-title">{{ style.title }}</h3>
                 <p class="package-sub">{{ style.subtitle }}</p>
                 <p class="package-desc">{{ style.description }}</p>
                 <div class="package-deliverables">
@@ -318,7 +318,7 @@
             </div>
             <div class="other-info">
               <span class="other-badge">Creative Pillar</span>
-              <h4 class="other-title">{{ other.title }}</h4>
+              <h3 class="other-title">{{ other.title }}</h3>
               <p class="other-desc">{{ other.shortDesc }}</p>
               <span class="explore-link">
                 View {{ other.title }} & Case Studies →
@@ -443,7 +443,7 @@
         @for (step of svc.process; track step.step; let idx = $index) {
           <div class="cinema-step-card" appScrollReveal="up" [revealDelay]="(idx + 1) * 120" appTilt>
             <div class="step-num">0{{ step.step }}</div>
-            <h4>{{ step.title }}</h4>
+            <h3>{{ step.title }}</h3>
             <p>{{ step.description }}</p>
           </div>
         }
