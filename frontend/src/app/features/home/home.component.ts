@@ -71,8 +71,8 @@ export class HomeComponent implements OnInit, OnDestroy {
       desc: 'Focused on Google Maps visibility, local reach, and real enquiries instead of confusing vanity metrics.'
     },
     {
-      title: 'Single Point of Contact',
-      desc: 'Direct coordination with our creative and marketing team over WhatsApp and phone calls.'
+      title: 'Direct WhatsApp Coordination',
+      desc: 'Direct coordination with our creative and marketing team on WhatsApp.'
     },
     {
       title: 'End-to-End Under One Roof',

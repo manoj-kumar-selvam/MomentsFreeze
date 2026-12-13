@@ -126,36 +126,49 @@
   }
 }
 
-.contact-details {
+.whatsapp-footer-box {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 1rem;
-  font-size: 0.9rem;
 
-  .contact-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
-
-    .icon {
-      font-size: 1.1rem;
-      line-height: 1.4;
-    }
-
-    a {
-      color: var(--color-text-secondary);
-      &:hover {
-        color: var(--color-gold-dark);
-      }
-    }
+  .whatsapp-footer-note {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+    margin: 0;
   }
 
-  .hours {
-    font-size: 0.82rem;
-    color: var(--color-text-muted);
-    line-height: 1.5;
-    padding-top: 0.5rem;
-    border-top: 1px dashed var(--color-border);
+  .footer-icon-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .footer-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-full);
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.25s var(--ease-fluid), border-color 0.25s ease, box-shadow 0.25s ease;
+
+    .footer-action-icon {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      display: block;
+    }
+
+    &:hover {
+      border-color: var(--color-gold-primary);
+      box-shadow: 0 6px 16px rgba(197, 161, 90, 0.24);
+      transform: translateY(-2px);
+    }
   }
 }
 

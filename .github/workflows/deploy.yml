@@ -43,6 +43,23 @@ jobs:
         working-directory: frontend
         run: npx ng build --configuration production --base-href "${{ steps.pages.outputs.base_path }}/"
 
+      - name: Generate static route entrypoints (HTTP 200 for SPA routes)
+        run: |
+          BASE_URL="https://manoj-kumar-selvam.github.io/MomentsFreeze"
+          for route in \
+            services/digital-marketing \
+            services/reels-and-videos \
+            services/photoshoot \
+            services/seo \
+            services/social-media \
+            services/web-design-development \
+            about services portfolio; do
+            mkdir -p "frontend/dist/frontend/browser/$route"
+            sed "s|href=\"${BASE_URL}/\"|href=\"${BASE_URL}/${route}\"|g" \
+              frontend/dist/frontend/browser/index.html \
+              > "frontend/dist/frontend/browser/$route/index.html"
+          done
+
       - name: Add SPA 404 fallback
         run: cp frontend/dist/frontend/browser/index.html frontend/dist/frontend/browser/404.html
 

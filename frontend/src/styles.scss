@@ -414,18 +414,18 @@ button {
 }
 
 .btn-outline {
-  background: #ffffff;
-  color: #171717;
-  border: 1px solid var(--color-border);
-  box-shadow: var(--shadow-sm);
+  background: #171717;
+  color: #ffffff;
+  border: 1px solid #171717;
+  box-shadow: 0 4px 14px rgba(23, 23, 23, 0.15);
 
   @media (hover: hover) and (pointer: fine) {
     &:hover {
+      background: #C5A15A;
       border-color: #C5A15A;
       color: #171717;
-      background: #ffffff;
       transform: translateY(-3px);
-      box-shadow: 0 8px 20px -4px rgba(197, 161, 90, 0.2);
+      box-shadow: 0 8px 24px -4px rgba(197, 161, 90, 0.4);
     }
   }
 }

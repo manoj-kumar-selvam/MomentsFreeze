@@ -314,6 +314,7 @@ export class ServiceDataService {
       subtitle: 'Outdoor Shoots & Creative Edits',
       description: 'Relaxed, well-framed portraits and model reels that highlight confidence, style, and personality.',
       imageUrl: 'assets/photos/posters/model-reel-1.jpg',
+      imagePosition: 'center 18%',
       deliverables: ['Natural outdoor lighting', 'Wardrobe & pose guidance', 'Full-resolution retouched files']
     },
     {
@@ -423,30 +424,6 @@ export class ServiceDataService {
         { step: 2, title: 'On-Location Filming', description: 'Arrive with camera, gimbal, lighting, and audio gear ready to roll.' },
         { step: 3, title: 'Editing & Colour Grade', description: 'Clean pacing, natural colours, crisp titles, and licensed music.' },
         { step: 4, title: 'Final Full-Clarity Delivery', description: 'Receive both horizontal and vertical files ready to publish.' }
-      ]
-    },
-    {
-      id: 'srv-email',
-      slug: 'email-marketing',
-      title: 'Email & Customer Retention',
-      shortDescription: 'Stay in touch with past visitors and enquiries through clean newsletters and seasonal offers.',
-      fullDescription: 'Bringing a customer back costs far less than finding a new one. We help you organize customer contacts and send simple, helpful emails and updates that keep your brand top of mind.',
-      iconSvg: 'M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z',
-      heroImage: 'assets/photos/posters/olive-cafe-alt.jpg',
-      targetAudience: 'Retail stores, cafes, colleges, salons, and growing customer lists.',
-      roiHighlight: 'Keep past customers coming back for new launches and seasonal offers',
-      deliverables: [
-        { title: 'Welcome & Thank-You Emails', description: 'Friendly automatic replies whenever someone submits an enquiry.' },
-        { title: 'Clean Mobile Layouts', description: 'Readable emails with your logo, colours, and photos that open properly on phones.' },
-        { title: 'List Organization', description: 'Group leads, alumni, or regular visitors cleanly so people get relevant news.' },
-        { title: 'Seasonal Announcements', description: 'Simple campaigns for admissions, festive specials, or new store openings.' },
-        { title: 'Open & Click Summary', description: 'See who opened and clicked so you know what topics work best.' }
-      ],
-      process: [
-        { step: 1, title: 'Contact Review', description: 'Organize existing customer or student enquiries safely.' },
-        { step: 2, title: 'Template Design', description: 'Create a simple branded email format matching your site.' },
-        { step: 3, title: 'Follow-Up Setup', description: 'Connect enquiry forms to prompt confirmation emails.' },
-        { step: 4, title: 'Regular Check-Ins', description: 'Send helpful seasonal updates without spamming your list.' }
       ]
     },
     {

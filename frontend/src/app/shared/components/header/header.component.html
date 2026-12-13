@@ -34,18 +34,74 @@
             </a>
           </li>
         }
+        <li class="nav-social-item">
+          <button
+            type="button"
+            class="nav-social-trigger"
+            [class.open]="socialMenuOpen()"
+            (click)="toggleSocialMenu($event)"
+            [attr.aria-expanded]="socialMenuOpen()"
+            aria-haspopup="true">
+            <span>Contact Us</span>
+            <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="chevron-icon" aria-hidden="true">
+              <path d="M5 7.5l5 5 5-5"/>
+            </svg>
+          </button>
+
+          @if (socialMenuOpen()) {
+            <div class="social-dropdown" role="menu" aria-label="Contact Us Channels">
+              <a
+                href="https://www.instagram.com/momentsfreeze_studio/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-dropdown-link"
+                role="menuitem"
+                (click)="closeSocialMenu()">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="igNavGrad" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#feda75"/>
+                      <stop offset="30%" stop-color="#fa7e1e"/>
+                      <stop offset="60%" stop-color="#d62976"/>
+                      <stop offset="85%" stop-color="#962fbf"/>
+                      <stop offset="100%" stop-color="#4f5bd5"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="2" y="2" width="20" height="20" rx="5.5" stroke="url(#igNavGrad)" stroke-width="2.1"/>
+                  <circle cx="12" cy="12" r="4.5" stroke="url(#igNavGrad)" stroke-width="2.1"/>
+                  <circle cx="17.5" cy="6.5" r="1.3" fill="url(#igNavGrad)"/>
+                </svg>
+                <span>Instagram</span>
+              </a>
+              <a
+                href="https://wa.me/919962684482?text=Hi%20Moments%20Freeze%20team%2C%20I%20would%20like%20to%20inquire%20about%20your%20digital%20marketing%20and%20video%20production%20services."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-dropdown-link"
+                role="menuitem"
+                (click)="closeSocialMenu()">
+                <img src="assets/photos/icons/whatsapp-icon.png" alt="" width="20" height="20" class="social-link-img" />
+                <span>WhatsApp</span>
+              </a>
+              <a
+                href="mailto:smanojkumarselvam@gmail.com"
+                class="social-dropdown-link"
+                role="menuitem"
+                (click)="closeSocialMenu()">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#7A5C20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2"/>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+                <span>Email</span>
+              </a>
+            </div>
+          }
+        </li>
       </ul>
     </nav>
 
-    <!-- Header Action Button -->
+    <!-- Mobile Menu Toggle -->
     <div class="header-action">
-      <button
-        type="button"
-        class="btn btn-gold btn-header"
-        (click)="openQuickInquiry()">
-        Book Now
-        <span class="btn-arrow" aria-hidden="true">→</span>
-      </button>
 
       <!-- Mobile Menu Hamburger Button -->
       <button 
@@ -104,13 +160,49 @@
     </nav>
 
     <div class="drawer-footer">
-      <a
-        href="https://wa.me/919962684482?text=Hi%20Moments%20Freeze%20team%2C%20I%20would%20like%20to%20inquire%20about%20your%20digital%20marketing%20and%20video%20production%20services."
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn btn-gold w-100"
-        (click)="closeMobileMenu()">
-        Chat on WhatsApp
-      </a>
+      <p class="drawer-social-heading">Contact Us</p>
+      <div class="drawer-social-links">
+        <a
+          href="https://www.instagram.com/momentsfreeze_studio/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="drawer-social-pill"
+          (click)="closeMobileMenu()">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="igDrawerGrad" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#feda75"/>
+                <stop offset="30%" stop-color="#fa7e1e"/>
+                <stop offset="60%" stop-color="#d62976"/>
+                <stop offset="85%" stop-color="#962fbf"/>
+                <stop offset="100%" stop-color="#4f5bd5"/>
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="20" height="20" rx="5.5" stroke="url(#igDrawerGrad)" stroke-width="2.1"/>
+            <circle cx="12" cy="12" r="4.5" stroke="url(#igDrawerGrad)" stroke-width="2.1"/>
+            <circle cx="17.5" cy="6.5" r="1.3" fill="url(#igDrawerGrad)"/>
+          </svg>
+          <span>Instagram</span>
+        </a>
+        <a
+          href="https://wa.me/919962684482?text=Hi%20Moments%20Freeze%20team%2C%20I%20would%20like%20to%20inquire%20about%20your%20digital%20marketing%20and%20video%20production%20services."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="drawer-social-pill"
+          (click)="closeMobileMenu()">
+          <img src="assets/photos/icons/whatsapp-icon.png" alt="" width="20" height="20" class="drawer-social-img" />
+          <span>WhatsApp</span>
+        </a>
+        <a
+          href="mailto:smanojkumarselvam@gmail.com"
+          class="drawer-social-pill drawer-social-pill-wide"
+          (click)="closeMobileMenu()">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#7A5C20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>Email</span>
+        </a>
+      </div>
     </div>
   </div>

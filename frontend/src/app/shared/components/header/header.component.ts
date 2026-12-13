@@ -2,12 +2,11 @@
  * Purpose: Sticky top navigation bar with live scroll-spy section highlighting, smooth scrolling, and mobile drawer toggle.
  * Impact if changed: Modifying navItems, scroll offsets, or scrollToSection breaks sticky header active states and mobile menu navigation.
  */
-import { Component, signal, HostListener, OnInit, OnDestroy, inject, PLATFORM_ID } from '@angular/core';
+import { Component, ElementRef, HostListener, OnDestroy, OnInit, inject, PLATFORM_ID, signal } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
 import { isPlatformBrowser } from '@angular/common';
 import { filter } from 'rxjs/operators';
 import { Subscription } from 'rxjs';
-import { QuickInquiryModalService } from '../../services/quick-inquiry-modal.service';
 
 /**
  * HeaderComponent
@@ -28,17 +27,17 @@ import { QuickInquiryModalService } from '../../services/quick-inquiry-modal.ser
 export class HeaderComponent implements OnInit, OnDestroy {
   private router = inject(Router);
   private platformId = inject(PLATFORM_ID);
-  private quickInquiryModal = inject(QuickInquiryModalService);
+  private hostEl = inject(ElementRef<HTMLElement>);
 
   isScrolled = signal<boolean>(false);
   mobileMenuOpen = signal<boolean>(false);
+  socialMenuOpen = signal<boolean>(false);
   activeSection = signal<string>('');
 
   navItems = [
     { id: 'services', label: 'Services' },
     { id: 'results', label: 'Results' },
-    { id: 'why-us', label: 'Why Us' },
-    { id: 'contact', label: 'Contact' }
+    { id: 'why-us', label: 'Why Us' }
   ];
 
   private routerSub?: Subscription;
@@ -65,6 +64,19 @@ export class HeaderComponent implements OnInit, OnDestroy {
       this.isScrolled.set(window.scrollY > 20);
       this.updateActiveSectionOnScroll();
     }
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    if (this.socialMenuOpen() && !this.hostEl.nativeElement.contains(event.target as Node)) {
+      this.socialMenuOpen.set(false);
+    }
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscapeKey(): void {
+    this.socialMenuOpen.set(false);
+    this.mobileMenuOpen.set(false);
   }
 
   /**
@@ -96,7 +108,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     // Check if user is scrolled near the bottom of the page
     const isAtBottom = (window.innerHeight + scrollY) >= (document.documentElement.scrollHeight - 70);
     if (isAtBottom) {
-      this.activeSection.set('contact');
+      this.activeSection.set('why-us');
       return;
     }
 
@@ -104,8 +116,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
     const offsetBuffer = 140;
     const currentPosition = scrollY + offsetBuffer;
 
-    // Check sections from bottom to top: contact -> why-us -> results -> services
-    const sectionIds = ['contact', 'why-us', 'results', 'services'];
+    // Check sections from bottom to top: why-us -> results -> services
+    const sectionIds = ['why-us', 'results', 'services'];
     for (const id of sectionIds) {
       const el = document.getElementById(id);
       if (el) {
@@ -127,6 +139,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     }
 
     this.closeMobileMenu();
+    this.closeSocialMenu();
 
     // If already on the home single page, smooth scroll directly
     if (this.router.url === '/' || this.router.url.startsWith('/#')) {
@@ -149,9 +162,13 @@ export class HeaderComponent implements OnInit, OnDestroy {
     }
   }
 
-  openQuickInquiry(): void {
-    this.closeMobileMenu();
-    this.quickInquiryModal.open();
+  toggleSocialMenu(event: Event): void {
+    event.stopPropagation();
+    this.socialMenuOpen.update(v => !v);
+  }
+
+  closeSocialMenu(): void {
+    this.socialMenuOpen.set(false);
   }
 
   toggleMobileMenu(): void {

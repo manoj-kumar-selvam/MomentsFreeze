@@ -2,7 +2,7 @@
   Purpose: Reusable HTML5 video player markup with buffering spinner, mobile tap-to-play fallback, and retry button.
   Impact if changed: Affects modal video controls and loading states across HomeComponent and ServiceDetailComponent.
 -->
-<div class="mf-video-shell" [class.is-portrait]="aspectRatio() === '9:16'">
+<div #shellEl class="mf-video-shell" [class.is-portrait]="aspectRatio() === '9:16'" [class.is-expanded]="isExpanded()">
   <video
     #videoEl
     [src]="src()"
@@ -24,6 +24,23 @@
     (ended)="onPausedOrEnded()"
     (error)="onError()">
   </video>
+
+  <button
+    type="button"
+    class="mf-fullscreen-btn"
+    (click)="toggleFullscreen()"
+    [attr.aria-label]="isExpanded() ? 'Exit fullscreen video' : 'Fullscreen video'"
+    [title]="isExpanded() ? 'Exit fullscreen' : 'Fullscreen'">
+    @if (isExpanded()) {
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M10 14l-7 7"/>
+      </svg>
+    } @else {
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+      </svg>
+    }
+  </button>
 
   @if (isBuffering() && !hasError() && !needsTapToPlay()) {
     <div class="mf-video-overlay mf-loading-overlay" aria-live="polite" role="status">

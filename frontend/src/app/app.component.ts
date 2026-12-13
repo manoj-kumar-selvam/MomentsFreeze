@@ -9,7 +9,6 @@ import { FooterComponent } from './shared/components/footer/footer.component';
 import { WhatsAppButtonComponent } from './shared/components/whatsapp-button/whatsapp-button.component';
 import { PageLoaderComponent } from './shared/components/page-loader/page-loader.component';
 import { AmbientBackgroundComponent } from './shared/components/ambient-background/ambient-background.component';
-import { QuickInquiryComponent } from './shared/components/quick-inquiry/quick-inquiry.component';
 
 @Component({
   selector: 'app-root',
@@ -20,8 +19,7 @@ import { QuickInquiryComponent } from './shared/components/quick-inquiry/quick-i
     FooterComponent,
     WhatsAppButtonComponent,
     PageLoaderComponent,
-    AmbientBackgroundComponent,
-    QuickInquiryComponent
+    AmbientBackgroundComponent
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'

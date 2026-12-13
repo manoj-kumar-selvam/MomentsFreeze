@@ -43,25 +43,9 @@
         </p>
 
         <div class="hero-actions" appScrollReveal="left" [revealDelay]="400">
-          <a
-            href="https://wa.me/919962684482?text=Hi%20Moments%20Freeze%20team%2C%20I%20would%20like%20to%20inquire%20about%20your%20digital%20marketing%20and%20video%20production%20services."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-gold btn-lg">
-            Chat on WhatsApp
-            <span class="btn-arrow" aria-hidden="true">→</span>
-          </a>
-          <a
-            href="tel:+919962684482"
-            class="btn btn-outline btn-lg"
-            aria-label="Call Moments Freeze at +91 99626 84482">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-            </svg>
-            Call Us
-          </a>
-          <a href="#results" class="btn btn-outline btn-lg" (click)="scrollToSection('results', $event)">
+          <a href="#results" class="btn btn-gold btn-lg" (click)="scrollToSection('results', $event)">
             Watch Our Work
+            <span class="btn-arrow" aria-hidden="true">→</span>
           </a>
         </div>
 
@@ -95,13 +79,6 @@
       [revealDelay]="100">
     </app-section-heading>
 
-    <!-- Mobile Swipe Guidance Notice -->
-    <div class="mobile-swipe-hint">
-      <span class="hint-icon">⟵</span>
-      <span>Swipe left &amp; right to explore services</span>
-      <span class="hint-icon">⟶</span>
-    </div>
-
     <!-- Horizontal Carousel on Mobile / 3-Column Service Grid on Desktop -->
     <div
       class="carousel-wrapper"
@@ -110,7 +87,8 @@
       (mouseenter)="pauseAutoSlide()"
       (mouseleave)="resumeAutoSlide()"
       (touchstart)="pauseAutoSlide()"
-      (touchend)="resumeAutoSlide(1500)">
+      (touchend)="resumeAutoSlide(1500)"
+      (touchcancel)="resumeAutoSlide(1500)">
       <div
         id="pillar-carousel-track"
         class="showcase-catalogue-row"
@@ -164,16 +142,8 @@
         }
       </div>
 
-      <!-- Carousel Navigation Controls (Arrows & Pagination Dots on Mobile) -->
+      <!-- Carousel Pagination Dots on Mobile -->
       <div class="carousel-controls">
-        <button
-          type="button"
-          class="carousel-nav-btn prev"
-          (click)="prevSlide()"
-          aria-label="Previous service">
-          ‹
-        </button>
-
         <div class="carousel-dots" role="tablist" aria-label="Services Pagination">
           @for (category of categories; track category.id; let idx = $index) {
             <button
@@ -185,14 +155,6 @@
             </button>
           }
         </div>
-
-        <button
-          type="button"
-          class="carousel-nav-btn next"
-          (click)="nextSlide()"
-          aria-label="Next service">
-          ›
-        </button>
       </div>
     </div>
   </div>
@@ -239,9 +201,6 @@
                 <p class="group-subtitle">{{ group.subtitle }}</p>
               </div>
               <div class="group-header-meta">
-                @if (activeCategory() === 'All' && group.items.length > 1) {
-                  <span class="group-swipe-hint" aria-hidden="true">Swipe &rarr;</span>
-                }
                 <span class="group-count-pill">
                   {{ group.items.length }} {{ group.items.length === 1 ? 'Work' : 'Works' }}
                 </span>
@@ -252,8 +211,6 @@
               @for (item of group.items; track item.id; let idx = $index) {
                 <article
                   class="portfolio-card"
-                  appScrollReveal="up"
-                  [revealDelay]="(idx % 3 + 1) * 80"
                   (click)="openModal(item, $event)"
                   appTilt>
                   <div class="portfolio-image-wrap">
@@ -364,7 +321,8 @@
      ========================================================================== -->
 @if (activeModalItem(); as modalItem) {
   <div class="portfolio-modal-backdrop" (click)="closeModal()" aria-hidden="true"></div>
-  <div class="portfolio-modal-dialog" role="dialog" aria-modal="true" [attr.aria-label]="modalItem.title">
+  <div class="portfolio-modal-wrap" (click)="closeModal()">
+  <div class="portfolio-modal-dialog" role="dialog" aria-modal="true" [attr.aria-label]="modalItem.title" (click)="$event.stopPropagation()">
     <button type="button" class="modal-close-btn" (click)="closeModal()" aria-label="Close modal">&times;</button>
     <div class="modal-grid">
       <div class="modal-media" [class.portrait-frame]="modalItem.aspectRatio === '9:16'">
@@ -411,5 +369,6 @@
         </div>
       </div>
     </div>
+  </div>
   </div>
 }

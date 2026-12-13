@@ -75,7 +75,7 @@
               Chat on WhatsApp
               <span class="btn-arrow" aria-hidden="true">→</span>
             </a>
-            <a href="#what-we-did" (click)="scrollToSection('what-we-did', $event)" class="btn btn-outline btn-lg">
+            <a href="#what-we-did" (click)="scrollToSection('what-we-did', $event)" class="btn btn-gold btn-lg">
               Our Works
               <span class="btn-arrow" aria-hidden="true">↓</span>
             </a>
@@ -224,8 +224,7 @@
           @for (style of photoshootStyles; track style.title; let idx = $index) {
             <div class="photo-package-card" appScrollReveal="up" [revealDelay]="(idx + 1) * 120" appTilt>
               <div class="package-img-wrap">
-                <img [src]="style.imageUrl" [alt]="style.title" />
-                <span class="style-badge">{{ style.title }}</span>
+                <img [src]="style.imageUrl" [alt]="style.title" [style.object-position]="style.imagePosition || 'center'" />
               </div>
               <div class="package-body">
                 <h3 class="package-title">{{ style.title }}</h3>
@@ -333,7 +332,8 @@
   <!-- Full-Clarity Video Lightbox Modal -->
   @if (activeVideoModal(); as modal) {
     <div class="video-modal-backdrop" (click)="closeVideoModal()" aria-hidden="true"></div>
-    <div class="video-modal-dialog" role="dialog" aria-modal="true" [attr.aria-label]="modal.title">
+    <div class="video-modal-wrap" (click)="closeVideoModal()">
+    <div class="video-modal-dialog" role="dialog" aria-modal="true" [attr.aria-label]="modal.title" (click)="$event.stopPropagation()">
       <button type="button" class="video-modal-close" (click)="closeVideoModal()" aria-label="Close video">&times;</button>
       <div class="video-modal-player-wrap" [class.portrait-wrap]="modal.aspectRatio === '9:16'">
         <app-video-player
@@ -348,6 +348,7 @@
         <h3 class="video-modal-title">{{ modal.title }}</h3>
         <p class="video-modal-desc">{{ modal.description }}</p>
       </div>
+    </div>
     </div>
   }
 }
@@ -392,7 +393,7 @@
               Chat on WhatsApp
               <span class="btn-arrow" aria-hidden="true">→</span>
             </a>
-            <a routerLink="/services/digital-marketing" class="btn btn-outline">
+            <a routerLink="/services/digital-marketing" class="btn btn-gold">
               See All Marketing Services & Work
             </a>
           </div>

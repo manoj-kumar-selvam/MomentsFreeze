@@ -25,8 +25,8 @@ export function resolveMediaUrl(relativePath: string): string {
 })
 export class PortfolioService {
   // Bumped storage key + purge of legacy keys ensures real demos appear immediately in all browsers.
-  private readonly storageKey = 'mf_portfolio_items_v6';
-  private readonly legacyKeys = ['mf_portfolio_items', 'mf_portfolio_items_v2', 'mf_portfolio_items_v3', 'mf_portfolio_items_v4', 'mf_portfolio_items_v5'];
+  private readonly storageKey = 'mf_portfolio_items_v7';
+  private readonly legacyKeys = ['mf_portfolio_items', 'mf_portfolio_items_v2', 'mf_portfolio_items_v3', 'mf_portfolio_items_v4', 'mf_portfolio_items_v5', 'mf_portfolio_items_v6'];
 
   private readonly initialProjects: PortfolioItem[] = [
     // =========================================================================
@@ -341,7 +341,14 @@ export class PortfolioService {
     try {
       const data = localStorage.getItem(this.storageKey);
       if (data) {
-        return JSON.parse(data);
+        const parsed = JSON.parse(data);
+        if (
+          Array.isArray(parsed) &&
+          parsed.length > 0 &&
+          parsed.every(item => item && typeof item.id === 'string' && typeof item.industry === 'string')
+        ) {
+          return parsed;
+        }
       }
     } catch {
       // Fallback

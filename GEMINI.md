@@ -39,7 +39,7 @@
 The public website combines a continuous single-page home overview with dedicated deep-dive pillar pages:
 
 ### Main Home Sections (Strict Order)
-1. **Home (`#home`)**: Hero section with sliding headline, value proposition, WhatsApp CTA, Call Us CTA (`tel:+919962684482`), Watch Our Work CTA (`#results`), and an authentic atmospheric Behind-The-Scenes (BTS) cinema rig backdrop with enhanced 0.62 visibility, warm gold duotone grading, gentle Ken Burns float, and 9:16 social reel framing overlay.
+1. **Home (`#home`)**: Hero section with sliding headline, value proposition, Watch Our Work CTA (`#results`), and an authentic atmospheric Behind-The-Scenes (BTS) cinema rig backdrop with enhanced 0.62 visibility, warm gold duotone grading, gentle Ken Burns float, and 9:16 social reel framing overlay.
 2. **Services (`#services`)**: Six clickable Service cards in a responsive grid on desktop and horizontal swipe carousel on mobile, each paired with a custom inline SVG icon badge (`iconSvg` on `CreativeCategory`, zero external dependencies):
    - *Digital Marketing & Ads* (`/services/digital-marketing`)
    - *Reels & Brand Videos* (`/services/reels-and-videos`, showcasing all 9 real playable videos)
@@ -47,9 +47,8 @@ The public website combines a continuous single-page home overview with dedicate
    - *SEO & Google Maps* (`/services/seo`)
    - *Social Media Management* (`/services/social-media`)
    - *Web Design & Web Applications* (`/services/web-design-development`)
-3. **Results (`#results`)**: Separated category-wise showcase sections and filter tabs (`All`, `College`, `Model`, `Photoshoot`, `Cafe`, `Lifestyle`) with a shared buffering-aware HTML5 `<video>` modal player (`VideoPlayerComponent`, `9:16` vertical and `16:9` widescreen support, loading spinner, mobile tap-to-play fallback, retry state, and immediate decoder teardown on close).
+3. **Results (`#results`)**: Separated category-wise showcase sections and filter tabs (`All`, `College`, `Model`, `Photoshoot`, `Cafe`, `Lifestyle`) with a shared buffering-aware HTML5 `<video>` modal player (`VideoPlayerComponent`, `9:16` vertical and `16:9` widescreen support, loading spinner, dedicated fullscreen toggle with iOS Safari fallback, mobile tap-to-play fallback, retry state, and immediate decoder teardown on close).
 4. **Why Us (`#why-us`)**: Agency overview titled **Moments Freeze** introducing the on-location 4K production and digital marketing approach, 4 core trust highlights, and client/project counters (`25+ Clients Served`, `50+ Reels & Films Delivered`, `5 Industries Covered`, `100% Original Shoots`) via `StatCounterComponent`.
-5. **Contact (`#contact`)**: Clean single-view 4-field Contact form (`Name`, `Email`, `Phone`, and `Service` dropdown) placed right above the footer and also launched from the header **"Book Now"** modal.
 
 ---
 
@@ -64,25 +63,24 @@ Clicking any service card from `#services` opens its dedicated `/services/:slug`
 ---
 
 ## 6. Mobile Experience & Interactions
-- **Horizontal Swipe Carousel + 2.5s Auto-Slide**: On mobile phones & tablets (< 1024px), the 6 service pillar cards format into a horizontal swipeable carousel (`scroll-snap-type: x mandatory`, `scroll-snap-align: center`) that automatically advances every `2500ms` (pausing on touch/hover, modal open, hidden tab, or `prefers-reduced-motion: reduce`), while preserving the 3-column grid on desktop (>= 1024px).
-- **Peek Preview**: Cards show an 80vw width with peek preview so visitors instinctively swipe left & right.
-- **Controls & Indicators**: Swipe guidance hint ("⟵ Swipe left & right to explore services ⟶"), interactive gold pagination dots, and next/prev buttons.
-- **Results Mobile Category Rows**: On mobile (`< 640px`), category filter tabs scroll horizontally in one row; when `All` is selected, each category renders as a compact left-to-right horizontal swipe row (`84%` peek cards, `scroll-snap-type: x mandatory`) with an always-visible `▶ Play` pill on video thumbnails, while single-category tabs stack cleanly and desktop (`>= 640px` / `>= 1024px`) preserves the 2–3 column grid.
-- **Mobile-Native Polish**: Includes `viewport-fit=cover` + `env(safe-area-inset-*)` padding, `-webkit-tap-highlight-color: transparent`, `touch-action: manipulation` & `user-select: none` on controls, `16px` form inputs (preventing iOS Safari auto-zoom), `@media (hover: hover) and (pointer: fine)` hover gating with `:active` press feedback, `touch-action: pan-y` on carousels, and `overscroll-behavior: contain` on drawers/modals.
-- **Mobile Navigation Drawer**: Opens smoothly with high-contrast `#171717` typography and gold active states (`Services`, `Results`, `Why Us`, `Contact`).
+- **Horizontal Swipe Carousel + 2.5s Auto-Slide**: On mobile phones & tablets (< 1024px), the 6 service pillar cards format into a horizontal swipeable carousel (`scroll-snap-type: x mandatory`, `scroll-snap-align: center`, `touch-action: pan-x pan-y`) that supports both manual finger swiping and automatic 2500ms sliding (pausing on touch and resuming on `touchend` / `touchcancel`), while preserving the 3-column grid on desktop (>= 1024px).
+- **Peek Preview**: Cards show an 84% width with peek preview so visitors naturally swipe left & right.
+- **Indicators**: Clean interactive gold pagination dots below the mobile Services carousel (no cluttering text hint or arrow buttons).
+- **Results Mobile Category Rows**: On mobile (`< 640px`), category filter tabs scroll horizontally in one row; when `All` is selected, each category renders as a compact left-to-right horizontal swipe row (`84%` peek cards, `scroll-snap-type: x mandatory`, `touch-action: pan-x pan-y`) with an always-visible `▶ Play` pill on video thumbnails, while single-category tabs stack cleanly and desktop (`>= 640px` / `>= 1024px`) preserves the 2–3 column grid.
+- **Mobile-Native Polish**: Includes `viewport-fit=cover` + `env(safe-area-inset-*)` padding, `-webkit-tap-highlight-color: transparent`, `touch-action: manipulation` & `user-select: none` on controls, `16px` form inputs (preventing iOS Safari auto-zoom), `@media (hover: hover) and (pointer: fine)` hover gating with `:active` press feedback, `touch-action: pan-x pan-y` on carousels, and `overscroll-behavior: contain` on drawers/modals.
+- **Mobile Navigation Drawer**: Opens smoothly with high-contrast `#171717` typography and gold active states (`Services`, `Results`, `Why Us`) plus a **Contact Us** section (`Instagram`, `WhatsApp`, `Email`).
 
 ---
 
-## 7. Direct Inquiries (`Email`, `WhatsApp`, `Contact Form`, `Phone`)
-- **4-Field Contact Form (`QuickInquiryComponent`)**: A zero-backend, single-view contact form placed inline before `<app-footer>` on every page (`#contact`) and launched as an accessible modal/bottom sheet from the header **"Book Now"** button (`QuickInquiryModalService`). Visitors enter **Name**, **Email**, **Phone**, and choose a **Service** from a `<select>` dropdown (`Digital Marketing & Ads`, `Reels & Brand Videos`, `Commercial Photoshoot`, `SEO & Google Maps`, `Social Media Management`, `Web Design & Web Applications`), and submit silently via Web3Forms (`https://api.web3forms.com/submit`) with a 12s timeout guard, alongside a direct WhatsApp shortcut (`919962684482`).
-- **Direct Channels**: Floating WhatsApp quick-chat button, hero WhatsApp CTA, and footer studio email (`hello@momentsfreeze.com`) and phone (`+91 99626 84482`) links with zero backend or form-submission dependencies.
+## 7. Direct Navigation & Contact Us Channels
+- **Header Contact Us Dropdown & Channels**: Desktop navigation includes a **Contact Us** dropdown (`Instagram`, `WhatsApp`, `Email`) alongside `Services`, `Results`, and `Why Us`; the hero keeps only **Watch Our Work**; and the footer + floating bottom-right WhatsApp button provide direct Instagram (`https://www.instagram.com/momentsfreeze_studio/`), WhatsApp (`https://wa.me/919962684482?...`), and Email (`mailto:smanojkumarselvam@gmail.com`) actions with zero contact forms or backend dependencies.
 
 ---
 
 ## 8. Local Development & Pure Frontend Architecture
 - **Local Dev Mode (Primary Active Setup)**: Frontend runs locally on `http://localhost:4200/` (`ng serve`) serving web-optimized 1080p `+faststart` reels (~3 Mbps, ~132 MB total across 9 demos) and extracted posters directly from `frontend/public/assets/`, with a shared `VideoPlayerComponent` (`preload="auto"`, buffering indicator, and immediate abort/cleanup on modal close) for smooth mobile playback.
 - **Environment Management**: Angular environment file swapping (`src/environments/environment.ts` for localhost vs `environment.prod.ts` for production CDN `mediaBaseUrl` when ready to host later).
-- **SEO Heading Hierarchy (`H1`–`H3`) & Accessibility**: Semantic non-skipping `H1 → H2 → H3 → H4` heading structure across Home (`#home`, `#services`, `#results`, `#why-us`, `#contact`), `/services/:slug`, and `<footer>`; `<app-root>` static semantic fallback (`<header>`, `<nav>`, `<main>`, `<footer>`, `H1`–`H3`, ~900 words, internal links) in `frontend/src/index.html`; skip-to-content link (`.skip-link`); WCAG AA contrast-hardened gold/muted tokens (`#7A5C20`, `#595959`); and GitHub Pages canonical, `robots.txt`, and `sitemap.xml` URLs (`https://manoj-kumar-selvam.github.io/MomentsFreeze/`).
+- **SEO Heading Hierarchy (`H1`–`H3`) & Accessibility**: Semantic non-skipping `H1 → H2 → H3 → H4` heading structure across Home (`#home`, `#services`, `#results`, `#why-us`), `/services/:slug`, and `<footer>`; `<app-root>` static semantic fallback (`<header>`, `<nav>`, `<main>`, `<footer>`, `H1`–`H3`, ~800+ words, internal/WhatsApp links, and alt-tagged images) in `frontend/src/index.html`; skip-to-content link (`.skip-link`); WCAG AA contrast-hardened gold/muted tokens (`#7A5C20`, `#595959`); GitHub Pages canonical, `robots.txt`, and `sitemap.xml` URLs (`https://manoj-kumar-selvam.github.io/MomentsFreeze/`); and static route `index.html` generation in `.github/workflows/deploy.yml` so all `/services/:slug` routes return HTTP 200.
 
 ---
 

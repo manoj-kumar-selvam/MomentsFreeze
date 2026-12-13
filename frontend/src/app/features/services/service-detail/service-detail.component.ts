@@ -90,7 +90,7 @@ export class ServiceDetailComponent implements OnInit {
       const slug = rawSlug === 'short-films' ? 'reels-and-videos' : rawSlug;
 
       // Dedicated sub-services (SEO, Social Media, Web Design & Apps) render full Deliverables + Execution Roadmap
-      const dedicatedServiceSlugs = ['seo', 'social-media', 'web-design-development', 'google-ads-ppc', 'content-marketing', 'email-marketing', 'branding'];
+      const dedicatedServiceSlugs = ['seo', 'social-media', 'web-design-development', 'google-ads-ppc', 'content-marketing', 'branding'];
       if (dedicatedServiceSlugs.includes(slug)) {
         const matchedService = this.serviceData.getServiceBySlug(slug);
         if (matchedService) {

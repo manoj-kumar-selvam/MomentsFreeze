@@ -40,12 +40,6 @@ export const routes: Routes = [
     data: { section: 'results' }
   },
   {
-    path: 'contact',
-    loadComponent: () => import('./shared/components/fragment-redirect/fragment-redirect.component').then(m => m.FragmentRedirectComponent),
-    data: { section: 'contact' },
-    title: 'Contact — Moments Freeze'
-  },
-  {
     path: '**',
     redirectTo: ''
   }

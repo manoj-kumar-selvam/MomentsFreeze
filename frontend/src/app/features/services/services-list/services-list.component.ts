@@ -29,7 +29,7 @@ export class ServicesListComponent implements OnInit {
   ngOnInit(): void {
     this.seo.updateMeta(
       'Our Digital Services — Moments Freeze Agency',
-      'Discover our 6 core capabilities: Local SEO, Social Media Management, Google Ads PPC, 4K Content Production, Email Marketing, and Brand Strategy.'
+      'Discover our 6 core capabilities: Local SEO, Social Media Management, Google Ads PPC, 4K Content Production, Web Design, and Brand Strategy.'
     );
   }
 }

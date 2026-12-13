@@ -5,6 +5,7 @@
 import {
   Component,
   ElementRef,
+  HostListener,
   OnDestroy,
   ViewChild,
   effect,
@@ -24,11 +25,13 @@ export class VideoPlayerComponent implements OnDestroy {
   aspectRatio = input<'9:16' | '16:9'>('16:9');
   title = input<string>('Video preview');
 
+  @ViewChild('shellEl') private shellRef?: ElementRef<HTMLElement>;
   @ViewChild('videoEl') private videoRef?: ElementRef<HTMLVideoElement>;
 
   isBuffering = signal<boolean>(true);
   needsTapToPlay = signal<boolean>(false);
   hasError = signal<boolean>(false);
+  isExpanded = signal<boolean>(false);
 
   constructor() {
     // Reset loading states whenever a new video source is bound.
@@ -91,6 +94,60 @@ export class VideoPlayerComponent implements OnDestroy {
     this.isBuffering.set(true);
     video.load();
     void this.tryPlay();
+  }
+
+  @HostListener('document:fullscreenchange')
+  onFullscreenChange(): void {
+    if (!document.fullscreenElement) {
+      this.isExpanded.set(false);
+    }
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscapeKey(): void {
+    if (this.isExpanded()) {
+      void this.exitExpanded();
+    }
+  }
+
+  /** Expands video to full viewport immediately and requests native fullscreen when supported. */
+  async toggleFullscreen(): Promise<void> {
+    if (this.isExpanded() || document.fullscreenElement) {
+      await this.exitExpanded();
+      return;
+    }
+
+    this.isExpanded.set(true);
+
+    const shell = this.shellRef?.nativeElement as (HTMLElement & {
+      webkitRequestFullscreen?: () => Promise<void>;
+    }) | undefined;
+    const video = this.videoRef?.nativeElement as (HTMLVideoElement & {
+      webkitEnterFullscreen?: () => void;
+    }) | undefined;
+
+    try {
+      if (shell?.requestFullscreen) {
+        await shell.requestFullscreen();
+      } else if (shell?.webkitRequestFullscreen) {
+        await shell.webkitRequestFullscreen();
+      } else if (video?.webkitEnterFullscreen) {
+        video.webkitEnterFullscreen();
+      }
+    } catch {
+      // Full-viewport CSS expansion (.is-expanded) stays active even when native fullscreen is blocked
+    }
+  }
+
+  private async exitExpanded(): Promise<void> {
+    this.isExpanded.set(false);
+    if (document.fullscreenElement) {
+      try {
+        await document.exitFullscreen();
+      } catch {
+        // Ignore if browser already exited fullscreen
+      }
+    }
   }
 
   private async tryPlay(): Promise<void> {

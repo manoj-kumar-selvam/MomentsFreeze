@@ -71,5 +71,6 @@ export interface PhotoshootStyle {
   subtitle: string;
   description: string;
   imageUrl: string;
+  imagePosition?: string;
   deliverables: string[];
 }
