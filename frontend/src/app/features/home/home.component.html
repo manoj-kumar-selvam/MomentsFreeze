@@ -27,29 +27,29 @@
       
       <!-- Left Column: Smooth text sliding in from the left -->
       <div class="hero-content">
-        <div class="hero-badge" appScrollReveal="left" [revealDelay]="100">
+        <div class="hero-badge">
           <span class="badge-gold">
             <span class="pulse-dot" aria-hidden="true"></span>
             Digital Marketing &amp; Video Production
           </span>
         </div>
 
-        <h1 class="hero-title" appScrollReveal="left" [revealDelay]="200">
+        <h1 class="hero-title">
           Freeze Your Golden Moments. <span class="gold-gradient-text gold-shimmer">Grow Your Business</span>.
         </h1>
 
-        <p class="hero-description" appScrollReveal="left" [revealDelay]="300">
+        <p class="hero-description">
           We create crisp 4K short films, social reels, and photoshoots paired with practical digital marketing—helping local businesses get seen, trusted, and visited every day.
         </p>
 
-        <div class="hero-actions" appScrollReveal="left" [revealDelay]="400">
+        <div class="hero-actions">
           <a href="#results" class="btn btn-gold btn-lg" (click)="scrollToSection('results', $event)">
             Watch Our Work
             <span class="btn-arrow" aria-hidden="true">→</span>
           </a>
         </div>
 
-        <div class="hero-trust" appScrollReveal="left" [revealDelay]="500">
+        <div class="hero-trust">
           <span class="trust-label">Real shoots for businesses in</span>
           <div class="trust-tags">
             <span class="tag">Cafes</span>
@@ -101,7 +101,7 @@
             appTilt>
 
             <!-- Card Image Media -->
-            <div class="card-media-wrap">
+            <div class="card-media-wrap" [class.is-portrait-focus]="category.slug === 'photoshoot'">
               <img [src]="category.imageUrl" [alt]="category.title" class="zoom-img" loading="lazy" />
               <div class="card-gradient-overlay" aria-hidden="true"></div>
               <span class="service-icon-badge" aria-hidden="true">

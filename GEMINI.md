@@ -68,12 +68,12 @@ Clicking any service card from `#services` opens its dedicated `/services/:slug`
 - **Indicators**: Clean interactive gold pagination dots below the mobile Services carousel (no cluttering text hint or arrow buttons).
 - **Results Mobile Category Rows**: On mobile (`< 640px`), category filter tabs scroll horizontally in one row; when `All` is selected, each category renders as a compact left-to-right horizontal swipe row (`84%` peek cards, `scroll-snap-type: x mandatory`, `touch-action: pan-x pan-y`) with an always-visible `▶ Play` pill on video thumbnails, while single-category tabs stack cleanly and desktop (`>= 640px` / `>= 1024px`) preserves the 2–3 column grid.
 - **Mobile-Native Polish**: Includes `viewport-fit=cover` + `env(safe-area-inset-*)` padding, `-webkit-tap-highlight-color: transparent`, `touch-action: manipulation` & `user-select: none` on controls, `16px` form inputs (preventing iOS Safari auto-zoom), `@media (hover: hover) and (pointer: fine)` hover gating with `:active` press feedback, `touch-action: pan-x pan-y` on carousels, and `overscroll-behavior: contain` on drawers/modals.
-- **Mobile Navigation Drawer**: Opens smoothly with high-contrast `#171717` typography and gold active states (`Services`, `Results`, `Why Us`) plus a **Contact Us** section (`Instagram`, `WhatsApp`, `Email`).
+- **Mobile Navigation Drawer**: Opens smoothly with high-contrast `#171717` typography and gold active states (`Services`, `Results`, `Why Us`) plus a **Contact Us** section (`Instagram`, `WhatsApp`, `Email`, `Call`).
 
 ---
 
 ## 7. Direct Navigation & Contact Us Channels
-- **Header Contact Us Dropdown & Channels**: Desktop navigation includes a **Contact Us** dropdown (`Instagram`, `WhatsApp`, `Email`) alongside `Services`, `Results`, and `Why Us`; the hero keeps only **Watch Our Work**; and the footer + floating bottom-right WhatsApp button provide direct Instagram (`https://www.instagram.com/momentsfreeze_studio/`), WhatsApp (`https://wa.me/919962684482?...`), and Email (`mailto:smanojkumarselvam@gmail.com`) actions with zero contact forms or backend dependencies.
+- **Header Contact Us Dropdown & Channels**: Desktop navigation includes a **Contact Us** dropdown (`Instagram`, `WhatsApp`, `Email`, `Call`) alongside `Services`, `Results`, and `Why Us`; the hero keeps only **Watch Our Work**; the footer provides direct Instagram, WhatsApp, Email, and Call actions; and the floating bottom-right button provides one-tap direct calling (`tel:+919962684482`) with `phone-icon.png` and zero contact forms or backend dependencies.
 
 ---
 

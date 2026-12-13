@@ -1,18 +1,16 @@
 <!--
-  Purpose: Fixed bottom-right WhatsApp quick-chat button and hover tooltip.
-  Impact if changed: Editing target/rel attributes or ARIA label changes accessibility or external chat behavior on public pages.
+  Purpose: Fixed bottom-right floating Call button and hover tooltip.
+  Impact if changed: Editing tel href or ARIA label changes direct phone-call behavior across public pages.
 -->
-<aside class="whatsapp-floating-wrap" aria-label="WhatsApp Chat">
-  <a 
-    [href]="whatsappUrl" 
-    target="_blank" 
-    rel="noopener noreferrer" 
+<aside class="whatsapp-floating-wrap" aria-label="Direct Call">
+  <a
+    [href]="callUrl"
     class="whatsapp-btn"
-    aria-label="Chat directly with Moments Freeze on WhatsApp">
+    aria-label="Call Moments Freeze at +91 99626 84482">
     <div class="pulse-aura" aria-hidden="true"></div>
     <div class="whatsapp-icon" aria-hidden="true">
-      <img src="assets/photos/icons/whatsapp-icon.png" alt="" width="30" height="30" class="whatsapp-img" />
+      <img src="assets/photos/icons/phone-icon.png" alt="" width="28" height="28" class="whatsapp-img" />
     </div>
-    <span class="chat-tooltip">Chat with us</span>
+    <span class="chat-tooltip">Call us</span>
   </a>
 </aside>

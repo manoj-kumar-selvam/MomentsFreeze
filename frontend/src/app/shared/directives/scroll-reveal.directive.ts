@@ -27,7 +27,7 @@ export class ScrollRevealDirective implements OnInit, OnDestroy {
   @Input() revealDelay = 0;
 
   /** IntersectionObserver threshold (0 to 1) */
-  @Input() revealThreshold = 0.15;
+  @Input() revealThreshold = 0.05;
 
   /** Stagger children sequentially if true or string selector */
   @Input() revealStagger = false;
@@ -57,6 +57,13 @@ export class ScrollRevealDirective implements OnInit, OnDestroy {
       this.renderer.setStyle(host, 'transition-delay', `${this.revealDelay}ms`);
     }
 
+    // Reveal immediately if already in or above the viewport on initialization
+    const rect = host.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      this.triggerReveal(host);
+      return;
+    }
+
     // Initialize Intersection Observer
     this.observer = new IntersectionObserver(
       (entries) => {
@@ -70,7 +77,7 @@ export class ScrollRevealDirective implements OnInit, OnDestroy {
       },
       {
         threshold: this.revealThreshold,
-        rootMargin: '0px 0px -40px 0px'
+        rootMargin: '0px'
       }
     );
 

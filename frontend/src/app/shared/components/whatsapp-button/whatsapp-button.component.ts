@@ -1,6 +1,6 @@
 /**
- * Purpose: Builds the floating WhatsApp chat link using configurable phoneNumber and defaultMessage inputs.
- * Impact if changed: Changing phoneNumber or URL format updates the sitewide WhatsApp chat button in AppComponent.
+ * Purpose: Builds the floating direct Call link using configurable phoneNumber input.
+ * Impact if changed: Changing phoneNumber or URL format updates the sitewide floating Call button in AppComponent.
  */
 import { Component, input } from '@angular/core';
 
@@ -12,10 +12,8 @@ import { Component, input } from '@angular/core';
 })
 export class WhatsAppButtonComponent {
   phoneNumber = input<string>('919962684482');
-  defaultMessage = input<string>('Hi Moments Freeze team, I would like to inquire about your digital marketing and video production services.');
 
-  get whatsappUrl(): string {
-    const encoded = encodeURIComponent(this.defaultMessage());
-    return `https://wa.me/${this.phoneNumber()}?text=${encoded}`;
+  get callUrl(): string {
+    return `tel:+${this.phoneNumber()}`;
   }
 }
