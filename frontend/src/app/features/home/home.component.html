@@ -211,7 +211,12 @@
               @for (item of group.items; track item.id; let idx = $index) {
                 <article
                   class="portfolio-card"
+                  role="button"
+                  tabindex="0"
+                  [attr.aria-label]="(item.videoUrl ? 'Watch video: ' : 'View photo: ') + item.title"
                   (click)="openModal(item, $event)"
+                  (keydown.enter)="openModal(item, $event)"
+                  (keydown.space)="$event.preventDefault(); openModal(item, $event)"
                   appTilt>
                   <div class="portfolio-image-wrap">
                     <img [src]="item.thumbnailUrl" [alt]="item.title" class="portfolio-img zoom-img" loading="lazy">
@@ -322,8 +327,8 @@
 @if (activeModalItem(); as modalItem) {
   <div class="portfolio-modal-backdrop" (click)="closeModal()" aria-hidden="true"></div>
   <div class="portfolio-modal-wrap" (click)="closeModal()">
-  <div class="portfolio-modal-dialog" role="dialog" aria-modal="true" [attr.aria-label]="modalItem.title" (click)="$event.stopPropagation()">
-    <button type="button" class="modal-close-btn" (click)="closeModal()" aria-label="Close modal">&times;</button>
+  <div #modalDialog class="portfolio-modal-dialog" role="dialog" aria-modal="true" tabindex="-1" [attr.aria-label]="modalItem.title" (click)="$event.stopPropagation()">
+    <button #modalCloseBtn type="button" class="modal-close-btn" (click)="closeModal()" aria-label="Close modal">&times;</button>
     <div class="modal-grid">
       <div class="modal-media" [class.portrait-frame]="modalItem.aspectRatio === '9:16'">
         @if (modalItem.videoUrl) {

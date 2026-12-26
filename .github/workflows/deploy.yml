@@ -49,10 +49,14 @@ jobs:
           for route in \
             services/digital-marketing \
             services/reels-and-videos \
+            services/short-films \
             services/photoshoot \
             services/seo \
             services/social-media \
             services/web-design-development \
+            services/google-ads-ppc \
+            services/content-marketing \
+            services/branding \
             about services portfolio; do
             mkdir -p "frontend/dist/frontend/browser/$route"
             sed "s|href=\"${BASE_URL}/\"|href=\"${BASE_URL}/${route}\"|g" \

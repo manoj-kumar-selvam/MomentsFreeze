@@ -184,9 +184,14 @@
             @for (film of shortFilmSamples; track film.title; let idx = $index) {
               <article
                 class="film-demo-card"
+                role="button"
+                tabindex="0"
+                [attr.aria-label]="'Watch reel: ' + film.title"
                 appScrollReveal="up"
                 [revealDelay]="(idx % 3 + 1) * 100"
                 (click)="openVideoModal({ title: film.title, subtitle: film.client + ' • ' + film.category, videoUrl: film.videoUrl, posterUrl: film.thumbnailUrl, aspectRatio: film.aspectRatio, description: film.description })"
+                (keydown.enter)="openVideoModal({ title: film.title, subtitle: film.client + ' • ' + film.category, videoUrl: film.videoUrl, posterUrl: film.thumbnailUrl, aspectRatio: film.aspectRatio, description: film.description })"
+                (keydown.space)="$event.preventDefault(); openVideoModal({ title: film.title, subtitle: film.client + ' • ' + film.category, videoUrl: film.videoUrl, posterUrl: film.thumbnailUrl, aspectRatio: film.aspectRatio, description: film.description })"
                 appTilt>
                 <div class="film-thumb-wrap">
                   <img [src]="film.thumbnailUrl" [alt]="film.title" class="film-thumb-img" loading="lazy" />
@@ -261,8 +266,15 @@
 
       <div class="client-work-grid">
         @for (work of cat.clientWork; track work.projectTitle; let idx = $index) {
-          <div class="work-card" [class.has-video]="!!work.videoUrl" appScrollReveal="up" [revealDelay]="(idx + 1) * 140"
-               (click)="work.videoUrl && openVideoModal({ title: work.projectTitle, subtitle: work.clientName + ' • ' + work.industry, videoUrl: work.videoUrl, posterUrl: work.imageUrl, aspectRatio: work.aspectRatio, description: work.description })" appTilt>
+          <div class="work-card" [class.has-video]="!!work.videoUrl"
+               [attr.role]="work.videoUrl ? 'button' : null"
+               [attr.tabindex]="work.videoUrl ? 0 : null"
+               [attr.aria-label]="work.videoUrl ? 'Watch video: ' + work.projectTitle : null"
+               appScrollReveal="up" [revealDelay]="(idx + 1) * 140"
+               (click)="work.videoUrl && openVideoModal({ title: work.projectTitle, subtitle: work.clientName + ' • ' + work.industry, videoUrl: work.videoUrl, posterUrl: work.imageUrl, aspectRatio: work.aspectRatio, description: work.description })"
+               (keydown.enter)="onWorkKeydown(work, $event)"
+               (keydown.space)="onWorkKeydown(work, $event)"
+               appTilt>
             <div class="work-media">
               <img [src]="work.imageUrl" [alt]="work.projectTitle" class="work-img" />
               @if (work.videoUrl) {
@@ -333,8 +345,8 @@
   @if (activeVideoModal(); as modal) {
     <div class="video-modal-backdrop" (click)="closeVideoModal()" aria-hidden="true"></div>
     <div class="video-modal-wrap" (click)="closeVideoModal()">
-    <div class="video-modal-dialog" role="dialog" aria-modal="true" [attr.aria-label]="modal.title" (click)="$event.stopPropagation()">
-      <button type="button" class="video-modal-close" (click)="closeVideoModal()" aria-label="Close video">&times;</button>
+    <div #videoModalDialog class="video-modal-dialog" role="dialog" aria-modal="true" tabindex="-1" [attr.aria-label]="modal.title" (click)="$event.stopPropagation()">
+      <button #videoModalCloseBtn type="button" class="video-modal-close" (click)="closeVideoModal()" aria-label="Close video">&times;</button>
       <div class="video-modal-player-wrap" [class.portrait-wrap]="modal.aspectRatio === '9:16'">
         <app-video-player
           [src]="getMediaUrl(modal.videoUrl)"

@@ -34,12 +34,17 @@
             </a>
           </li>
         }
-        <li class="nav-social-item">
+        <li
+          class="nav-social-item"
+          (mouseenter)="onSocialMouseEnter()"
+          (mouseleave)="onSocialMouseLeave()"
+          (focusout)="onSocialFocusOut($event)">
           <button
             type="button"
             class="nav-social-trigger"
             [class.open]="socialMenuOpen()"
             (click)="toggleSocialMenu($event)"
+            (keydown.arrowdown)="openSocialMenuAndFocusFirst($event)"
             [attr.aria-expanded]="socialMenuOpen()"
             aria-haspopup="true">
             <span>Contact Us</span>

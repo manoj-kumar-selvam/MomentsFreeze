@@ -194,6 +194,17 @@
       flex-direction: column;
       gap: 0.25rem;
       z-index: 1100;
+      animation: fadeIn 0.18s ease forwards;
+
+      /* Invisible hover bridge spanning the gap between trigger and menu */
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: -0.75rem;
+        height: 0.75rem;
+      }
 
       .social-dropdown-link {
         display: flex;

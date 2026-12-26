@@ -41,6 +41,11 @@ export class HeaderComponent implements OnInit, OnDestroy {
   ];
 
   private routerSub?: Subscription;
+  private socialCloseTimer: ReturnType<typeof setTimeout> | null = null;
+  private supportsHover(): boolean {
+    return isPlatformBrowser(this.platformId) &&
+      window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  }
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
@@ -162,13 +167,55 @@ export class HeaderComponent implements OnInit, OnDestroy {
     }
   }
 
+  onSocialMouseEnter(): void {
+    if (!this.supportsHover()) return;
+    this.clearSocialCloseTimer();
+    this.socialMenuOpen.set(true);
+  }
+
+  onSocialMouseLeave(): void {
+    if (!this.supportsHover()) return;
+    this.clearSocialCloseTimer();
+    // Short grace delay prevents flicker while moving diagonally into the dropdown menu.
+    this.socialCloseTimer = setTimeout(() => {
+      this.socialMenuOpen.set(false);
+    }, 180);
+  }
+
+  onSocialFocusOut(event: FocusEvent): void {
+    const current = event.currentTarget as HTMLElement | null;
+    const next = event.relatedTarget as Node | null;
+    if (current && (!next || !current.contains(next))) {
+      this.closeSocialMenu();
+    }
+  }
+
+  openSocialMenuAndFocusFirst(event: Event): void {
+    event.preventDefault();
+    this.clearSocialCloseTimer();
+    this.socialMenuOpen.set(true);
+    setTimeout(() => {
+      const firstLink = this.hostEl.nativeElement.querySelector('.social-dropdown-link') as HTMLElement | null;
+      firstLink?.focus();
+    }, 0);
+  }
+
   toggleSocialMenu(event: Event): void {
     event.stopPropagation();
+    this.clearSocialCloseTimer();
     this.socialMenuOpen.update(v => !v);
   }
 
   closeSocialMenu(): void {
+    this.clearSocialCloseTimer();
     this.socialMenuOpen.set(false);
+  }
+
+  private clearSocialCloseTimer(): void {
+    if (this.socialCloseTimer) {
+      clearTimeout(this.socialCloseTimer);
+      this.socialCloseTimer = null;
+    }
   }
 
   toggleMobileMenu(): void {
@@ -180,6 +227,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.clearSocialCloseTimer();
     this.routerSub?.unsubscribe();
   }
 }

@@ -918,6 +918,12 @@
   flex-direction: column;
   transition: transform 0.35s var(--ease-fluid), border-color 0.35s ease, box-shadow 0.35s ease;
 
+  &:focus-visible {
+    outline: 2px solid var(--color-gold-dark);
+    outline-offset: 3px;
+    border-color: var(--color-gold-primary);
+  }
+
   &:hover {
     transform: translateY(-6px);
     border-color: var(--color-gold-primary);
@@ -1019,6 +1025,12 @@
 
 .work-card.has-video {
   cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-gold-dark);
+    outline-offset: 3px;
+    border-color: var(--color-gold-primary);
+  }
 
   .work-play-chip {
     position: absolute;

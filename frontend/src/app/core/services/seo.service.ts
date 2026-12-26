@@ -14,10 +14,10 @@ export class SeoService {
   private metaService = inject(Meta);
   private document = inject(DOCUMENT);
 
-  private readonly siteUrl = 'https://momentsfreeze.com';
+  private readonly siteUrl = 'https://manoj-kumar-selvam.github.io/MomentsFreeze';
   private readonly defaultTitle = 'Moments Freeze — Digital Marketing, 4K Reels & Short Films';
   private readonly defaultDescription = 'Moments Freeze helps local brands grow with 4K reels, short films, commercial photoshoots, SEO, and paid social ads. Freeze your golden moments.';
-  private readonly defaultImage = 'https://momentsfreeze.com/assets/photos/posters/college-landscape.jpg';
+  private readonly defaultImage = 'https://manoj-kumar-selvam.github.io/MomentsFreeze/assets/photos/posters/college-landscape.jpg';
 
   /**
    * Updates page title, SEO meta tags, Open Graph/Twitter cards, and canonical URL.

@@ -566,6 +566,12 @@ section[id] {
   box-shadow: var(--shadow-card);
   transition: transform 0.4s var(--ease-fluid), border-color 0.4s ease, box-shadow 0.4s ease;
 
+  &:focus-visible {
+    outline: 2px solid var(--color-gold-dark);
+    outline-offset: 3px;
+    border-color: var(--color-gold-primary);
+  }
+
   &:active {
     transform: scale(0.985);
     transition-duration: 120ms;
@@ -863,7 +869,7 @@ section[id] {
     }
 
     &.active {
-      color: #ffffff;
+      color: #171717;
       background: var(--color-gold-primary);
       border-color: var(--color-gold-primary);
       box-shadow: 0 4px 12px rgba(184, 149, 82, 0.35);
@@ -881,6 +887,12 @@ section[id] {
   display: flex;
   flex-direction: column;
   transition: transform 0.4s var(--ease-fluid), border-color 0.4s ease, box-shadow 0.4s ease;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-gold-dark);
+    outline-offset: 3px;
+    border-color: var(--color-gold-primary);
+  }
 
   &:active {
     transform: scale(0.985);

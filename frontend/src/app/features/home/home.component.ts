@@ -4,7 +4,8 @@
  */
 
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild, computed, inject, signal } from '@angular/core';
+import { Subscription } from 'rxjs';
 import { PortfolioService, resolveMediaUrl } from '../../core/services/portfolio.service';
 
 import { PortfolioItem } from '../../core/models/portfolio.model';
@@ -117,6 +118,11 @@ export class HomeComponent implements OnInit, OnDestroy {
   });
 
   activeModalItem = signal<PortfolioItem | null>(null);
+  @ViewChild('modalDialog') private modalDialogRef?: ElementRef<HTMLElement>;
+  @ViewChild('modalCloseBtn') private modalCloseBtnRef?: ElementRef<HTMLButtonElement>;
+  private lastFocusedElement: HTMLElement | null = null;
+  private previousBodyOverflow = '';
+  private fragmentSub?: Subscription;
 
   getMediaUrl(path?: string): string {
     return resolveMediaUrl(path || '');
@@ -131,7 +137,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     );
 
     // Support smooth scrolling to section when navigating from external page with fragment
-    this.route.fragment.subscribe(fragment => {
+    this.fragmentSub = this.route.fragment.subscribe(fragment => {
       if (fragment) {
         setTimeout(() => {
           const el = document.getElementById(fragment);
@@ -149,10 +155,12 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.stopAutoSlide();
+    this.fragmentSub?.unsubscribe();
     if (this.resumeTimer) {
       clearTimeout(this.resumeTimer);
       this.resumeTimer = null;
     }
+    this.unlockBodyScroll();
   }
 
   // ---------------------------------------------------------------------------
@@ -253,13 +261,83 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.activeCategory.set(cat);
   }
 
+  @HostListener('document:keydown', ['$event'])
+  onDocumentKeydown(event: KeyboardEvent): void {
+    if (!this.activeModalItem()) return;
+
+    if (event.key === 'Escape') {
+      // Let VideoPlayerComponent exit fullscreen/expanded mode first on first Escape.
+      if (document.fullscreenElement || document.querySelector('.mf-video-shell.is-expanded')) {
+        return;
+      }
+      event.preventDefault();
+      this.closeModal();
+      return;
+    }
+
+    if (event.key === 'Tab') {
+      this.trapFocusInModal(event);
+    }
+  }
+
   openModal(item: PortfolioItem, event: Event): void {
     event.stopPropagation();
+    if (typeof document !== 'undefined') {
+      this.lastFocusedElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      this.previousBodyOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+    }
     this.activeModalItem.set(item);
+    setTimeout(() => {
+      this.modalCloseBtnRef?.nativeElement?.focus();
+    }, 0);
   }
 
   closeModal(): void {
+    if (!this.activeModalItem()) return;
     this.activeModalItem.set(null);
+    this.unlockBodyScroll();
+    const toRestore = this.lastFocusedElement;
+    this.lastFocusedElement = null;
+    setTimeout(() => {
+      toRestore?.focus();
+    }, 0);
+  }
+
+  private unlockBodyScroll(): void {
+    if (typeof document !== 'undefined' && document.body.style.overflow === 'hidden') {
+      document.body.style.overflow = this.previousBodyOverflow;
+    }
+  }
+
+  private trapFocusInModal(event: KeyboardEvent): void {
+    const dialog = this.modalDialogRef?.nativeElement;
+    if (!dialog) return;
+    const focusables = Array.from(
+      dialog.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), video[controls], [tabindex]:not([tabindex="-1"])'
+      )
+    ).filter(el => el.offsetParent !== null);
+
+    if (focusables.length === 0) {
+      event.preventDefault();
+      dialog.focus();
+      return;
+    }
+
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    const active = document.activeElement as HTMLElement | null;
+
+    if (event.shiftKey) {
+      if (!active || active === first || !dialog.contains(active)) {
+        event.preventDefault();
+        last.focus();
+      }
+    } else if (!active || active === last || !dialog.contains(active)) {
+      event.preventDefault();
+      first.focus();
+    }
   }
 
   scrollToSection(sectionId: string, event?: Event): void {
