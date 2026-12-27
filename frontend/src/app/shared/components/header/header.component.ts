@@ -2,7 +2,7 @@
  * Purpose: Sticky top navigation bar with live scroll-spy section highlighting, smooth scrolling, and mobile drawer toggle.
  * Impact if changed: Modifying navItems, scroll offsets, or scrollToSection breaks sticky header active states and mobile menu navigation.
  */
-import { Component, ElementRef, HostListener, OnDestroy, OnInit, inject, PLATFORM_ID, signal } from '@angular/core';
+import { Component, ElementRef, HostListener, NgZone, OnDestroy, OnInit, ViewChild, inject, PLATFORM_ID, signal } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
 import { isPlatformBrowser } from '@angular/common';
 import { filter } from 'rxjs/operators';
@@ -28,12 +28,14 @@ export class HeaderComponent implements OnInit, OnDestroy {
   private router = inject(Router);
   private platformId = inject(PLATFORM_ID);
   private hostEl = inject(ElementRef<HTMLElement>);
+  private ngZone = inject(NgZone);
+
+  @ViewChild('scrollProgressBar') private scrollProgressBarRef?: ElementRef<HTMLElement>;
 
   isScrolled = signal<boolean>(false);
   mobileMenuOpen = signal<boolean>(false);
   socialMenuOpen = signal<boolean>(false);
   activeSection = signal<string>('');
-  scrollProgress = signal<number>(0);
 
   navItems = [
     { id: 'services', label: 'Services' },
@@ -54,19 +56,19 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
-      // Initialize active section & scroll progress based on current scroll / route
-      this.updateActiveSectionOnScroll();
+      // Run passive scroll tracking outside NgZone so scrolling triggers zero wasted change detection
+      this.ngZone.runOutsideAngular(() => {
+        window.addEventListener('scroll', this.boundScrollListener, { passive: true });
+      });
+
       this.scheduleScrollUpdate();
 
-      // Use passive scroll listener + rAF throttling so scrolling never triggers layout jank
-      window.addEventListener('scroll', this.boundScrollListener, { passive: true });
-
-      // Listen to navigation events to update active tab accordingly
+      // Re-sync both active section and progress bar after every route navigation
       this.routerSub = this.router.events
         .pipe(filter(event => event instanceof NavigationEnd))
         .subscribe(() => {
           setTimeout(() => {
-            this.updateActiveSectionOnScroll();
+            this.scheduleScrollUpdate();
           }, 100);
         });
     }
@@ -77,11 +79,30 @@ export class HeaderComponent implements OnInit, OnDestroy {
     this.scrollRafId = window.requestAnimationFrame(() => {
       this.scrollRafId = null;
       const scrollY = window.scrollY;
-      this.isScrolled.set(scrollY > 20);
       const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
       const progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
-      this.scrollProgress.set(progress);
-      this.updateActiveSectionOnScroll();
+
+      // Update GPU transform directly outside NgZone (0 CD cycles per scroll tick)
+      const bar = this.scrollProgressBarRef?.nativeElement;
+      if (bar) {
+        bar.style.transform = `scaleX(${progress})`;
+      }
+
+      const scrolled = scrollY > 20;
+      const nextSection = this.resolveActiveSectionOnScroll();
+      const sectionChanged = nextSection !== null && nextSection !== this.activeSection();
+
+      // Only re-enter Angular zone if a UI-bound signal actually changed
+      if (scrolled !== this.isScrolled() || sectionChanged) {
+        this.ngZone.run(() => {
+          if (scrolled !== this.isScrolled()) {
+            this.isScrolled.set(scrolled);
+          }
+          if (sectionChanged && nextSection !== null) {
+            this.activeSection.set(nextSection);
+          }
+        });
+      }
     });
   }
 
@@ -100,26 +121,24 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   /**
    * Calculates the currently visible section as the user scrolls,
-   * dynamically updating activeSection to move the gold underline indicator.
+   * returning the active section id (or null if current route is not tracked).
    */
-  private updateActiveSectionOnScroll(): void {
-    if (!isPlatformBrowser(this.platformId)) return;
+  private resolveActiveSectionOnScroll(): string | null {
+    if (!isPlatformBrowser(this.platformId)) return null;
 
     const currentUrl = this.router.url;
 
     // If viewing a deep service page, mark Services as active; portfolio route marks Results
     if (currentUrl.startsWith('/services')) {
-      this.activeSection.set('services');
-      return;
+      return 'services';
     }
     if (currentUrl.startsWith('/portfolio')) {
-      this.activeSection.set('results');
-      return;
+      return 'results';
     }
 
     // Only perform single-page section tracking when on the root/home page
     if (currentUrl !== '/' && !currentUrl.startsWith('/#')) {
-      return;
+      return null;
     }
 
     const scrollY = window.scrollY;
@@ -127,8 +146,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     // Check if user is scrolled near the bottom of the page
     const isAtBottom = (window.innerHeight + scrollY) >= (document.documentElement.scrollHeight - 70);
     if (isAtBottom) {
-      this.activeSection.set('why-us');
-      return;
+      return 'why-us';
     }
 
     // Offset buffer accounting for sticky header height (80px) plus breathing room
@@ -142,14 +160,13 @@ export class HeaderComponent implements OnInit, OnDestroy {
       if (el) {
         const top = el.offsetTop;
         if (currentPosition >= top) {
-          this.activeSection.set(id);
-          return;
+          return id;
         }
       }
     }
 
     // Clear active nav underline while viewing top Hero banner
-    this.activeSection.set('');
+    return '';
   }
 
   scrollToSection(sectionId: string, event?: Event): void {

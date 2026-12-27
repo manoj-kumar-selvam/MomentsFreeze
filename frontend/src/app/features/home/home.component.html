@@ -7,7 +7,7 @@
      ========================================================================== -->
 <section id="home" class="hero-section">
   <!-- Short Films & Cinema Camera Studio Backdrop -->
-  <div class="hero-bts-backdrop" aria-hidden="true" [style.transform]="'translate3d(0, ' + heroParallaxY() + 'px, 0)'">
+  <div #heroBackdrop class="hero-bts-backdrop" aria-hidden="true">
     <div class="bts-image-wrap">
       <img
         src="assets/photos/hero-short-films.jpg"
@@ -301,7 +301,7 @@
           Many local businesses struggle with agencies that rely on recycled templates and unclear reports. At Moments Freeze, our crew visits your space, films authentic 4K reels and photos that reflect your craft, and pairs them with local SEO and targeted Google &amp; Meta campaigns built to bring real customers to your door.
         </p>
 
-        <div class="about-pillars-grid" appScrollReveal="up" [revealDelay]="140" [revealStagger]="true">
+        <div class="about-pillars-grid" appScrollReveal="up" [revealDelay]="240" [revealStagger]="true">
           @for (pillar of aboutPillars; track pillar.title) {
             <div class="about-pillar-item">
               <span class="pillar-mark" aria-hidden="true">✦</span>

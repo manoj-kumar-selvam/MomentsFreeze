@@ -29,7 +29,6 @@
   bottom: -1px;
   height: 2.5px;
   pointer-events: none;
-  overflow: hidden;
 }
 
 .scroll-progress-bar {
@@ -37,8 +36,8 @@
   height: 100%;
   transform-origin: left center;
   transform: scaleX(0);
-  background: linear-gradient(90deg, #b89552 0%, #e0c37f 55%, #c5a15a 100%);
-  box-shadow: 0 0 10px rgba(197, 161, 90, 0.55);
+  background: linear-gradient(90deg, var(--color-gold-primary) 0%, var(--color-gold-light) 55%, var(--color-gold-primary) 100%);
+  box-shadow: 0 0 10px var(--color-gold-halo-soft);
   will-change: transform;
 }
 

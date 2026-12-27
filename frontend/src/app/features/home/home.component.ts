@@ -4,7 +4,8 @@
  */
 
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild, computed, inject, signal } from '@angular/core';
+import { Component, ElementRef, HostListener, NgZone, OnDestroy, OnInit, PLATFORM_ID, ViewChild, computed, inject, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { Subscription } from 'rxjs';
 import { PortfolioService, resolveMediaUrl } from '../../core/services/portfolio.service';
 
@@ -57,6 +58,10 @@ export class HomeComponent implements OnInit, OnDestroy {
   private serviceData = inject(ServiceDataService);
   private portfolioService = inject(PortfolioService);
   private seo = inject(SeoService);
+  private ngZone = inject(NgZone);
+  private platformId = inject(PLATFORM_ID);
+
+  @ViewChild('heroBackdrop') private heroBackdropRef?: ElementRef<HTMLElement>;
 
   // Core Creative Pillars & Services Data
   categories = this.serviceData.getCategories();
@@ -81,16 +86,16 @@ export class HomeComponent implements OnInit, OnDestroy {
     }
   ];
 
-  // Live Hero BTS scroll parallax offset (subtle GPU translate3d glide)
-  heroParallaxY = signal<number>(0);
+  // Live Hero BTS scroll parallax (direct GPU translate3d outside NgZone)
   private parallaxRafId: number | null = null;
   private boundParallaxScroll = (): void => {
     if (this.parallaxRafId !== null) return;
     this.parallaxRafId = window.requestAnimationFrame(() => {
       this.parallaxRafId = null;
       const y = window.scrollY;
-      if (y < window.innerHeight + 160) {
-        this.heroParallaxY.set(Math.round(y * 0.14));
+      const el = this.heroBackdropRef?.nativeElement;
+      if (el && y < window.innerHeight + 160) {
+        el.style.transform = `translate3d(0, ${Math.round(y * 0.14)}px, 0)`;
       }
     });
   };
@@ -162,9 +167,11 @@ export class HomeComponent implements OnInit, OnDestroy {
       }
     });
     // Start 2.5-second auto-slide for the mobile Services carousel (respects reduced motion)
-    if (typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (isPlatformBrowser(this.platformId) && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       this.startAutoSlide();
-      window.addEventListener('scroll', this.boundParallaxScroll, { passive: true });
+      this.ngZone.runOutsideAngular(() => {
+        window.addEventListener('scroll', this.boundParallaxScroll, { passive: true });
+      });
       this.boundParallaxScroll();
     }
   }
@@ -172,7 +179,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.stopAutoSlide();
     this.fragmentSub?.unsubscribe();
-    if (typeof window !== 'undefined') {
+    if (isPlatformBrowser(this.platformId)) {
       window.removeEventListener('scroll', this.boundParallaxScroll);
       if (this.parallaxRafId !== null) {
         window.cancelAnimationFrame(this.parallaxRafId);

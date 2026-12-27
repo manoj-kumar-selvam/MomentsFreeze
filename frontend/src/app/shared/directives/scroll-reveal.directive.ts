@@ -32,13 +32,14 @@ export class ScrollRevealDirective implements OnInit, OnDestroy {
   /** Stagger children sequentially if true (parent-driven so horizontal carousels never stick hidden) */
   @Input() revealStagger = false;
 
-  /** Optional champagne gold arrival glow on cards */
-  @Input() revealGlow = false;
-
   private observer?: IntersectionObserver;
   private hasRevealed = false;
   private isCurrentlyIntersecting = false;
+  private pendingRafIds: number[] = [];
+  private delayClearTimers: ReturnType<typeof setTimeout>[] = [];
 
+  private static readonly STAGGER_STEP_MS = 85;
+  private static readonly ENTRANCE_DURATION_MS = 900;
   private static readonly CARD_SELECTOR =
     '.stagger-item, .card-glass, .pillar-card, .service-card, .gallery-card, .testimonial-card, .catalogue-card, .portfolio-card, .about-pillar-item, .stat-card, .sub-service-card, .cinema-step-card, .film-demo-card, .photo-package-card, .work-card, .deliverable-card';
 
@@ -61,13 +62,17 @@ export class ScrollRevealDirective implements OnInit, OnDestroy {
     const type = this.animationType || 'up';
     this.renderer.addClass(host, `reveal-${type}`);
 
-    // Automatically apply subtle gold glow on known card elements or when revealGlow is set
-    if (this.revealGlow || host.matches(ScrollRevealDirective.CARD_SELECTOR)) {
+    // Automatically apply subtle gold glow on known card elements
+    if (host.matches(ScrollRevealDirective.CARD_SELECTOR)) {
       this.renderer.addClass(host, 'reveal-card-glow');
     }
 
     if (this.revealStagger) {
       this.renderer.addClass(host, 'reveal-stagger-parent');
+      // Stamp a single generic seam class so styles.scss never has to duplicate feature card selectors
+      host.querySelectorAll<HTMLElement>(ScrollRevealDirective.CARD_SELECTOR).forEach((child) => {
+        child.classList.add('mf-reveal-item');
+      });
     }
 
     if (this.revealDelay > 0) {
@@ -79,7 +84,8 @@ export class ScrollRevealDirective implements OnInit, OnDestroy {
     // so below-the-fold peeking cards (like Services) genuinely glide & glow when scrolled to.
     const rect = host.getBoundingClientRect();
     if (rect.top < window.innerHeight * 0.78 && rect.bottom > 0) {
-      this.triggerReveal(host, false);
+      this.isCurrentlyIntersecting = true;
+      this.triggerReveal(host);
     }
 
     // Keep observing so scrolling back past cards replays their champagne gold glow wave
@@ -90,7 +96,7 @@ export class ScrollRevealDirective implements OnInit, OnDestroy {
           if (entry.isIntersecting && !this.isCurrentlyIntersecting) {
             this.isCurrentlyIntersecting = true;
             if (!this.hasRevealed) {
-              this.triggerReveal(host, false);
+              this.triggerReveal(host);
             } else {
               this.replayGlow(host);
             }
@@ -109,50 +115,63 @@ export class ScrollRevealDirective implements OnInit, OnDestroy {
     this.observer.observe(host);
   }
 
-  private triggerReveal(host: HTMLElement, isReplay: boolean): void {
+  private triggerReveal(host: HTMLElement): void {
     this.hasRevealed = true;
     this.renderer.addClass(host, 'is-revealed');
 
+    // Clear host transitionDelay after entrance so hover transitions stay snappy
+    if (this.revealDelay > 0) {
+      this.scheduleDelayClear(host, this.revealDelay + ScrollRevealDirective.ENTRANCE_DURATION_MS);
+    }
+
     if (this.revealStagger) {
-      const children = host.querySelectorAll<HTMLElement>(ScrollRevealDirective.CARD_SELECTOR);
+      const children = host.querySelectorAll<HTMLElement>('.mf-reveal-item');
       children.forEach((child, index) => {
-        const staggerDelay = Math.min(index, 6) * 90;
+        const staggerDelay = Math.min(index, 6) * ScrollRevealDirective.STAGGER_STEP_MS;
         child.style.transitionDelay = `${staggerDelay}ms`;
-        child.style.animationDelay = `${staggerDelay + 80}ms`;
-        if (!isReplay) {
-          child.classList.add('is-revealed');
-        }
-        child.classList.add('glow-pulse');
+        child.style.animationDelay = `${staggerDelay + ScrollRevealDirective.STAGGER_STEP_MS}ms`;
+        child.classList.add('is-revealed', 'glow-pulse');
+        this.scheduleDelayClear(child, staggerDelay + ScrollRevealDirective.ENTRANCE_DURATION_MS);
       });
     } else if (host.classList.contains('reveal-card-glow')) {
       this.renderer.addClass(host, 'glow-pulse');
     }
   }
 
+  private scheduleDelayClear(el: HTMLElement, delayMs: number): void {
+    const timer = setTimeout(() => {
+      el.style.transitionDelay = '';
+    }, delayMs);
+    this.delayClearTimers.push(timer);
+  }
+
   private replayGlow(host: HTMLElement): void {
     const targets: HTMLElement[] = this.revealStagger
-      ? Array.from(host.querySelectorAll<HTMLElement>(ScrollRevealDirective.CARD_SELECTOR))
+      ? Array.from(host.querySelectorAll<HTMLElement>('.mf-reveal-item'))
       : host.classList.contains('reveal-card-glow')
         ? [host]
         : [];
 
     if (targets.length === 0) return;
 
+    this.cancelPendingRafs();
     targets.forEach((el, index) => {
       el.classList.remove('glow-pulse');
-      // Force single frame reset before re-adding glow animation cleanly
-      window.requestAnimationFrame(() => {
-        window.requestAnimationFrame(() => {
-          el.style.animationDelay = `${Math.min(index, 6) * 85}ms`;
+      const outerId = window.requestAnimationFrame(() => {
+        const innerId = window.requestAnimationFrame(() => {
+          el.style.animationDelay = `${Math.min(index, 6) * ScrollRevealDirective.STAGGER_STEP_MS}ms`;
           el.classList.add('glow-pulse');
         });
+        this.pendingRafIds.push(innerId);
       });
+      this.pendingRafIds.push(outerId);
     });
   }
 
   private clearGlowReplay(host: HTMLElement): void {
+    this.cancelPendingRafs();
     if (this.revealStagger) {
-      host.querySelectorAll<HTMLElement>(ScrollRevealDirective.CARD_SELECTOR).forEach((el) => {
+      host.querySelectorAll<HTMLElement>('.mf-reveal-item').forEach((el) => {
         el.classList.remove('glow-pulse');
       });
     } else {
@@ -160,7 +179,19 @@ export class ScrollRevealDirective implements OnInit, OnDestroy {
     }
   }
 
+  private cancelPendingRafs(): void {
+    for (const id of this.pendingRafIds) {
+      window.cancelAnimationFrame(id);
+    }
+    this.pendingRafIds = [];
+  }
+
   ngOnDestroy(): void {
     this.observer?.disconnect();
+    this.cancelPendingRafs();
+    for (const timer of this.delayClearTimers) {
+      clearTimeout(timer);
+    }
+    this.delayClearTimers = [];
   }
 }
