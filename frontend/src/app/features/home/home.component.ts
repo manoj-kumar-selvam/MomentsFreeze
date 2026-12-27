@@ -81,6 +81,20 @@ export class HomeComponent implements OnInit, OnDestroy {
     }
   ];
 
+  // Live Hero BTS scroll parallax offset (subtle GPU translate3d glide)
+  heroParallaxY = signal<number>(0);
+  private parallaxRafId: number | null = null;
+  private boundParallaxScroll = (): void => {
+    if (this.parallaxRafId !== null) return;
+    this.parallaxRafId = window.requestAnimationFrame(() => {
+      this.parallaxRafId = null;
+      const y = window.scrollY;
+      if (y < window.innerHeight + 160) {
+        this.heroParallaxY.set(Math.round(y * 0.14));
+      }
+    });
+  };
+
   // Mobile Carousel State & 2.5s Auto-Slide Timer
   activeSlideIndex = signal<number>(0);
   private readonly autoSlideIntervalMs = 2500;
@@ -150,12 +164,21 @@ export class HomeComponent implements OnInit, OnDestroy {
     // Start 2.5-second auto-slide for the mobile Services carousel (respects reduced motion)
     if (typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       this.startAutoSlide();
+      window.addEventListener('scroll', this.boundParallaxScroll, { passive: true });
+      this.boundParallaxScroll();
     }
   }
 
   ngOnDestroy(): void {
     this.stopAutoSlide();
     this.fragmentSub?.unsubscribe();
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('scroll', this.boundParallaxScroll);
+      if (this.parallaxRafId !== null) {
+        window.cancelAnimationFrame(this.parallaxRafId);
+        this.parallaxRafId = null;
+      }
+    }
     if (this.resumeTimer) {
       clearTimeout(this.resumeTimer);
       this.resumeTimer = null;
@@ -266,8 +289,8 @@ export class HomeComponent implements OnInit, OnDestroy {
     if (!this.activeModalItem()) return;
 
     if (event.key === 'Escape') {
-      // Let VideoPlayerComponent exit fullscreen/expanded mode first on first Escape.
-      if (document.fullscreenElement || document.querySelector('.mf-video-shell.is-expanded')) {
+      // Let native video fullscreen exit first on the first Escape press.
+      if (document.fullscreenElement) {
         return;
       }
       event.preventDefault();

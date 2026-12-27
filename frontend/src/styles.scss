@@ -90,7 +90,6 @@ body {
   letter-spacing: -0.01em;
   background-color: var(--color-bg-primary);
   color: var(--color-text-primary);
-  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -322,7 +321,6 @@ button {
   box-shadow: var(--shadow-card);
   transition: transform 0.45s var(--ease-fluid), border-color 0.45s var(--ease-fluid), box-shadow 0.45s var(--ease-fluid);
   transform-style: preserve-3d;
-  will-change: transform, box-shadow;
 
   &:hover {
     border-color: var(--color-border-gold);
@@ -350,7 +348,6 @@ button {
   white-space: nowrap;
   position: relative;
   overflow: hidden;
-  will-change: transform, box-shadow;
   touch-action: manipulation;
   user-select: none;
   -webkit-user-select: none;
@@ -442,33 +439,79 @@ button {
 }
 
 /* ==========================================================================
-   Scroll Reveal System (Native 60 FPS)
+   Scroll Reveal System (Silky Flow + Champagne Gold Card Glow)
    ========================================================================== */
 
 .reveal-init {
   opacity: 0;
   will-change: opacity, transform;
-  transition: opacity 0.85s var(--ease-fluid), transform 0.85s var(--ease-fluid);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.5s ease,
+    box-shadow 0.5s ease;
 }
 
-.reveal-up { transform: translateY(36px); }
-.reveal-left { transform: translateX(-44px); }
-.reveal-right { transform: translateX(44px); }
-.reveal-scale { transform: scale(0.93); }
+.reveal-up { transform: translate3d(0, 42px, 0) scale(0.975); }
+.reveal-left { transform: translate3d(-44px, 0, 0); }
+.reveal-right { transform: translate3d(44px, 0, 0); }
+.reveal-scale { transform: scale(0.94); }
 .reveal-fade { transform: none; }
 
 .is-revealed {
   opacity: 1 !important;
-  transform: translate(0, 0) scale(1) !important;
+  transform: translate3d(0, 0, 0) scale(1) !important;
+  will-change: auto;
+}
+
+/* Luminous champagne gold glow wave on cards (replays smoothly on scroll re-entry without blocking :hover) */
+.reveal-card-glow.glow-pulse {
+  animation: cardRevealGlow 1.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Parent-driven staggered wave reveal (safe for horizontal mobile carousels) */
+.reveal-stagger-parent {
+  .catalogue-card,
+  .portfolio-card,
+  .about-pillar-item,
+  .stat-card,
+  .stagger-item {
+    opacity: 0;
+    transform: translate3d(0, 38px, 0) scale(0.975);
+    transition:
+      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.4s ease,
+      box-shadow 0.4s ease;
+  }
+
+  &.is-revealed {
+    .catalogue-card,
+    .portfolio-card,
+    .about-pillar-item,
+    .stat-card,
+    .stagger-item {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .catalogue-card.glow-pulse,
+    .portfolio-card.glow-pulse,
+    .about-pillar-item.glow-pulse,
+    .stat-card.glow-pulse,
+    .stagger-item.glow-pulse {
+      animation: cardRevealGlow 1.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
 }
 
 /* Stagger utilities */
-.stagger-1 { transition-delay: 80ms !important; }
-.stagger-2 { transition-delay: 160ms !important; }
-.stagger-3 { transition-delay: 240ms !important; }
-.stagger-4 { transition-delay: 320ms !important; }
-.stagger-5 { transition-delay: 400ms !important; }
-.stagger-6 { transition-delay: 480ms !important; }
+.stagger-1 { transition-delay: 70ms !important; animation-delay: 70ms !important; }
+.stagger-2 { transition-delay: 140ms !important; animation-delay: 140ms !important; }
+.stagger-3 { transition-delay: 210ms !important; animation-delay: 210ms !important; }
+.stagger-4 { transition-delay: 280ms !important; animation-delay: 280ms !important; }
+.stagger-5 { transition-delay: 350ms !important; animation-delay: 350ms !important; }
+.stagger-6 { transition-delay: 420ms !important; animation-delay: 420ms !important; }
 
 /* Grid Layouts */
 .grid-2 {
@@ -553,6 +596,25 @@ button {
   50% { box-shadow: 0 0 32px rgba(184, 149, 82, 0.35); }
 }
 
+@keyframes cardRevealGlow {
+  0% {
+    box-shadow: var(--shadow-card), 0 0 0 0 rgba(197, 161, 90, 0);
+    border-color: var(--color-border);
+  }
+  32% {
+    box-shadow: 0 20px 44px -6px rgba(197, 161, 90, 0.44), 0 0 22px rgba(197, 161, 90, 0.24), 0 0 0 1.5px rgba(197, 161, 90, 0.72);
+    border-color: #C5A15A;
+  }
+  65% {
+    box-shadow: 0 14px 32px -6px rgba(197, 161, 90, 0.22), 0 0 10px rgba(197, 161, 90, 0.12), 0 0 0 1px rgba(197, 161, 90, 0.34);
+    border-color: rgba(197, 161, 90, 0.5);
+  }
+  100% {
+    box-shadow: var(--shadow-card);
+    border-color: var(--color-border);
+  }
+}
+
 /* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -562,9 +624,15 @@ button {
     scroll-behavior: auto !important;
   }
 
-  .reveal-init {
+  .reveal-init,
+  .reveal-stagger-parent .catalogue-card,
+  .reveal-stagger-parent .portfolio-card,
+  .reveal-stagger-parent .about-pillar-item,
+  .reveal-stagger-parent .stat-card,
+  .reveal-stagger-parent .stagger-item {
     opacity: 1 !important;
     transform: none !important;
+    animation: none !important;
   }
 
   .gold-shimmer {

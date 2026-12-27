@@ -27,12 +27,20 @@ export class ScrollRevealDirective implements OnInit, OnDestroy {
   @Input() revealDelay = 0;
 
   /** IntersectionObserver threshold (0 to 1) */
-  @Input() revealThreshold = 0.05;
+  @Input() revealThreshold = 0.04;
 
-  /** Stagger children sequentially if true or string selector */
+  /** Stagger children sequentially if true (parent-driven so horizontal carousels never stick hidden) */
   @Input() revealStagger = false;
 
+  /** Optional champagne gold arrival glow on cards */
+  @Input() revealGlow = false;
+
   private observer?: IntersectionObserver;
+  private hasRevealed = false;
+  private isCurrentlyIntersecting = false;
+
+  private static readonly CARD_SELECTOR =
+    '.stagger-item, .card-glass, .pillar-card, .service-card, .gallery-card, .testimonial-card, .catalogue-card, .portfolio-card, .about-pillar-item, .stat-card, .sub-service-card, .cinema-step-card, .film-demo-card, .photo-package-card, .work-card, .deliverable-card';
 
   ngOnInit(): void {
     if (!isPlatformBrowser(this.platformId)) {
@@ -53,48 +61,102 @@ export class ScrollRevealDirective implements OnInit, OnDestroy {
     const type = this.animationType || 'up';
     this.renderer.addClass(host, `reveal-${type}`);
 
+    // Automatically apply subtle gold glow on known card elements or when revealGlow is set
+    if (this.revealGlow || host.matches(ScrollRevealDirective.CARD_SELECTOR)) {
+      this.renderer.addClass(host, 'reveal-card-glow');
+    }
+
+    if (this.revealStagger) {
+      this.renderer.addClass(host, 'reveal-stagger-parent');
+    }
+
     if (this.revealDelay > 0) {
       this.renderer.setStyle(host, 'transition-delay', `${this.revealDelay}ms`);
+      this.renderer.setStyle(host, 'animation-delay', `${this.revealDelay}ms`);
     }
 
-    // Reveal immediately if already in or above the viewport on initialization
+    // Auto-reveal only elements clearly inside the upper 78% of the viewport on initial load
+    // so below-the-fold peeking cards (like Services) genuinely glide & glow when scrolled to.
     const rect = host.getBoundingClientRect();
-    if (rect.top < window.innerHeight && rect.bottom > 0) {
-      this.triggerReveal(host);
-      return;
+    if (rect.top < window.innerHeight * 0.78 && rect.bottom > 0) {
+      this.triggerReveal(host, false);
     }
 
-    // Initialize Intersection Observer
+    // Keep observing so scrolling back past cards replays their champagne gold glow wave
+    // without ever re-hiding their text.
     this.observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            this.triggerReveal(host);
-            // Once revealed, unobserve to maintain high performance
-            this.observer?.unobserve(host);
+          if (entry.isIntersecting && !this.isCurrentlyIntersecting) {
+            this.isCurrentlyIntersecting = true;
+            if (!this.hasRevealed) {
+              this.triggerReveal(host, false);
+            } else {
+              this.replayGlow(host);
+            }
+          } else if (!entry.isIntersecting && this.isCurrentlyIntersecting) {
+            this.isCurrentlyIntersecting = false;
+            this.clearGlowReplay(host);
           }
         });
       },
       {
         threshold: this.revealThreshold,
-        rootMargin: '0px'
+        rootMargin: '0px 0px -36px 0px'
       }
     );
 
     this.observer.observe(host);
   }
 
-  private triggerReveal(host: HTMLElement): void {
+  private triggerReveal(host: HTMLElement, isReplay: boolean): void {
+    this.hasRevealed = true;
     this.renderer.addClass(host, 'is-revealed');
 
-    // Handle staggered children if requested
     if (this.revealStagger) {
-      const children = host.querySelectorAll<HTMLElement>('.stagger-item, .card-glass, .pillar-card, .service-card, .gallery-card, .testimonial-card');
+      const children = host.querySelectorAll<HTMLElement>(ScrollRevealDirective.CARD_SELECTOR);
       children.forEach((child, index) => {
-        const staggerDelay = (index + 1) * 100;
+        const staggerDelay = Math.min(index, 6) * 90;
         child.style.transitionDelay = `${staggerDelay}ms`;
-        child.classList.add('is-revealed');
+        child.style.animationDelay = `${staggerDelay + 80}ms`;
+        if (!isReplay) {
+          child.classList.add('is-revealed');
+        }
+        child.classList.add('glow-pulse');
       });
+    } else if (host.classList.contains('reveal-card-glow')) {
+      this.renderer.addClass(host, 'glow-pulse');
+    }
+  }
+
+  private replayGlow(host: HTMLElement): void {
+    const targets: HTMLElement[] = this.revealStagger
+      ? Array.from(host.querySelectorAll<HTMLElement>(ScrollRevealDirective.CARD_SELECTOR))
+      : host.classList.contains('reveal-card-glow')
+        ? [host]
+        : [];
+
+    if (targets.length === 0) return;
+
+    targets.forEach((el, index) => {
+      el.classList.remove('glow-pulse');
+      // Force single frame reset before re-adding glow animation cleanly
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          el.style.animationDelay = `${Math.min(index, 6) * 85}ms`;
+          el.classList.add('glow-pulse');
+        });
+      });
+    });
+  }
+
+  private clearGlowReplay(host: HTMLElement): void {
+    if (this.revealStagger) {
+      host.querySelectorAll<HTMLElement>(ScrollRevealDirective.CARD_SELECTOR).forEach((el) => {
+        el.classList.remove('glow-pulse');
+      });
+    } else {
+      host.classList.remove('glow-pulse');
     }
   }
 

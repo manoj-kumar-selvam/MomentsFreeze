@@ -33,6 +33,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   mobileMenuOpen = signal<boolean>(false);
   socialMenuOpen = signal<boolean>(false);
   activeSection = signal<string>('');
+  scrollProgress = signal<number>(0);
 
   navItems = [
     { id: 'services', label: 'Services' },
@@ -42,6 +43,10 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   private routerSub?: Subscription;
   private socialCloseTimer: ReturnType<typeof setTimeout> | null = null;
+  private scrollRafId: number | null = null;
+  private boundScrollListener = (): void => {
+    this.scheduleScrollUpdate();
+  };
   private supportsHover(): boolean {
     return isPlatformBrowser(this.platformId) &&
       window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -49,8 +54,12 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
-      // Initialize active section based on current scroll / route
+      // Initialize active section & scroll progress based on current scroll / route
       this.updateActiveSectionOnScroll();
+      this.scheduleScrollUpdate();
+
+      // Use passive scroll listener + rAF throttling so scrolling never triggers layout jank
+      window.addEventListener('scroll', this.boundScrollListener, { passive: true });
 
       // Listen to navigation events to update active tab accordingly
       this.routerSub = this.router.events
@@ -63,12 +72,17 @@ export class HeaderComponent implements OnInit, OnDestroy {
     }
   }
 
-  @HostListener('window:scroll')
-  onWindowScroll(): void {
-    if (isPlatformBrowser(this.platformId)) {
-      this.isScrolled.set(window.scrollY > 20);
+  private scheduleScrollUpdate(): void {
+    if (this.scrollRafId !== null) return;
+    this.scrollRafId = window.requestAnimationFrame(() => {
+      this.scrollRafId = null;
+      const scrollY = window.scrollY;
+      this.isScrolled.set(scrollY > 20);
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
+      this.scrollProgress.set(progress);
       this.updateActiveSectionOnScroll();
-    }
+    });
   }
 
   @HostListener('document:click', ['$event'])
@@ -228,6 +242,13 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.clearSocialCloseTimer();
+    if (isPlatformBrowser(this.platformId)) {
+      window.removeEventListener('scroll', this.boundScrollListener);
+      if (this.scrollRafId !== null) {
+        window.cancelAnimationFrame(this.scrollRafId);
+        this.scrollRafId = null;
+      }
+    }
     this.routerSub?.unsubscribe();
   }
 }

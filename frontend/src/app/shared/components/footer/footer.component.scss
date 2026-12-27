@@ -119,13 +119,36 @@
   gap: 0.75rem;
 
   a {
+    position: relative;
+    display: inline-block;
     font-size: 0.9rem;
     color: var(--color-text-secondary);
-    transition: var(--transition-fast);
+    padding-bottom: 2px;
+    border-bottom: 1px solid rgba(197, 161, 90, 0.32);
+    transition: color var(--transition-fast), border-color var(--transition-fast);
 
-    &:hover {
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--color-gold-primary);
+      border-radius: var(--radius-full);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.28s var(--ease-fluid);
+    }
+
+    &:hover,
+    &:focus-visible {
       color: var(--color-gold-dark);
-      padding-left: 4px;
+      border-color: transparent;
+
+      &::after {
+        transform: scaleX(1);
+      }
     }
   }
 }

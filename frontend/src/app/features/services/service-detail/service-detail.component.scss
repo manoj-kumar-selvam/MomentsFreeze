@@ -1094,22 +1094,25 @@
   }
 
   .video-modal-player-wrap {
+    --mf-video-max-height: 64vh;
     background: #0f0f0f;
     display: flex;
     justify-content: center;
     align-items: center;
     width: 100%;
-    max-height: 70vh;
+    max-height: 64vh;
+    overflow: hidden;
+    flex-shrink: 0;
 
     &.portrait-wrap .video-modal-element {
-      max-height: 68vh;
+      max-height: 64vh;
       width: auto;
       aspect-ratio: 9 / 16;
     }
 
     .video-modal-element {
       width: 100%;
-      max-height: 68vh;
+      max-height: 64vh;
       object-fit: contain;
       display: block;
     }

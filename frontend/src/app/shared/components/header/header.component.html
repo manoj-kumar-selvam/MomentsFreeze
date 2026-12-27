@@ -130,6 +130,10 @@
       </button>
     </div>
   </div>
+  <!-- Live champagne-gold scroll progress bar -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" [style.transform]="'scaleX(' + scrollProgress() + ')'"></div>
+  </div>
 </header>
 
 <!-- Drawer lives OUTSIDE <header>: the header uses backdrop-filter, which makes it the

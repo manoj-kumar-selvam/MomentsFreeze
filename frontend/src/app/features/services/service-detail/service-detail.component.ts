@@ -69,7 +69,7 @@ export class ServiceDetailComponent implements OnInit, OnDestroy {
     if (!this.activeVideoModal()) return;
 
     if (event.key === 'Escape') {
-      if (document.fullscreenElement || document.querySelector('.mf-video-shell.is-expanded')) {
+      if (document.fullscreenElement) {
         return;
       }
       event.preventDefault();

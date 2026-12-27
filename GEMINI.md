@@ -47,7 +47,7 @@ The public website combines a continuous single-page home overview with dedicate
    - *SEO & Google Maps* (`/services/seo`)
    - *Social Media Management* (`/services/social-media`)
    - *Web Design & Web Applications* (`/services/web-design-development`)
-3. **Results (`#results`)**: Separated category-wise showcase sections and filter tabs (`All`, `College`, `Model`, `Photoshoot`, `Cafe`, `Lifestyle`) with a shared buffering-aware HTML5 `<video>` modal player (`VideoPlayerComponent`, `9:16` vertical and `16:9` widescreen support, loading spinner, dedicated fullscreen toggle with iOS Safari fallback, mobile tap-to-play fallback, retry state, and immediate decoder teardown on close).
+3. **Results (`#results`)**: Separated category-wise showcase sections and filter tabs (`All`, `College`, `Model`, `Photoshoot`, `Cafe`, `Lifestyle`) with a shared buffering-aware HTML5 `<video>` modal player (`VideoPlayerComponent`, `9:16` vertical and `16:9` widescreen support, loading spinner, native browser fullscreen control without redundant overlay button, `--mf-video-max-height` framing safeguard, mobile tap-to-play fallback, retry state, and immediate decoder teardown on close).
 4. **Why Us (`#why-us`)**: Agency overview titled **Moments Freeze** introducing the on-location 4K production and digital marketing approach, 4 core trust highlights, and client/project counters (`25+ Clients Served`, `50+ Reels & Films Delivered`, `5 Industries Covered`, `100% Original Shoots`) via `StatCounterComponent`.
 
 ---
@@ -87,11 +87,13 @@ Clicking any service card from `#services` opens its dedicated `/services/:slug`
 ## 9. Premium Fluid Animations
 - **Page Loading**: Elegant initial monogram splash screen with curtain-up transition.
 - **Hero Entrance**: Left-sliding headline and copy paired with right-sliding camera viewfinder.
-- **Scroll-Spy & Navigation Sync**: Real-time viewport position tracking on `window:scroll` and route transitions, dynamically animating the warm gold active underline indicator across Services, Why Us, and Results.
-- **Scroll Reveals**: Native `ScrollRevealDirective` using `IntersectionObserver` with staggered reveals (`up`, `left`, `right`, `scale`, `fade`).
+- **Scroll-Spy & Navigation Sync**: Real-time viewport position tracking using a passive `scroll` listener throttled via `requestAnimationFrame` and route transitions, dynamically animating the warm gold active underline indicator across Services, Why Us, and Results alongside a live GPU `scaleX` champagne-gold scroll-progress bar along the bottom edge of the sticky header.
+- **Scroll Reveals, Parallax & Replaying Gold Card Glow**: Native `ScrollRevealDirective` using `IntersectionObserver` with smooth flowing staggered wave reveals (`up`, `left`, `right`, `scale`, `fade`), parent-driven carousel reveals so off-screen horizontal swipe cards never stay hidden, upper-78% initial-load guard so below-the-fold sections animate when scrolled to, replaying champagne gold arrival glow (`cardRevealGlow` / `.glow-pulse`) across service, portfolio, trust, and stat cards, and subtle `requestAnimationFrame` hero backdrop scroll parallax.
+- **Reload Flash Safeguard**: Tiny inline `mf-js` class script in `frontend/src/index.html` hides the raw `<app-root>` SEO fallback HTML on JS-enabled browsers during boot (keeping full semantic markup intact for non-JS crawlers).
+- **Footer Link Clarity**: Subtle resting champagne underline with a smooth animated gold underline on hover/focus (zero horizontal text shift).
 - **Card Hover & Tilt**: Native `TiltDirective` for hardware-accelerated 3D perspective mouse tilt with mobile touch guard.
 - **Button Sheen**: Satin gold buttons with animated light sweeps on hover.
-- **Background Ambiance**: Subtle floating gold gradient orbs and gentle floating particles.
+- **Background Ambiance**: Lightweight soft radial-gradient gold aurora orbs (no heavy `blur(100px)` filter repaint cost) and gentle floating particles.
 - **Accessibility**: Full `@media (prefers-reduced-motion: reduce)` support.
 
 ---
