@@ -25,8 +25,8 @@ export function resolveMediaUrl(relativePath: string): string {
 })
 export class PortfolioService {
   // Bumped storage key + purge of legacy keys ensures real demos appear immediately in all browsers.
-  private readonly storageKey = 'mf_portfolio_items_v7';
-  private readonly legacyKeys = ['mf_portfolio_items', 'mf_portfolio_items_v2', 'mf_portfolio_items_v3', 'mf_portfolio_items_v4', 'mf_portfolio_items_v5', 'mf_portfolio_items_v6'];
+  private readonly storageKey = 'mf_portfolio_items_v8';
+  private readonly legacyKeys = ['mf_portfolio_items', 'mf_portfolio_items_v2', 'mf_portfolio_items_v3', 'mf_portfolio_items_v4', 'mf_portfolio_items_v5', 'mf_portfolio_items_v6', 'mf_portfolio_items_v7'];
 
   private readonly initialProjects: PortfolioItem[] = [
     // =========================================================================
@@ -35,7 +35,7 @@ export class PortfolioService {
     {
       id: 'proj-college-film',
       slug: 'college-campus-film',
-      title: 'College — Campus Showcase Film',
+      title: 'College | Campus Showcase Film',
       client: 'College',
       industry: 'College',
       service: '4K Widescreen Film',
@@ -45,12 +45,12 @@ export class PortfolioService {
       aspectRatio: '16:9',
       duration: '0:45',
       featured: true,
-      summary: '4K widescreen short film capturing classroom focus and everyday campus life.',
-      challenge: 'Colleges need clean campus videos that help parents and new students see real daily life.',
-      solution: 'Filmed and edited a 45-second 4K horizontal showcase across classrooms and student spaces.',
+      summary: '4K widescreen film showing classrooms, buildings, and daily campus life.',
+      challenge: 'Colleges need campus video that lets parents and applicants see daily student life.',
+      solution: 'We filmed classrooms and campus spaces, then cut a 45-second 4K horizontal film.',
       metrics: [
         { label: 'Quality', value: '4K', note: '16:9 Landscape Film' },
-        { label: 'Duration', value: '0:45', note: 'Full Clarity Master' }
+        { label: 'Duration', value: '0:45', note: '16:9 Master' }
       ],
       galleryUrls: ['assets/photos/posters/college-landscape.jpg'],
       completionDate: '2026-09-25'
@@ -58,7 +58,7 @@ export class PortfolioService {
     {
       id: 'proj-college-orientation',
       slug: 'college-orientation-reel',
-      title: 'College — Orientation Day Reel',
+      title: 'College | Orientation Day Reel',
       client: 'College',
       industry: 'College',
       service: 'Event Coverage & Vertical Reel',
@@ -68,9 +68,9 @@ export class PortfolioService {
       aspectRatio: '9:16',
       duration: '0:31',
       featured: true,
-      summary: 'Vertical 4K highlight reel capturing welcome talks and freshers during orientation.',
-      challenge: 'Campus events need quick, clear recap reels ready to post on Instagram.',
-      solution: 'Shot orientation auditorium highlights on location and delivered a crisp 31-second 9:16 reel.',
+      summary: 'Vertical 4K recap of welcome talks and freshers arriving on orientation day.',
+      challenge: 'Campus events call for a quick recap cut ready to share on Instagram.',
+      solution: 'We filmed auditorium welcome sessions and delivered a 31-second 9:16 reel.',
       metrics: [
         { label: 'Quality', value: '4K', note: '9:16 Vertical Reel' },
         { label: 'Duration', value: '0:31', note: 'Event Recap' }
@@ -81,7 +81,7 @@ export class PortfolioService {
     {
       id: 'proj-college-grid',
       slug: 'college-grid-reel',
-      title: 'College — Split-Grid Student Reel',
+      title: 'College | Split-Grid Student Reel',
       client: 'College',
       industry: 'College',
       service: 'Creative Split-Screen Edit',
@@ -91,9 +91,9 @@ export class PortfolioService {
       aspectRatio: '9:16',
       duration: '0:40',
       featured: false,
-      summary: 'Fast multi-frame vertical reel mixing student portraits and rhythmic cuts.',
-      challenge: 'Stand out in busy social feeds with creative editing beyond plain single clips.',
-      solution: 'Built a split-grid vertical edit timed smoothly to background music in HD clarity.',
+      summary: 'Multi-frame vertical reel mixing student portraits with rhythmic cuts.',
+      challenge: 'Create an edit with more energy than a single-camera clip.',
+      solution: 'We built a split-grid vertical edit cut to music in HD.',
       metrics: [
         { label: 'Quality', value: 'HD', note: '9:16 Split-Grid Cut' },
         { label: 'Duration', value: '0:40', note: 'Social Edit' }
@@ -108,7 +108,7 @@ export class PortfolioService {
     {
       id: 'proj-model-reel-beach',
       slug: 'model-reel-outdoor',
-      title: 'Model Reel — Beach Portrait Edit',
+      title: 'Model Reel | Beach Portrait Edit',
       client: 'Model Reel',
       industry: 'Model',
       service: '4K Model Reel Production',
@@ -118,9 +118,9 @@ export class PortfolioService {
       aspectRatio: '9:16',
       duration: '0:41',
       featured: true,
-      summary: '4K outdoor portrait reel filmed in natural daylight with clean motion and warm skin tones.',
-      challenge: 'Models and creators need sharp reels that keep natural detail without heavy filters.',
-      solution: 'Filmed a 41-second 4K vertical reel outdoors and colour graded it for clean natural tones.',
+      summary: 'Outdoor portrait reel shot in daylight with natural skin tones and smooth movement.',
+      challenge: 'Models and creators want sharp reels free of heavy filters.',
+      solution: 'We shot a 41-second 4K vertical reel outdoors and graded for natural skin tones.',
       metrics: [
         { label: 'Quality', value: '4K', note: '9:16 Vertical Reel' },
         { label: 'Duration', value: '0:41', note: 'Outdoor Shoot' }
@@ -131,7 +131,7 @@ export class PortfolioService {
     {
       id: 'proj-model-reel-kavi',
       slug: 'model-reel-creative-edit',
-      title: 'Model Reel — Creative Collage Style',
+      title: 'Model Reel | Creative Collage Style',
       client: 'Model Reel',
       industry: 'Model',
       service: 'Creative Motion & Collage Reel',
@@ -141,9 +141,9 @@ export class PortfolioService {
       aspectRatio: '9:16',
       duration: '0:18',
       featured: true,
-      summary: 'Mixed-media vertical model reel combining monochrome portraits with illustrated motion art.',
-      challenge: 'Create a bold, eye-catching portrait edit for social discovery.',
-      solution: 'Crafted an 18-second cutout animation pairing crisp black-and-white frames with animated backgrounds.',
+      summary: 'Mixed-media vertical edit pairing monochrome portraits with illustrated motion.',
+      challenge: 'Build a short portrait reel distinct from standard slow-motion cuts.',
+      solution: 'We animated an 18-second cutout sequence combining black-and-white frames with illustrated motion.',
       metrics: [
         { label: 'Quality', value: 'HD', note: '9:16 Vertical Reel' },
         { label: 'Duration', value: '0:18', note: 'Collage Motion' }
@@ -154,7 +154,7 @@ export class PortfolioService {
     {
       id: 'proj-model-reel-sequence',
       slug: 'model-reel-widescreen',
-      title: 'Model Reel — Widescreen Lookbook Cut',
+      title: 'Model Reel | Widescreen Lookbook Cut',
       client: 'Model Reel',
       industry: 'Model',
       service: 'Widescreen Portrait Film',
@@ -164,9 +164,9 @@ export class PortfolioService {
       aspectRatio: '16:9',
       duration: '0:20',
       featured: false,
-      summary: 'Widescreen outdoor lookbook clip featuring sharp focus and smooth camera movement.',
-      challenge: 'Portfolios need clean 16:9 horizontal video alongside vertical social reels.',
-      solution: 'Shot and graded a 20-second 16:9 sequence outdoors for portfolio and showreel headers.',
+      summary: 'Widescreen outdoor clip with sharp focus and steady camera movement.',
+      challenge: 'Portfolios call for horizontal video alongside vertical social cuts.',
+      solution: 'We filmed and graded a 20-second 16:9 clip for showreels and web headers.',
       metrics: [
         { label: 'Quality', value: 'HD', note: '16:9 Landscape Cut' },
         { label: 'Duration', value: '0:20', note: 'Lookbook Sequence' }
@@ -181,7 +181,7 @@ export class PortfolioService {
     {
       id: 'proj-olive-cafe',
       slug: 'olive-cafe-reel',
-      title: 'Olive Cafe — Food & Kitchen Reel',
+      title: 'Olive Cafe | Food & Kitchen Reel',
       client: 'Olive Cafe',
       industry: 'Cafe',
       service: '4K Vertical Reel & Food Shoot',
@@ -191,9 +191,9 @@ export class PortfolioService {
       aspectRatio: '9:16',
       duration: '0:41',
       featured: true,
-      summary: '4K vertical promo reel highlighting fresh kitchen preparation and cafe specials for Instagram.',
-      challenge: 'Attract local food lovers with natural, appetizing short videos.',
-      solution: 'Filmed close-up kitchen preparation and warm cafe details in 4K for social ads and Reels.',
+      summary: '4K vertical reel highlighting kitchen prep and cafe dishes for Instagram.',
+      challenge: 'Show nearby diners how the food looks straight from the kitchen.',
+      solution: 'We filmed close-up cooking, plating, and warm interior details for Instagram Reels and local ads.',
       metrics: [
         { label: 'Quality', value: '4K', note: '9:16 Vertical Reel' },
         { label: 'Duration', value: '0:41', note: 'Cafe Promo' }
@@ -204,7 +204,7 @@ export class PortfolioService {
     {
       id: 'proj-ice-cream',
       slug: 'ice-cream-shop-reel',
-      title: 'Ice Cream Shop — Store Promo Reel',
+      title: 'Ice Cream Shop | Store Promo Reel',
       client: 'Ice Cream Shop',
       industry: 'Cafe',
       service: 'Presenter Reel & Store Shoot',
@@ -214,9 +214,9 @@ export class PortfolioService {
       aspectRatio: '9:16',
       duration: '1:31',
       featured: true,
-      summary: 'Friendly 4K presenter reel showcasing ice cream flavours, menu picks, and store atmosphere.',
-      challenge: 'Show real people tasting products so nearby customers feel excited to visit.',
-      solution: 'Produced a 91-second 4K vertical reel with clear wireless mic audio and close-up sundae shots.',
+      summary: 'Presenter-led walkthrough covering popular ice cream flavors, menu picks, and the counter.',
+      challenge: 'Let local viewers see real people trying the menu before dropping by.',
+      solution: 'We produced a 91-second 4K vertical reel with wireless mic audio and close-up sundae shots.',
       metrics: [
         { label: 'Quality', value: '4K', note: '9:16 Vertical Reel' },
         { label: 'Duration', value: '1:31', note: 'Store Walkthrough' }
@@ -231,16 +231,16 @@ export class PortfolioService {
     {
       id: 'proj-photo-cafe',
       slug: 'olive-cafe-food-photoshoot',
-      title: 'Cafe & Dessert — Menu Photography',
+      title: 'Cafe & Dessert | Menu Photography',
       client: 'Olive Cafe',
       industry: 'Photoshoot',
       service: 'Food & Dessert Stills',
       mediaType: 'photo',
       thumbnailUrl: 'assets/photos/posters/olive-cafe-alt.jpg',
       featured: true,
-      summary: 'Sharp close-up food and sundae photography made for cafe menus, delivery apps, and Instagram.',
-      challenge: 'Highlight colour, texture, and freshness on printed and online menus.',
-      solution: 'Captured crisp food and dessert close-ups in natural warmth ready for menus and social feeds.',
+      summary: 'Close-up food and sundae photos sized for menus, delivery apps, and Instagram.',
+      challenge: 'Capture color and texture on printed and digital menus.',
+      solution: 'We photographed dishes and desserts in warm light for menus and social feeds.',
       metrics: [
         { label: 'Deliverable', value: 'Stills', note: 'Menus & Delivery Apps' }
       ],
@@ -257,9 +257,9 @@ export class PortfolioService {
       mediaType: 'photo',
       thumbnailUrl: 'assets/photos/posters/mckinston-salon-alt.jpg',
       featured: true,
-      summary: 'Warm salon interior, tools, and barber action frames prepared for Google Business and websites.',
-      challenge: 'Build instant customer confidence before their first haircut visit.',
-      solution: 'Photographed the brick-wall salon space, stations, and styling details in natural warm tones.',
+      summary: 'Salon interior, tools, and barber action frames prepared for Google Business and websites.',
+      challenge: 'Let new customers see the space before booking a haircut.',
+      solution: 'We photographed the brick-wall interior, stations, and styling tools in warm light.',
       metrics: [
         { label: 'Deliverable', value: 'Stills', note: 'Google Maps & Social' }
       ],
@@ -276,9 +276,9 @@ export class PortfolioService {
       mediaType: 'photo',
       thumbnailUrl: 'assets/photos/posters/model-reel-1.jpg',
       featured: false,
-      summary: 'Natural daylight portraits and stylized lookbook frames for talent and personal brands.',
-      challenge: 'Capture relaxed, sharp portrait frames that look natural across web and social profiles.',
-      solution: 'Delivered high-resolution location stills and creative collage portraits.',
+      summary: 'Daylight portraits and styled lookbook frames for talent and personal profiles.',
+      challenge: 'Shoot relaxed, sharp portrait frames usable on web and social.',
+      solution: 'We delivered high-resolution location stills and collage portraits.',
       metrics: [
         { label: 'Deliverable', value: 'Lookbook', note: 'Portrait Collection' }
       ],
@@ -292,7 +292,7 @@ export class PortfolioService {
     {
       id: 'proj-mckinston-salon',
       slug: 'mckinston-salon-lifestyle-reel',
-      title: 'McKingston Salon — Grooming & Lifestyle Reel',
+      title: 'McKingston Salon | Grooming & Lifestyle Reel',
       client: 'McKingston Salon',
       industry: 'Lifestyle',
       service: '4K Lifestyle & Grooming Reel',
@@ -302,12 +302,12 @@ export class PortfolioService {
       aspectRatio: '9:16',
       duration: '0:45',
       featured: true,
-      summary: 'Sharp 4K men’s salon lifestyle reel showing haircut precision, grooming setup, and shop vibe.',
-      challenge: 'Lifestyle and grooming brands grow through clean visual atmosphere and skilled detail shots.',
-      solution: 'Shot smooth transition cuts of haircut detailing and the modern interior in full 4K vertical clarity.',
+      summary: '4K salon reel covering haircut detail, grooming gear, and the shop interior.',
+      challenge: 'Show barber skill and shop atmosphere before someone books a visit.',
+      solution: 'We filmed haircut transitions and interior angles in 4K vertical format.',
       metrics: [
         { label: 'Quality', value: '4K', note: '9:16 Lifestyle Reel' },
-        { label: 'Duration', value: '0:45', note: 'Full Clarity' }
+        { label: 'Duration', value: '0:45', note: 'Vertical Cut' }
       ],
       galleryUrls: ['assets/photos/posters/mckinston-salon.jpg', 'assets/photos/posters/mckinston-salon-alt.jpg'],
       completionDate: '2026-09-10'

@@ -28,50 +28,50 @@ export class AboutComponent implements OnInit {
 
   ngOnInit(): void {
     this.seo.updateMeta(
-      'About Moments Freeze — Our Story & Boutique Philosophy',
-      'Learn about Moments Freeze, our cinema-grade production standards, and why we believe regional businesses deserve world-class digital storytelling.'
+      'About Moments Freeze | On-Location Video & Local Marketing',
+      'Learn how Moments Freeze films on-location reels, brand videos, and commercial photos paired with SEO and local ads.'
     );
   }
 
   values = [
     {
-      title: 'Cinematic Originality',
-      desc: 'We never recycle generic stock footage or AI shortcuts. Every frame is filmed specifically for your business, capturing authentic local flavor.'
+      title: 'Original Footage',
+      desc: 'We film each frame at your business location so customers see your actual space, products, and team.'
     },
     {
-      title: 'Zero Vanity Metrics',
-      desc: 'Likes and impressions are meaningless unless they turn into phone calls, bookings, foot traffic, and profitable return on ad spend.'
+      title: 'Plain Reporting',
+      desc: 'We report calls, WhatsApp messages, Maps views, and reach in plain language.'
     },
     {
-      title: 'Boutique Proximity',
-      desc: 'We intentionally limit our active client roster to guarantee senior-level attention, rapid turnaround, and deep strategic focus.'
+      title: 'Direct Access',
+      desc: 'Message the crew handling your shoot and ad campaigns on WhatsApp.'
     },
     {
-      title: 'Total Transparency',
-      desc: 'Direct access to your live analytics, raw media files, ad account metrics, and monthly ROI reviews without hidden agency markups.'
+      title: 'Clear Deliverables',
+      desc: 'You know which files, cuts, and campaign reports come with each project.'
     }
   ];
 
   workflow = [
     {
       step: '01',
-      title: 'Concept & Storyboarding',
-      desc: 'We map out your business positioning, target local demographics, and craft a detailed shot list and conversion strategy.'
+      title: 'Planning & Shot List',
+      desc: 'We confirm your goals, locations, scenes, and lighting before shoot day.'
     },
     {
       step: '02',
-      title: 'Cinema Production Shoot',
-      desc: 'Our full production crew arrives on-site with 4K cinema cameras, aerial drones, and studio lighting to freeze your golden moments.'
+      title: 'On-Location Shoot',
+      desc: 'Our crew arrives with 4K cameras, stabilized rigs, lighting, and wireless audio.'
     },
     {
       step: '03',
-      title: 'Post-Production & Tuning',
-      desc: 'We color grade, sound design, and edit high-impact commercial cuts for web, social feeds, reels, and paid ads.'
+      title: 'Editing & Grading',
+      desc: 'We cut, color grade, and mix audio for widescreen web video and vertical social reels.'
     },
     {
       step: '04',
-      title: 'Local SEO & Ad Deployment',
-      desc: 'We launch localized Google Maps dominance, paid search campaigns, and targeted social funnels with continuous bid optimization.'
+      title: 'Local SEO & Ads',
+      desc: 'We publish updates on Google Maps and launch targeted Google Search and Meta ads.'
     }
   ];
 }

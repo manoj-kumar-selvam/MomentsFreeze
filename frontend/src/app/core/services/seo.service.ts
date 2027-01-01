@@ -15,8 +15,8 @@ export class SeoService {
   private document = inject(DOCUMENT);
 
   private readonly siteUrl = 'https://manoj-kumar-selvam.github.io/MomentsFreeze';
-  private readonly defaultTitle = 'Moments Freeze — Digital Marketing, 4K Reels & Short Films';
-  private readonly defaultDescription = 'Moments Freeze helps local brands grow with 4K reels, short films, commercial photoshoots, SEO, and paid social ads. Freeze your golden moments.';
+  private readonly defaultTitle = 'Moments Freeze | Reels, Photoshoots, Web & Local Marketing';
+  private readonly defaultDescription = 'On-location reels, brand videos, commercial photoshoots, SEO, and ads for local businesses. Freeze your golden moments.';
   private readonly defaultImage = 'https://manoj-kumar-selvam.github.io/MomentsFreeze/assets/photos/posters/college-landscape.jpg';
 
   /**

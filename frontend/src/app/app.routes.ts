@@ -9,30 +9,30 @@ export const routes: Routes = [
   {
     path: '',
     component: HomeComponent,
-    title: 'Moments Freeze — Freeze your golden moments'
+    title: 'Moments Freeze | Freeze your golden moments'
   },
   {
     path: 'about',
     loadComponent: () => import('./shared/components/fragment-redirect/fragment-redirect.component').then(m => m.FragmentRedirectComponent),
     data: { section: 'why-us' },
-    title: 'Why Us — Moments Freeze'
+    title: 'Why Us | Moments Freeze'
   },
   {
     path: 'services',
     loadComponent: () => import('./shared/components/fragment-redirect/fragment-redirect.component').then(m => m.FragmentRedirectComponent),
     data: { section: 'services' },
-    title: 'Services — Moments Freeze'
+    title: 'Services | Moments Freeze'
   },
   {
     path: 'services/:slug',
     loadComponent: () => import('./features/services/service-detail/service-detail.component').then(m => m.ServiceDetailComponent),
-    title: 'Services — Moments Freeze'
+    title: 'Services | Moments Freeze'
   },
   {
     path: 'portfolio',
     loadComponent: () => import('./shared/components/fragment-redirect/fragment-redirect.component').then(m => m.FragmentRedirectComponent),
     data: { section: 'results' },
-    title: 'Results — Moments Freeze'
+    title: 'Results | Moments Freeze'
   },
   {
     path: 'portfolio/:slug',

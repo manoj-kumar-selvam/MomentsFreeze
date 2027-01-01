@@ -49,7 +49,7 @@
           <div class="badge-wrap">
             <span class="badge-gold">
               <span class="dot-pulse" aria-hidden="true"></span>
-              Creative Pillar
+              Service
             </span>
           </div>
 
@@ -76,7 +76,7 @@
               <span class="btn-arrow" aria-hidden="true">→</span>
             </a>
             <a href="#what-we-did" (click)="scrollToSection('what-we-did', $event)" class="btn btn-gold btn-lg">
-              Our Works
+              See Sample Work
               <span class="btn-arrow" aria-hidden="true">↓</span>
             </a>
           </div>
@@ -99,9 +99,9 @@
     <section class="section-padding bg-surface" id="sub-services">
       <div class="container">
         <app-section-heading
-          badge="Complete Service Capabilities"
-          title="6 Core Digital Marketing Disciplines"
-          subtitle="Every sub-service is engineered to attract high-intent local buyers and transform them into loyal, repeat brand advocates."
+          badge="What’s Included"
+          title="Six Digital Marketing Services"
+          subtitle="Pick one service or combine it with a shoot to reach more nearby customers."
           appScrollReveal="up"
           [revealDelay]="100">
         </app-section-heading>
@@ -141,9 +141,9 @@
     <section class="section-padding bg-surface" id="cinema-process">
       <div class="container">
         <app-section-heading
-          badge="How We Shoot"
-          title="From First Idea to Final 4K Video"
-          subtitle="We handle planning, 4K camera work, clean audio, and crisp final edits for websites, Instagram Reels, and YouTube."
+          badge="Process"
+          title="Four Steps From Plan to Final Cut"
+          subtitle="Planning, on-location filming, audio recording, and final edits for your website, Instagram, and YouTube."
           appScrollReveal="up"
           [revealDelay]="100">
         </app-section-heading>
@@ -152,30 +152,30 @@
           <div class="cinema-step-card" appScrollReveal="up" [revealDelay]="100" appTilt>
             <div class="step-num">01</div>
             <h3>Planning &amp; Shot List</h3>
-            <p>Simple story outline, scene checklist, and lighting plan tailored to your space and audience.</p>
+            <p>A scene checklist, outline, and lighting plan built for your space and audience.</p>
           </div>
           <div class="cinema-step-card" appScrollReveal="up" [revealDelay]="200" appTilt>
             <div class="step-num">02</div>
             <h3>4K On-Location Shoot</h3>
-            <p>Crisp 4K filming at your cafe, college, salon, or outdoor location with stable motion rigs.</p>
+            <p>Our crew films at your cafe, college, salon, or outdoor location with stabilized camera rigs.</p>
           </div>
           <div class="cinema-step-card" appScrollReveal="up" [revealDelay]="300" appTilt>
             <div class="step-num">03</div>
             <h3>Editing &amp; Clean Audio</h3>
-            <p>Sharp cuts, natural colour grading, clear mic sound, and music paced to match your brand.</p>
+            <p>We cut, color grade, balance wireless mic audio, and pace music to fit your footage.</p>
           </div>
           <div class="cinema-step-card" appScrollReveal="up" [revealDelay]="400" appTilt>
             <div class="step-num">04</div>
             <h3>Widescreen &amp; Vertical Delivery</h3>
-            <p>Ready-to-post 16:9 landscape films for websites plus crisp 9:16 reels for Instagram and YouTube Shorts.</p>
+            <p>You get 16:9 videos for websites and 9:16 vertical reels sized for Instagram and YouTube Shorts.</p>
           </div>
         </div>
 
         <div class="films-showcase-wrap" id="reel-library">
           <app-section-heading
-            badge="All Demo Reels &amp; Films"
-            title="Watch Our Recent Productions"
-            subtitle="Click any film or vertical reel below to watch it in full clarity."
+            badge="Sample Videos"
+            title="Watch Recent Reels &amp; Films"
+            subtitle="Click any video below to play it."
             appScrollReveal="up"
             [revealDelay]="100">
           </app-section-heading>
@@ -218,9 +218,9 @@
     <section class="section-padding bg-surface" id="photoshoot-packages">
       <div class="container">
         <app-section-heading
-          badge="Commercial Collections"
-          title="Four Specialized Photography Packages"
-          subtitle="High-resolution, color-accurate still photography engineered to make your business look unmistakable."
+          badge="Shoot Types"
+          title="Photography Packages"
+          subtitle="High-resolution food, interior, portrait, and event photos shot for menus, web, and print."
           appScrollReveal="up"
           [revealDelay]="100">
         </app-section-heading>
@@ -257,9 +257,9 @@
   <section class="section-padding" id="what-we-did">
     <div class="container">
       <app-section-heading
-        badge="Real Sample Work"
-        [title]="'What We Created for ' + cat.title"
-        subtitle="Real reels, films, and photo work shot by Moments Freeze—click any video project to watch in full clarity."
+        badge="Sample Work"
+        [title]="'Sample Work: ' + cat.title"
+        subtitle="Projects filmed and photographed by our crew. Click any video project to watch it."
         appScrollReveal="up"
         [revealDelay]="100">
       </app-section-heading>
@@ -294,7 +294,7 @@
               <p class="work-desc">{{ work.description }}</p>
 
               <div class="work-deliverables">
-                <span class="deliv-tag-title">Key Work Delivered:</span>
+                <span class="deliv-tag-title">Included:</span>
                 <div class="tags-row">
                   @for (deliv of work.deliverables; track deliv) {
                     <span class="deliv-pill">✓ {{ deliv }}</span>
@@ -314,9 +314,9 @@
   <section class="section-padding bg-surface">
     <div class="container">
       <app-section-heading
-        badge="Our Creative Suite"
-        title="Explore Other Pillars"
-        subtitle="Moments Freeze seamlessly integrates cinema, commercial photography, and customer acquisition."
+        badge="More Services"
+        title="Other Services"
+        subtitle="Pair photo and video shoots with search, social media, ads, or web design."
         appScrollReveal="up"
         [revealDelay]="100">
       </app-section-heading>
@@ -328,11 +328,11 @@
               <img [src]="other.imageUrl" [alt]="other.title" />
             </div>
             <div class="other-info">
-              <span class="other-badge">Creative Pillar</span>
+              <span class="other-badge">Service</span>
               <h3 class="other-title">{{ other.title }}</h3>
               <p class="other-desc">{{ other.shortDesc }}</p>
               <span class="explore-link">
-                View {{ other.title }} & Case Studies →
+                See {{ other.title }} →
               </span>
             </div>
           </a>
@@ -344,8 +344,8 @@
   <!-- Full-Clarity Video Lightbox Modal -->
   @if (activeVideoModal(); as modal) {
     <div class="video-modal-backdrop" (click)="closeVideoModal()" aria-hidden="true"></div>
-    <div class="video-modal-wrap" (click)="closeVideoModal()">
-    <div #videoModalDialog class="video-modal-dialog" role="dialog" aria-modal="true" tabindex="-1" [attr.aria-label]="modal.title" (click)="$event.stopPropagation()">
+    <div class="video-modal-wrap" data-lenis-prevent (click)="closeVideoModal()">
+    <div #videoModalDialog class="video-modal-dialog" data-lenis-prevent role="dialog" aria-modal="true" tabindex="-1" [attr.aria-label]="modal.title" (click)="$event.stopPropagation()">
       <button #videoModalCloseBtn type="button" class="video-modal-close" (click)="closeVideoModal()" aria-label="Close video">&times;</button>
       <div class="video-modal-player-wrap" [class.portrait-wrap]="modal.aspectRatio === '9:16'">
         <app-video-player
@@ -382,7 +382,7 @@
       <div class="service-hero-grid">
         <div class="hero-text-col" appScrollReveal="left" [revealDelay]="120">
           <div class="badge-wrap">
-            <span class="badge-gold">Specialized Capability</span>
+            <span class="badge-gold">Service</span>
           </div>
           <h1 class="service-title">{{ svc.title }}</h1>
           <p class="service-lead">{{ svc.fullDescription }}</p>
@@ -406,7 +406,7 @@
               <span class="btn-arrow" aria-hidden="true">→</span>
             </a>
             <a routerLink="/services/digital-marketing" class="btn btn-gold">
-              See All Marketing Services & Work
+              All Marketing Services
             </a>
           </div>
         </div>
@@ -422,9 +422,9 @@
   <section class="section-padding bg-surface">
     <div class="container">
       <app-section-heading
-        badge="What You Receive"
-        [title]="'Everything Included in ' + svc.title"
-        subtitle="Transparent, high-standard deliverables engineered for predictable regional growth."
+        badge="Included"
+        [title]="'Included in ' + svc.title"
+        subtitle="Here is what you receive with this service."
         appScrollReveal="up"
         [revealDelay]="100">
       </app-section-heading>
@@ -445,9 +445,9 @@
   <section class="section-padding">
     <div class="container">
       <app-section-heading
-        badge="How We Execute"
-        title="Our Execution Roadmap"
-        subtitle="Clear milestones from initial strategy to scale."
+        badge="Process"
+        title="Four Steps to Launch"
+        subtitle="From first call to live campaign."
         appScrollReveal="up"
         [revealDelay]="100">
       </app-section-heading>

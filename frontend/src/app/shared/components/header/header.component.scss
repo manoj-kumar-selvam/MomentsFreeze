@@ -9,14 +9,14 @@
   right: 0;
   height: var(--header-height);
   z-index: 1000;
-  background: rgba(250, 249, 246, 0.94);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(241, 236, 227, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--color-border);
   transition: background 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
 
   &.scrolled {
-    background: rgba(250, 249, 246, 0.98);
+    background: rgba(241, 236, 227, 0.98);
     border-bottom: 1px solid var(--color-border);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
   }
@@ -204,7 +204,7 @@
       top: calc(100% + 0.65rem);
       right: 0;
       min-width: 180px;
-      background: #ffffff;
+      background: var(--color-bg-surface);
       border: 1px solid var(--color-border-gold);
       border-radius: var(--radius-md);
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.12);
@@ -213,7 +213,7 @@
       flex-direction: column;
       gap: 0.25rem;
       z-index: 1100;
-      animation: fadeIn 0.18s ease forwards;
+      animation: mfDropdownIn 0.22s var(--ease-fluid) forwards;
 
       /* Invisible hover bridge spanning the gap between trigger and menu */
       &::before {
@@ -322,7 +322,7 @@
   /* Hidden state: pushed off-screen with transform (never widens the page) */
   transform: translateX(105%);
   visibility: hidden;
-  background: #ffffff;
+  background: var(--color-bg-surface);
   border-left: 1px solid var(--color-border);
   z-index: 1100;
   padding: calc(1.75rem + env(safe-area-inset-top, 0px)) 1.75rem calc(1.75rem + env(safe-area-inset-bottom, 0px));
@@ -458,7 +458,7 @@
       gap: 0.5rem;
       padding: 0.7rem 0.75rem;
       border-radius: var(--radius-md);
-      background: #ffffff;
+      background: var(--color-bg-surface);
       border: 1px solid var(--color-border);
       color: var(--color-text-primary);
       font-size: 0.88rem;

@@ -55,6 +55,8 @@ section[id] {
   z-index: 1;
   overflow: hidden;
   opacity: 0.62;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
   transition: opacity 0.5s ease;
 
   @media (max-width: 991px) {
@@ -78,12 +80,11 @@ section[id] {
     filter: saturate(1.15) contrast(1.15) brightness(1.02);
   }
 
-  /* Warm gold duotone grading matching luxury palette */
+  /* Warm gold duotone grading matching luxury palette (compositor-friendly alpha wash) */
   .bts-duotone-wash {
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgba(184, 149, 82, 0.28) 0%, rgba(212, 175, 55, 0.12) 50%, rgba(255, 255, 255, 0.2) 100%);
-    mix-blend-mode: overlay;
+    background: linear-gradient(135deg, rgba(184, 149, 82, 0.2) 0%, rgba(212, 175, 55, 0.08) 50%, rgba(255, 255, 255, 0.14) 100%);
   }
 
   /* Fade smoothly to warm alabaster on the left and bottom so headline and copy stay 100% crisp */
@@ -91,8 +92,8 @@ section[id] {
     position: absolute;
     inset: 0;
     background: 
-      linear-gradient(to right, #FAF9F6 0%, rgba(250, 249, 246, 0.98) 28%, rgba(250, 249, 246, 0.35) 60%, rgba(250, 249, 246, 0) 100%),
-      linear-gradient(to bottom, transparent 65%, #FAF9F6 100%);
+      linear-gradient(to right, #F1ECE3 0%, rgba(241, 236, 227, 0.98) 28%, rgba(241, 236, 227, 0.35) 60%, rgba(241, 236, 227, 0) 100%),
+      linear-gradient(to bottom, transparent 65%, #F1ECE3 100%);
   }
 
   /* Cinema Reel Framing Watermark Overlay */
@@ -249,7 +250,7 @@ section[id] {
     width: 52px;
     height: 52px;
     border-radius: var(--radius-full);
-    background: #ffffff;
+    background: var(--color-bg-surface);
     border: 1px solid var(--color-border);
     box-shadow: var(--shadow-sm);
     transition: transform 0.25s var(--ease-fluid), border-color 0.25s ease, box-shadow 0.25s ease;
@@ -310,7 +311,7 @@ section[id] {
 
 .showcase-card {
   position: relative;
-  background: #ffffff;
+  background: var(--color-bg-surface);
   border: 1px solid var(--color-border-gold);
   border-radius: var(--radius-lg);
   padding: 1.5rem;
@@ -319,7 +320,7 @@ section[id] {
 }
 
 .marketing-screen {
-  background: #ffffff;
+  background: var(--color-bg-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: 1rem;
@@ -449,7 +450,7 @@ section[id] {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  background: #ffffff;
+  background: var(--color-bg-surface);
   border: 1px solid var(--color-border-gold);
   border-radius: var(--radius-md);
   padding: 0.75rem 1.1rem;
@@ -554,7 +555,7 @@ section[id] {
 }
 
 .catalogue-card {
-  background: #ffffff;
+  background: var(--color-bg-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -564,7 +565,7 @@ section[id] {
   color: inherit;
   cursor: pointer;
   box-shadow: var(--shadow-card);
-  transition: transform 0.4s var(--ease-fluid), border-color 0.4s ease, box-shadow 0.4s ease;
+  transition: transform 0.45s var(--ease-fluid), border-color 0.4s ease, box-shadow 0.45s var(--ease-fluid);
 
   &:focus-visible {
     outline: 2px solid var(--color-gold-dark);
@@ -573,26 +574,25 @@ section[id] {
   }
 
   &:active {
-    transform: scale(0.985);
+    transform: scale(0.99);
     transition-duration: 120ms;
   }
 
   @media (hover: hover) and (pointer: fine) {
     &:hover {
-      border-color: var(--color-gold-primary);
-      transform: translateY(-8px);
-      box-shadow: var(--shadow-card-hover), var(--shadow-gold);
+      border-color: #C9C1B3;
+      transform: translate3d(0, -3px, 0);
+      box-shadow: 0 16px 36px -12px rgba(23, 23, 23, 0.12);
 
-      .zoom-img { transform: scale(1.06); }
+      .zoom-img { transform: scale(1.035); }
       .explore-service-link {
         color: var(--color-text-primary);
         .arrow { transform: translateX(5px); }
       }
       .service-icon-badge {
         background: #171717;
-        border-color: var(--color-gold-primary);
+        border-color: #171717;
         color: var(--color-gold-light);
-        transform: translateY(-2px);
       }
     }
   }
@@ -739,7 +739,7 @@ section[id] {
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background: #ffffff;
+    background: var(--color-bg-surface);
     border: 1px solid var(--color-border-gold);
     color: var(--color-text-primary);
     font-size: 1.4rem;
@@ -857,15 +857,22 @@ section[id] {
     font-size: 0.85rem;
     font-weight: 600;
     color: var(--color-text-secondary);
-    background: #ffffff;
+    background: var(--color-bg-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-full);
     cursor: pointer;
-    transition: all 0.25s ease;
+    transition: transform 0.22s var(--ease-fluid), color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 
-    &:hover {
-      color: var(--color-text-primary);
-      border-color: var(--color-gold-primary);
+    &:active {
+      transform: scale(0.95);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        color: var(--color-text-primary);
+        border-color: var(--color-gold-primary);
+        transform: translateY(-1px);
+      }
     }
 
     &.active {
@@ -878,7 +885,7 @@ section[id] {
 }
 
 .portfolio-card {
-  background: #ffffff;
+  background: var(--color-bg-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -886,7 +893,7 @@ section[id] {
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  transition: transform 0.4s var(--ease-fluid), border-color 0.4s ease, box-shadow 0.4s ease;
+  transition: transform 0.45s var(--ease-fluid), border-color 0.4s ease, box-shadow 0.45s var(--ease-fluid);
 
   &:focus-visible {
     outline: 2px solid var(--color-gold-dark);
@@ -895,17 +902,17 @@ section[id] {
   }
 
   &:active {
-    transform: scale(0.985);
+    transform: scale(0.99);
     transition-duration: 120ms;
   }
 
   @media (hover: hover) and (pointer: fine) {
     &:hover {
-      border-color: var(--color-gold-primary);
-      transform: translateY(-7px);
-      box-shadow: var(--shadow-card-hover), var(--shadow-gold);
+      border-color: #C9C1B3;
+      transform: translate3d(0, -3px, 0);
+      box-shadow: 0 16px 36px -12px rgba(23, 23, 23, 0.12);
 
-      .portfolio-img { transform: scale(1.06); }
+      .portfolio-img { transform: scale(1.035); }
       .portfolio-overlay { opacity: 1; }
     }
   }
@@ -958,7 +965,7 @@ section[id] {
       transition: opacity 0.3s ease;
 
       .view-btn {
-        background: #ffffff;
+        background: var(--color-bg-surface);
         color: var(--color-text-primary);
         font-size: 0.85rem;
         font-weight: 700;
@@ -1090,14 +1097,14 @@ section[id] {
   width: 100%;
   max-width: 860px;
   max-height: 90vh;
-  background: #ffffff;
+  background: var(--color-bg-surface);
   border-radius: var(--radius-lg);
   border: 1px solid var(--color-border-gold);
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25), var(--shadow-gold);
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
-  animation: fadeIn 0.25s ease forwards;
+  animation: mfModalSettle 0.3s var(--ease-fluid) forwards;
 
   .modal-close-btn {
     position: absolute;
@@ -1363,6 +1370,7 @@ section[id] {
   margin-bottom: 1.5rem;
   border-bottom: 1px solid var(--color-border);
   flex-wrap: wrap;
+  animation: mfSoftEnter 0.38s var(--ease-reveal);
 
   .group-title {
     font-family: var(--font-heading);
@@ -1514,9 +1522,15 @@ section[id] {
     object-fit: cover;
     display: block;
     transition: transform 0.6s var(--ease-fluid);
+
+    &.about-parallax-img {
+      will-change: transform;
+      transform: translate3d(0, 0, 0) scale(1.12);
+      transition: none;
+    }
   }
 
-  &:hover .about-media-img {
+  &:hover .about-media-img:not(.about-parallax-img) {
     transform: scale(1.04);
   }
 

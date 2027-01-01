@@ -7,6 +7,8 @@ import { Router, NavigationEnd } from '@angular/router';
 import { isPlatformBrowser } from '@angular/common';
 import { filter } from 'rxjs/operators';
 import { Subscription } from 'rxjs';
+import { NavigationScrollService } from '../../services/navigation-scroll.service';
+import { SmoothScrollService } from '../../services/smooth-scroll.service';
 
 /**
  * HeaderComponent
@@ -29,6 +31,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
   private platformId = inject(PLATFORM_ID);
   private hostEl = inject(ElementRef<HTMLElement>);
   private ngZone = inject(NgZone);
+  private navScroll = inject(NavigationScrollService);
+  private smoothScroll = inject(SmoothScrollService);
 
   @ViewChild('scrollProgressBar') private scrollProgressBarRef?: ElementRef<HTMLElement>;
 
@@ -46,7 +50,10 @@ export class HeaderComponent implements OnInit, OnDestroy {
   private routerSub?: Subscription;
   private socialCloseTimer: ReturnType<typeof setTimeout> | null = null;
   private scrollRafId: number | null = null;
+  private unsubSmoothScroll?: () => void;
+  private drawerScrollLocked = false;
   private boundScrollListener = (): void => {
+    if (this.smoothScroll.isActive()) return;
     this.scheduleScrollUpdate();
   };
   private supportsHover(): boolean {
@@ -59,6 +66,10 @@ export class HeaderComponent implements OnInit, OnDestroy {
       // Run passive scroll tracking outside NgZone so scrolling triggers zero wasted change detection
       this.ngZone.runOutsideAngular(() => {
         window.addEventListener('scroll', this.boundScrollListener, { passive: true });
+      });
+      // Stay frame-locked with Lenis interpolated scroll positions
+      this.unsubSmoothScroll = this.smoothScroll.onScroll((y) => {
+        this.applyScrollUpdate(y);
       });
 
       this.scheduleScrollUpdate();
@@ -78,32 +89,35 @@ export class HeaderComponent implements OnInit, OnDestroy {
     if (this.scrollRafId !== null) return;
     this.scrollRafId = window.requestAnimationFrame(() => {
       this.scrollRafId = null;
-      const scrollY = window.scrollY;
-      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      const progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
-
-      // Update GPU transform directly outside NgZone (0 CD cycles per scroll tick)
-      const bar = this.scrollProgressBarRef?.nativeElement;
-      if (bar) {
-        bar.style.transform = `scaleX(${progress})`;
-      }
-
-      const scrolled = scrollY > 20;
-      const nextSection = this.resolveActiveSectionOnScroll();
-      const sectionChanged = nextSection !== null && nextSection !== this.activeSection();
-
-      // Only re-enter Angular zone if a UI-bound signal actually changed
-      if (scrolled !== this.isScrolled() || sectionChanged) {
-        this.ngZone.run(() => {
-          if (scrolled !== this.isScrolled()) {
-            this.isScrolled.set(scrolled);
-          }
-          if (sectionChanged && nextSection !== null) {
-            this.activeSection.set(nextSection);
-          }
-        });
-      }
+      this.applyScrollUpdate(window.scrollY);
     });
+  }
+
+  private applyScrollUpdate(scrollY: number): void {
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
+
+    // Update GPU transform directly outside NgZone (0 CD cycles per scroll tick)
+    const bar = this.scrollProgressBarRef?.nativeElement;
+    if (bar) {
+      bar.style.transform = `scaleX(${progress})`;
+    }
+
+    const scrolled = scrollY > 20;
+    const nextSection = this.resolveActiveSectionOnScroll();
+    const sectionChanged = nextSection !== null && nextSection !== this.activeSection();
+
+    // Only re-enter Angular zone if a UI-bound signal actually changed
+    if (scrolled !== this.isScrolled() || sectionChanged) {
+      this.ngZone.run(() => {
+        if (scrolled !== this.isScrolled()) {
+          this.isScrolled.set(scrolled);
+        }
+        if (sectionChanged && nextSection !== null) {
+          this.activeSection.set(nextSection);
+        }
+      });
+    }
   }
 
   @HostListener('document:click', ['$event'])
@@ -116,7 +130,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   @HostListener('document:keydown.escape')
   onEscapeKey(): void {
     this.socialMenuOpen.set(false);
-    this.mobileMenuOpen.set(false);
+    this.closeMobileMenu();
   }
 
   /**
@@ -170,31 +184,11 @@ export class HeaderComponent implements OnInit, OnDestroy {
   }
 
   scrollToSection(sectionId: string, event?: Event): void {
-    if (event) {
-      event.preventDefault();
-    }
-
     this.closeMobileMenu();
     this.closeSocialMenu();
-
-    // If already on the home single page, smooth scroll directly
-    if (this.router.url === '/' || this.router.url.startsWith('/#')) {
-      const targetEl = document.getElementById(sectionId);
-      if (targetEl) {
-        targetEl.scrollIntoView({ behavior: 'smooth' });
-        this.activeSection.set(sectionId);
-      }
-    } else {
-      // If navigating from sub-page or direct link, return to home and scroll to section
-      this.router.navigate(['/'], { fragment: sectionId }).then(() => {
-        setTimeout(() => {
-          const targetEl = document.getElementById(sectionId);
-          if (targetEl) {
-            targetEl.scrollIntoView({ behavior: 'smooth' });
-            this.activeSection.set(sectionId);
-          }
-        }, 150);
-      });
+    this.navScroll.scrollToSection(sectionId, event);
+    if (sectionId !== 'home') {
+      this.activeSection.set(sectionId);
     }
   }
 
@@ -250,15 +244,31 @@ export class HeaderComponent implements OnInit, OnDestroy {
   }
 
   toggleMobileMenu(): void {
-    this.mobileMenuOpen.update(v => !v);
+    const next = !this.mobileMenuOpen();
+    this.mobileMenuOpen.set(next);
+    this.syncDrawerScrollLock(next);
   }
 
   closeMobileMenu(): void {
     this.mobileMenuOpen.set(false);
+    this.syncDrawerScrollLock(false);
+  }
+
+  private syncDrawerScrollLock(locked: boolean): void {
+    if (locked && !this.drawerScrollLocked) {
+      this.drawerScrollLocked = true;
+      this.smoothScroll.pause();
+    } else if (!locked && this.drawerScrollLocked) {
+      this.drawerScrollLocked = false;
+      this.smoothScroll.resume();
+    }
   }
 
   ngOnDestroy(): void {
     this.clearSocialCloseTimer();
+    this.syncDrawerScrollLock(false);
+    this.unsubSmoothScroll?.();
+    this.unsubSmoothScroll = undefined;
     if (isPlatformBrowser(this.platformId)) {
       window.removeEventListener('scroll', this.boundScrollListener);
       if (this.scrollRafId !== null) {

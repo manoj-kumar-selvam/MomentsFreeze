@@ -40,7 +40,7 @@ export class CaseStudyDetailComponent implements OnInit {
         }
 
         this.seo.updateMeta(
-          `${this.project.title} — Case Study | Moments Freeze`,
+          `${this.project.title} | Moments Freeze`,
           this.project.summary,
           this.project.thumbnailUrl
         );

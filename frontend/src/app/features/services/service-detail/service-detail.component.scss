@@ -107,8 +107,8 @@
     position: absolute;
     inset: 0;
     background: 
-      linear-gradient(to right, #FAF9F6 0%, rgba(250, 249, 246, 0.98) 28%, rgba(250, 249, 246, 0.35) 65%, rgba(250, 249, 246, 0) 100%),
-      linear-gradient(to bottom, transparent 65%, #FAF9F6 100%);
+      linear-gradient(to right, #F1ECE3 0%, rgba(241, 236, 227, 0.98) 28%, rgba(241, 236, 227, 0.35) 65%, rgba(241, 236, 227, 0) 100%),
+      linear-gradient(to bottom, transparent 65%, #F1ECE3 100%);
   }
 }
 
@@ -243,7 +243,7 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 1rem;
-  background: #ffffff;
+  background: var(--color-bg-surface);
   border: 1px solid var(--color-border);
   padding: 1.25rem;
   border-radius: var(--radius-md);
@@ -286,7 +286,7 @@
 }
 
 .sub-service-card, .deliverable-card {
-  background: #ffffff;
+  background: var(--color-bg-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: 1.75rem;
@@ -392,7 +392,7 @@
 }
 
 .cinema-step-card {
-  background: #ffffff;
+  background: var(--color-bg-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: 1.75rem;
@@ -443,7 +443,7 @@
 }
 
 .photo-package-card {
-  background: #ffffff;
+  background: var(--color-bg-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -534,7 +534,7 @@
 }
 
 .work-card {
-  background: #ffffff;
+  background: var(--color-bg-surface);
   border: 1px solid var(--color-border-gold);
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -685,7 +685,7 @@
 .other-pillar-card {
   display: flex;
   flex-direction: column;
-  background: #ffffff;
+  background: var(--color-bg-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -790,7 +790,7 @@
 }
 
 .review-card {
-  background: #ffffff;
+  background: var(--color-bg-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: 1.75rem;
@@ -877,7 +877,7 @@
 }
 
 .empty-reviews-card {
-  background: #ffffff;
+  background: var(--color-bg-surface);
   border: 1px dashed var(--color-border-gold);
   border-radius: var(--radius-md);
   padding: 2rem;
@@ -908,7 +908,7 @@
 }
 
 .film-demo-card {
-  background: #ffffff;
+  background: var(--color-bg-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -1071,11 +1071,12 @@
   position: relative;
   width: min(92vw, 860px);
   max-height: 92vh;
-  background: #ffffff;
+  background: var(--color-bg-surface);
   border-radius: var(--radius-lg);
   border: 1px solid var(--color-border-gold);
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.32);
   overflow-y: auto;
+  animation: mfModalSettle 0.3s var(--ease-fluid) forwards;
 
   .video-modal-close {
     position: absolute;

@@ -11,13 +11,13 @@
    ========================================================================== */
 
 :root {
-  /* Color System — Warm Alabaster, Near-Black & Champagne Gold Palette */
-  --color-bg-primary: #FAF9F6;             /* Main background: Warm alabaster */
-  --color-bg-surface: #ffffff;             /* Cards: Crisp pure white surface */
-  --color-bg-elevated: #ffffff;            /* Elevated card surface */
-  --color-bg-alternate: #EAE5DC;           /* Alternate sections: Warm stone/champagne */
-  --color-bg-glass: rgba(250, 249, 246, 0.94); /* Frosted warm glass */
-  --color-bg-subtle: #f5f2eb;
+  /* Color System — Soft Warm Linen, Near-Black & Champagne Gold Palette */
+  --color-bg-primary: #F1ECE3;             /* Main background: Soft warm linen (easy on eyes) */
+  --color-bg-surface: #FBF9F5;             /* Cards & modals: Soft warm ivory */
+  --color-bg-elevated: #FBF9F5;            /* Elevated card surface */
+  --color-bg-alternate: #E4DDD1;           /* Alternate sections: Warm muted stone */
+  --color-bg-glass: rgba(241, 236, 227, 0.94); /* Frosted warm linen glass */
+  --color-bg-subtle: #EAE3D7;
 
   --color-gold-primary: #C5A15A;           /* Highlighted accents & borders */
   --color-gold-light: #d8b873;             /* Lighter golden highlight */
@@ -29,6 +29,7 @@
   --color-gold-border-glow: rgba(197, 161, 90, 0.72);
   --color-gold-border-mid: rgba(197, 161, 90, 0.5);
   --color-gold-ring-mid: rgba(197, 161, 90, 0.34);
+  --color-gold-sheen: rgba(197, 161, 90, 0.11);
   --color-gold-subtle: rgba(197, 161, 90, 0.1);
 
   --color-text-primary: #171717;           /* Headings: Solid near-black */
@@ -36,7 +37,7 @@
   --color-text-muted: #595959;             /* Captions, dates, meta (>= 5.5:1 on stone/alabaster) */
   --color-text-gold: #C5A15A;              /* Highlighted words */
 
-  --color-border: #D6D0C5;                 /* Form borders & subtle card borders */
+  --color-border: #CBC2B3;                 /* Form borders & subtle card borders */
   --color-border-gold: rgba(197, 161, 90, 0.35);
   --color-border-gold-focus: #C5A15A;
 
@@ -88,6 +89,28 @@ html {
   /* Remove default iOS/Android gray-blue tap flash and prevent landscape text inflation */
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
+}
+
+/* Lenis smooth-scroll coordination: prevent native CSS scroll-behavior from fighting rAF lerp */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
 }
 
 body {
@@ -204,7 +227,7 @@ button {
   top: 0.75rem;
   z-index: 100000;
   background: #171717;
-  color: #FAF9F6;
+  color: #FBF9F5;
   padding: 0.75rem 1.25rem;
   border-radius: var(--radius-sm);
   border: 2px solid var(--color-gold-primary);
@@ -459,11 +482,15 @@ button {
     box-shadow 0.5s ease;
 }
 
-.reveal-up { transform: translate3d(0, 42px, 0) scale(0.975); }
-.reveal-left { transform: translate3d(-44px, 0, 0); }
-.reveal-right { transform: translate3d(44px, 0, 0); }
+.reveal-up { transform: translate3d(0, 38px, 0) scale(0.98); }
+.reveal-left { transform: translate3d(-40px, 0, 0); }
+.reveal-right { transform: translate3d(40px, 0, 0); }
 .reveal-scale { transform: scale(0.94); }
 .reveal-fade { transform: none; }
+.reveal-flip {
+  transform: perspective(1000px) rotateX(10deg) translate3d(0, 34px, 0) scale(0.98);
+  transform-origin: center top;
+}
 
 /* Higher specificity than .reveal-* variants without !important so TiltDirective hover transforms work */
 .reveal-init.is-revealed,
@@ -473,21 +500,27 @@ button {
   will-change: auto;
 }
 
-/* Luminous champagne gold glow wave on cards (replays smoothly on scroll re-entry without blocking :hover) */
-.reveal-card-glow.glow-pulse {
-  animation: cardRevealGlow 1.35s var(--ease-reveal);
+/* Keep card arrival clean and calm (no flashing gold border glow on scroll) */
+.reveal-card-glow,
+.reveal-stagger-parent .mf-reveal-item {
+  position: relative;
 }
 
 /* Parent-driven staggered wave reveal via generic .mf-reveal-item seam (safe for horizontal mobile carousels) */
 .reveal-stagger-parent {
   .mf-reveal-item {
     opacity: 0;
-    transform: translate3d(0, 38px, 0) scale(0.975);
+    transform: translate3d(0, 30px, 0) scale(0.985);
     transition:
-      opacity 0.8s var(--ease-reveal),
-      transform 0.8s var(--ease-reveal),
+      opacity 0.72s var(--ease-reveal),
+      transform 0.72s var(--ease-reveal),
       border-color 0.4s ease,
-      box-shadow 0.4s ease;
+      box-shadow 0.45s var(--ease-fluid);
+  }
+
+  &.reveal-flip .mf-reveal-item {
+    transform: perspective(1000px) rotateX(11deg) translate3d(0, 36px, 0) scale(0.975);
+    transform-origin: center top;
   }
 
   &.is-revealed {
@@ -496,8 +529,12 @@ button {
       transform: translate3d(0, 0, 0) scale(1);
     }
 
-    .mf-reveal-item.glow-pulse {
-      animation: cardRevealGlow 1.35s var(--ease-reveal);
+    /* Once settled, switch transform timing to silky editorial hover curve */
+    .mf-reveal-item.reveal-settled {
+      transition:
+        transform 0.45s var(--ease-fluid),
+        border-color 0.4s ease,
+        box-shadow 0.45s var(--ease-fluid);
     }
   }
 }
@@ -594,31 +631,103 @@ button {
 }
 
 @keyframes cardRevealGlow {
-  0% {
-    box-shadow: var(--shadow-card), 0 0 0 0 rgba(197, 161, 90, 0);
-    border-color: var(--color-border);
+  0% { opacity: 0; }
+  30% { opacity: 1; }
+  65% { opacity: 0.45; }
+  100% { opacity: 0; }
+}
+
+/* Soft cursor-tracked champagne gold sheen on hover-tilted cards (desktop pointer only) */
+.mf-tilt-card {
+  position: relative;
+  transition: transform 0.28s var(--ease-fluid), border-color 0.3s ease, box-shadow 0.35s var(--ease-fluid);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 3;
+    opacity: var(--tilt-glow-opacity, 0);
+    background: radial-gradient(
+      340px circle at var(--tilt-gx, 50%) var(--tilt-gy, 50%),
+      var(--color-gold-sheen) 0%,
+      rgba(255, 255, 255, 0) 68%
+    );
+    transition: opacity 0.32s var(--ease-fluid);
   }
-  32% {
-    box-shadow: 0 20px 44px -6px var(--color-gold-halo), 0 0 22px var(--color-gold-halo-soft), 0 0 0 1.5px var(--color-gold-border-glow);
-    border-color: var(--color-gold-primary);
-  }
-  65% {
-    box-shadow: 0 14px 32px -6px var(--color-gold-halo-soft), 0 0 10px var(--color-gold-halo-mid), 0 0 0 1px var(--color-gold-ring-mid);
-    border-color: var(--color-gold-border-mid);
-  }
-  100% {
-    box-shadow: var(--shadow-card);
-    border-color: var(--color-border);
+
+  &:active {
+    transform: translate3d(0, -2px, 0) scale(0.992);
+    transition-duration: 120ms;
   }
 }
 
-/* Reduced Motion Accessibility */
+/* Subtle section-arrival champagne pulse after smooth header/footer nav scroll */
+.mf-section-arrived .badge-gold {
+  animation: mfSectionBadgePulse 0.9s var(--ease-reveal);
+}
+
+@keyframes mfSectionBadgePulse {
+  0% {
+    box-shadow: 0 2px 10px var(--color-gold-halo-mid);
+    transform: scale(1);
+  }
+  38% {
+    box-shadow: 0 0 0 6px var(--color-gold-halo-mid), 0 6px 20px var(--color-gold-halo-soft);
+    border-color: var(--color-gold-primary);
+    transform: scale(1.04);
+  }
+  100% {
+    box-shadow: 0 2px 10px var(--color-gold-halo-mid);
+    transform: scale(1);
+  }
+}
+
+/* Shared gentle modal and filter entrance animations */
+@keyframes mfModalSettle {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes mfDropdownIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes mfSoftEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Reduced Motion Accessibility — disables looping/heavy decorative animations while keeping gentle hover transitions smooth */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  }
+
+  .mf-tilt-card::after {
+    display: none !important;
   }
 
   .reveal-init,
@@ -630,10 +739,6 @@ button {
 
   .gold-shimmer {
     animation: none !important;
-  }
-
-  .card-glass:hover {
-    transform: none !important;
   }
 }
 

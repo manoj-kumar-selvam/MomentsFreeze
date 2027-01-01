@@ -15,8 +15,9 @@ import { SectionHeadingComponent } from '../../shared/components/section-heading
 import { SeoService } from '../../core/services/seo.service';
 import { ServiceDataService } from '../../core/services/service-data.service';
 import { StatCounterComponent } from '../../shared/components/stat-counter/stat-counter.component';
-import { TiltDirective } from '../../shared/directives/tilt.directive';
 import { VideoPlayerComponent } from '../../shared/components/video-player/video-player.component';
+import { NavigationScrollService } from '../../shared/services/navigation-scroll.service';
+import { SmoothScrollService } from '../../shared/services/smooth-scroll.service';
 
 export interface PortfolioCategoryGroup {
   key: string;
@@ -26,11 +27,11 @@ export interface PortfolioCategoryGroup {
 }
 
 const PORTFOLIO_CATEGORY_META: { key: string; label: string; subtitle: string }[] = [
-  { key: 'College', label: 'College', subtitle: '4K campus films, orientation recaps, and student reels' },
-  { key: 'Model', label: 'Model', subtitle: '4K outdoor portraits and creative model reels' },
-  { key: 'Photoshoot', label: 'Photoshoot', subtitle: 'Commercial food, salon, and lookbook photography stills' },
-  { key: 'Cafe', label: 'Cafe & Dessert', subtitle: 'Food, kitchen, and ice cream shop promo reels' },
-  { key: 'Lifestyle', label: 'Lifestyle', subtitle: 'Grooming, store atmosphere, and everyday lifestyle shoots' },
+  { key: 'College', label: 'College', subtitle: 'Campus films, orientation recaps, and student reels' },
+  { key: 'Model', label: 'Model', subtitle: 'Outdoor portraits and creative edit reels' },
+  { key: 'Photoshoot', label: 'Photoshoot', subtitle: 'Food, salon interior, and portrait stills' },
+  { key: 'Cafe', label: 'Cafe & Dessert', subtitle: 'Kitchen, menu, and ice cream shop promo reels' },
+  { key: 'Lifestyle', label: 'Lifestyle', subtitle: 'Salon grooming and shop-floor video' },
 ];
 
 /**
@@ -47,7 +48,6 @@ const PORTFOLIO_CATEGORY_META: { key: string; label: string; subtitle: string }[
     SectionHeadingComponent,
     StatCounterComponent,
     ScrollRevealDirective,
-    TiltDirective,
     VideoPlayerComponent
   ],
   templateUrl: './home.component.html',
@@ -60,8 +60,12 @@ export class HomeComponent implements OnInit, OnDestroy {
   private seo = inject(SeoService);
   private ngZone = inject(NgZone);
   private platformId = inject(PLATFORM_ID);
+  private navScroll = inject(NavigationScrollService);
+  private smoothScroll = inject(SmoothScrollService);
 
   @ViewChild('heroBackdrop') private heroBackdropRef?: ElementRef<HTMLElement>;
+  @ViewChild('whyUsMediaWrap') private whyUsMediaWrapRef?: ElementRef<HTMLElement>;
+  @ViewChild('whyUsParallaxImg') private whyUsParallaxImgRef?: ElementRef<HTMLElement>;
 
   // Core Creative Pillars & Services Data
   categories = this.serviceData.getCategories();
@@ -69,36 +73,55 @@ export class HomeComponent implements OnInit, OnDestroy {
   // About Us Value Highlights
   aboutPillars = [
     {
-      title: 'On-Location Originality',
-      desc: 'Every reel, short film, and photo is shot inside your cafe, campus, or store—never generic stock footage.'
+      title: 'Shot at Your Location',
+      desc: 'We film each reel, brand video, and photo inside your cafe, campus, or shop.'
     },
     {
-      title: 'Clear Results, No Jargon',
-      desc: 'Focused on Google Maps visibility, local reach, and real enquiries instead of confusing vanity metrics.'
+      title: 'Plain-English Reporting',
+      desc: 'We track Google Maps views, reach, calls, and enquiries in plain reports.'
     },
     {
-      title: 'Direct WhatsApp Coordination',
-      desc: 'Direct coordination with our creative and marketing team on WhatsApp.'
+      title: 'Direct Team Access',
+      desc: 'Message the crew shooting your video and running your ads on WhatsApp.'
     },
     {
-      title: 'End-to-End Under One Roof',
-      desc: 'Concept planning, 4K filming, editing, and local paid campaigns handled together smoothly.'
+      title: 'One Team Start to Finish',
+      desc: 'The same crew handles planning, filming, editing, and local ad setup.'
     }
   ];
 
-  // Live Hero BTS scroll parallax (direct GPU translate3d outside NgZone)
+  // Live sub-pixel scroll parallax for Hero & Why Us visuals (GPU translate3d outside NgZone)
   private parallaxRafId: number | null = null;
+  private unsubSmoothScroll?: () => void;
+  private isScrollLocked = false;
   private boundParallaxScroll = (): void => {
+    if (this.smoothScroll.isActive()) return;
     if (this.parallaxRafId !== null) return;
     this.parallaxRafId = window.requestAnimationFrame(() => {
       this.parallaxRafId = null;
-      const y = window.scrollY;
-      const el = this.heroBackdropRef?.nativeElement;
-      if (el && y < window.innerHeight + 160) {
-        el.style.transform = `translate3d(0, ${Math.round(y * 0.14)}px, 0)`;
-      }
+      this.applyParallax(window.scrollY);
     });
   };
+
+  private applyParallax(y: number): void {
+    const vh = window.innerHeight;
+    const heroEl = this.heroBackdropRef?.nativeElement;
+    if (heroEl && y < vh + 200) {
+      // Sub-pixel float avoids 1px stepping/judder during slow wheel glide
+      heroEl.style.transform = `translate3d(0, ${(y * 0.16).toFixed(2)}px, 0)`;
+    }
+
+    const wrap = this.whyUsMediaWrapRef?.nativeElement;
+    const img = this.whyUsParallaxImgRef?.nativeElement;
+    if (wrap && img) {
+      const rect = wrap.getBoundingClientRect();
+      if (rect.bottom > -120 && rect.top < vh + 120) {
+        const progress = ((vh - rect.top) / (vh + rect.height)) - 0.5;
+        const offsetY = Math.max(-24, Math.min(24, progress * -42));
+        img.style.transform = `translate3d(0, ${offsetY.toFixed(2)}px, 0) scale(1.12)`;
+      }
+    }
+  }
 
   // Mobile Carousel State & 2.5s Auto-Slide Timer
   activeSlideIndex = signal<number>(0);
@@ -149,21 +172,18 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.seo.updateMeta(
-      'Moments Freeze — Digital Marketing, 4K Reels & Short Films',
-      'Moments Freeze helps local brands grow with 4K reels, short films, photoshoots, SEO, and paid social ads. Freeze your golden moments.',
+      'Moments Freeze | Reels, Photoshoots, Web & Local Marketing',
+      'On-location reels, brand videos, commercial photoshoots, SEO, and ads for local businesses. Freeze your golden moments.',
       'assets/photos/posters/college-landscape.jpg',
       '/'
     );
 
-    // Support smooth scrolling to section when navigating from external page with fragment
+    // Support smooth gliding to section when navigating from external deep link with fragment
     this.fragmentSub = this.route.fragment.subscribe(fragment => {
       if (fragment) {
         setTimeout(() => {
-          const el = document.getElementById(fragment);
-          if (el) {
-            el.scrollIntoView({ behavior: 'smooth' });
-          }
-        }, 150);
+          this.navScroll.glideToElement(fragment);
+        }, 80);
       }
     });
     // Start 2.5-second auto-slide for the mobile Services carousel (respects reduced motion)
@@ -172,13 +192,18 @@ export class HomeComponent implements OnInit, OnDestroy {
       this.ngZone.runOutsideAngular(() => {
         window.addEventListener('scroll', this.boundParallaxScroll, { passive: true });
       });
-      this.boundParallaxScroll();
+      this.unsubSmoothScroll = this.smoothScroll.onScroll((y) => {
+        this.applyParallax(y);
+      });
+      this.applyParallax(window.scrollY);
     }
   }
 
   ngOnDestroy(): void {
     this.stopAutoSlide();
     this.fragmentSub?.unsubscribe();
+    this.unsubSmoothScroll?.();
+    this.unsubSmoothScroll = undefined;
     if (isPlatformBrowser(this.platformId)) {
       window.removeEventListener('scroll', this.boundParallaxScroll);
       if (this.parallaxRafId !== null) {
@@ -289,6 +314,9 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   setCategory(cat: string): void {
     this.activeCategory.set(cat);
+    if (isPlatformBrowser(this.platformId)) {
+      window.requestAnimationFrame(() => this.smoothScroll.resize());
+    }
   }
 
   @HostListener('document:keydown', ['$event'])
@@ -316,6 +344,10 @@ export class HomeComponent implements OnInit, OnDestroy {
       this.lastFocusedElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       this.previousBodyOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
+      if (!this.isScrollLocked) {
+        this.isScrollLocked = true;
+        this.smoothScroll.pause();
+      }
     }
     this.activeModalItem.set(item);
     setTimeout(() => {
@@ -337,6 +369,10 @@ export class HomeComponent implements OnInit, OnDestroy {
   private unlockBodyScroll(): void {
     if (typeof document !== 'undefined' && document.body.style.overflow === 'hidden') {
       document.body.style.overflow = this.previousBodyOverflow;
+    }
+    if (this.isScrollLocked) {
+      this.isScrollLocked = false;
+      this.smoothScroll.resume();
     }
   }
 
@@ -371,12 +407,6 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   scrollToSection(sectionId: string, event?: Event): void {
-    if (event) {
-      event.preventDefault();
-    }
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    this.navScroll.scrollToSection(sectionId, event);
   }
 }

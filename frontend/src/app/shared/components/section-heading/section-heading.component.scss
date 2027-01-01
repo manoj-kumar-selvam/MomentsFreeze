@@ -27,8 +27,36 @@
 }
 
 .heading-title {
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.65rem;
   color: var(--color-text-primary);
+}
+
+.heading-divider {
+  width: 56px;
+  height: 2px;
+  margin: 0 auto 0.85rem;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, var(--color-gold-primary) 0%, var(--color-gold-light) 100%);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.75s var(--ease-reveal) 0.14s;
+}
+
+.section-heading.text-left .heading-divider {
+  margin-left: 0;
+  margin-right: 0;
+  transform-origin: left;
+}
+
+/* Draw divider smoothly when host <app-section-heading> is revealed or inside a revealed section */
+:host-context(.is-revealed) .heading-divider,
+:host(.is-revealed) .heading-divider {
+  transform: scaleX(1);
+}
+
+/* Ensure headings without appScrollReveal still show the divider cleanly */
+:host:not(.reveal-init) .heading-divider {
+  transform: scaleX(1);
 }
 
 .heading-subtitle {

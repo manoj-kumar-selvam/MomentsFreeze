@@ -20,8 +20,8 @@ export class ScrollRevealDirective implements OnInit, OnDestroy {
   private renderer = inject(Renderer2);
   private platformId = inject(PLATFORM_ID);
 
-  /** Animation variant: 'up' (default) | 'left' | 'right' | 'scale' | 'fade' */
-  @Input('appScrollReveal') animationType: 'up' | 'left' | 'right' | 'scale' | 'fade' | '' = 'up';
+  /** Animation variant: 'up' (default) | 'left' | 'right' | 'scale' | 'fade' | 'flip' */
+  @Input('appScrollReveal') animationType: 'up' | 'left' | 'right' | 'scale' | 'fade' | 'flip' | '' = 'up';
 
   /** Delay in milliseconds before triggering the animation */
   @Input() revealDelay = 0;
@@ -119,7 +119,7 @@ export class ScrollRevealDirective implements OnInit, OnDestroy {
     this.hasRevealed = true;
     this.renderer.addClass(host, 'is-revealed');
 
-    // Clear host transitionDelay after entrance so hover transitions stay snappy
+    // Clear host transitionDelay and release entrance transition class after settling so hover/tilt stay instant
     if (this.revealDelay > 0) {
       this.scheduleDelayClear(host, this.revealDelay + ScrollRevealDirective.ENTRANCE_DURATION_MS);
     }
@@ -141,6 +141,7 @@ export class ScrollRevealDirective implements OnInit, OnDestroy {
   private scheduleDelayClear(el: HTMLElement, delayMs: number): void {
     const timer = setTimeout(() => {
       el.style.transitionDelay = '';
+      el.classList.add('reveal-settled');
     }, delayMs);
     this.delayClearTimers.push(timer);
   }

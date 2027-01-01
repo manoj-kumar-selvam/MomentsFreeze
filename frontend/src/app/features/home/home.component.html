@@ -11,7 +11,7 @@
     <div class="bts-image-wrap">
       <img
         src="assets/photos/hero-short-films.jpg"
-        alt="Cinema 4K camera rig and short film production setup by Moments Freeze"
+        alt="Camera rig setup by Moments Freeze"
         class="bts-photo"
       />
       <div class="bts-duotone-wash"></div>
@@ -30,16 +30,16 @@
         <div class="hero-badge">
           <span class="badge-gold">
             <span class="pulse-dot" aria-hidden="true"></span>
-            Digital Marketing &amp; Video Production
+            Video, Photo &amp; Local Marketing
           </span>
         </div>
 
         <h1 class="hero-title">
-          Freeze Your Golden Moments. <span class="gold-gradient-text gold-shimmer">Grow Your Business</span>.
+          Freeze Your Golden Moments. <span class="gold-gradient-text gold-shimmer">Reach Local Customers</span>.
         </h1>
 
         <p class="hero-description">
-          We create crisp 4K short films, social reels, and photoshoots paired with practical digital marketing—helping local businesses get seen, trusted, and visited every day.
+          We film on-location reels, brand videos, and photos, then pair them with SEO, social media, and local ads so nearby customers can find you and reach out.
         </p>
 
         <div class="hero-actions">
@@ -50,7 +50,7 @@
         </div>
 
         <div class="hero-trust">
-          <span class="trust-label">Real shoots for businesses in</span>
+          <span class="trust-label">Recent work for</span>
           <div class="trust-tags">
             <span class="tag">Cafes</span>
             <span class="dot">•</span>
@@ -72,9 +72,9 @@
 <section id="services" class="section-padding bg-surface services-section">
   <div class="container">
     <app-section-heading
-      badge="What We Offer"
-      title="Our Services"
-      subtitle="Explore our digital marketing, video, photography, SEO, social media, and web design services. Click any card to explore details and real client work."
+      badge="Services"
+      title="How We Can Help"
+      subtitle="From filming reels and photos to running ads, SEO, and websites. Pick a service to see details and sample work."
       appScrollReveal="up"
       [revealDelay]="100">
     </app-section-heading>
@@ -98,12 +98,11 @@
         @for (category of categories; track category.id; let idx = $index) {
           <a
             [routerLink]="['/services', category.slug]"
-            class="catalogue-card"
-            appTilt>
+            class="catalogue-card">
 
             <!-- Card Image Media -->
             <div class="card-media-wrap" [class.is-portrait-focus]="category.slug === 'photoshoot'">
-              <img [src]="category.imageUrl" [alt]="category.title" class="zoom-img" loading="lazy" />
+              <img [src]="category.imageUrl" [alt]="category.title" class="zoom-img" decoding="async" />
               <div class="card-gradient-overlay" aria-hidden="true"></div>
               <span class="service-icon-badge" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
@@ -134,7 +133,7 @@
               <!-- Card Action Link -->
               <div class="pillar-card-actions">
                 <span class="explore-service-link">
-                  Explore Service
+                  See Details
                   <span class="arrow" aria-hidden="true">→</span>
                 </span>
               </div>
@@ -167,9 +166,9 @@
 <section id="results" class="section-padding results-section">
   <div class="container">
     <app-section-heading
-      badge="Real Client Work"
-      title="Explore Our Work by Category"
-      subtitle="Browse College, Model, Photoshoot, Cafe, and Lifestyle separately below—click any video or photo to view in full clarity."
+      badge="Portfolio"
+      title="Recent Work by Category"
+      subtitle="Pick a tab or browse College, Model, Photoshoot, Cafe, and Lifestyle projects below. Click any card to watch or view larger."
       appScrollReveal="up"
       [revealDelay]="100">
     </app-section-heading>
@@ -217,19 +216,18 @@
                   [attr.aria-label]="(item.videoUrl ? 'Watch video: ' : 'View photo: ') + item.title"
                   (click)="openModal(item, $event)"
                   (keydown.enter)="openModal(item, $event)"
-                  (keydown.space)="$event.preventDefault(); openModal(item, $event)"
-                  appTilt>
+                  (keydown.space)="$event.preventDefault(); openModal(item, $event)">
                   <div class="portfolio-image-wrap">
-                    <img [src]="item.thumbnailUrl" [alt]="item.title" class="portfolio-img zoom-img" loading="lazy">
+                    <img [src]="item.thumbnailUrl" [alt]="item.title" class="portfolio-img zoom-img" loading="lazy" decoding="async">
                     @if (item.videoUrl) {
                       <span class="mobile-play-chip" aria-hidden="true">&#9654; Play</span>
                     }
                     <div class="portfolio-overlay">
                       <span class="view-btn">
                         @if (item.videoUrl) {
-                          ▶ Watch Full-Clarity Video
+                          ▶ Watch Video
                         } @else {
-                          🔍 View Photo Details
+                          View Photo
                         }
                       </span>
                     </div>
@@ -270,35 +268,36 @@
 <section id="why-us" class="section-padding bg-surface why-us-section">
   <div class="container">
     <app-section-heading
-      badge="Why Us"
-      title="Moments Freeze"
-      subtitle="An independent digital marketing, 4K short film, and commercial shoot studio helping local businesses stand out and turn local attention into daily visits."
+      badge="Why Moments Freeze"
+      title="Real Shoots, Practical Marketing"
+      subtitle="We are a hands-on video, photo, and digital marketing crew working with local businesses."
       appScrollReveal="up"
       [revealDelay]="100">
     </app-section-heading>
 
     <div class="about-story-grid">
       <!-- Left: Framed On-Location Shoot Visual -->
-      <div class="about-media-card" appScrollReveal="left" [revealDelay]="120" appTilt>
+      <div #whyUsMediaWrap class="about-media-card" appScrollReveal="left" [revealDelay]="120">
         <img
+          #whyUsParallaxImg
           src="assets/photos/posters/college-landscape.jpg"
           alt="Moments Freeze 4K on-location video and marketing production"
-          class="about-media-img"
-          loading="lazy"
+          class="about-media-img about-parallax-img"
+          decoding="async"
         />
         <div class="about-media-badge">
           <span class="badge-num">4K</span>
-          <span class="badge-label">On-Location Studio</span>
+          <span class="badge-label">On-Location Crew</span>
         </div>
       </div>
 
       <!-- Right: Studio Story & 4 Trust Highlights -->
       <div class="about-copy-col" appScrollReveal="right" [revealDelay]="180">
         <h3 class="about-lead-heading">
-          Real storytelling paired with practical local marketing.
+          We film your business and help people find it.
         </h3>
         <p class="about-copy">
-          Many local businesses struggle with agencies that rely on recycled templates and unclear reports. At Moments Freeze, our crew visits your space, films authentic 4K reels and photos that reflect your craft, and pairs them with local SEO and targeted Google &amp; Meta campaigns built to bring real customers to your door.
+          Our crew visits your location, films your space and staff, and shoots usable photos. Then we put that work on Instagram, Google Maps, search, and local ads so nearby customers can discover you.
         </p>
 
         <div class="about-pillars-grid" appScrollReveal="up" [revealDelay]="240" [revealStagger]="true">
@@ -327,8 +326,8 @@
      ========================================================================== -->
 @if (activeModalItem(); as modalItem) {
   <div class="portfolio-modal-backdrop" (click)="closeModal()" aria-hidden="true"></div>
-  <div class="portfolio-modal-wrap" (click)="closeModal()">
-  <div #modalDialog class="portfolio-modal-dialog" role="dialog" aria-modal="true" tabindex="-1" [attr.aria-label]="modalItem.title" (click)="$event.stopPropagation()">
+  <div class="portfolio-modal-wrap" data-lenis-prevent (click)="closeModal()">
+  <div #modalDialog class="portfolio-modal-dialog" data-lenis-prevent role="dialog" aria-modal="true" tabindex="-1" [attr.aria-label]="modalItem.title" (click)="$event.stopPropagation()">
     <button #modalCloseBtn type="button" class="modal-close-btn" (click)="closeModal()" aria-label="Close modal">&times;</button>
     <div class="modal-grid">
       <div class="modal-media" [class.portrait-frame]="modalItem.aspectRatio === '9:16'">
@@ -346,20 +345,12 @@
       <div class="modal-content">
         <div class="modal-meta-row">
           <span class="modal-client">{{ modalItem.client }}</span>
-          <span class="modal-ind">{{ modalItem.industry }}</span>
         </div>
         <h3 class="modal-title">{{ modalItem.title }}</h3>
         <p class="modal-desc">{{ modalItem.summary }}</p>
 
-        @if (modalItem.metrics.length > 0) {
-          <div class="modal-roi-box">
-            <span class="roi-label">Deliverable Specs:</span>
-            <span class="roi-val gold-gradient-text">{{ modalItem.metrics[0].value }} {{ modalItem.metrics[0].note || modalItem.metrics[0].label }}</span>
-          </div>
-        }
-
         <div class="modal-deliv-block">
-          <h4 class="deliv-title">What We Did:</h4>
+          <h4 class="deliv-title">Project Notes</h4>
           <p class="modal-desc">{{ modalItem.solution }}</p>
         </div>
 
@@ -370,7 +361,7 @@
             rel="noopener noreferrer"
             class="btn btn-gold w-100"
             (click)="closeModal()">
-            Book a Shoot Like This on WhatsApp →
+            Ask About a Similar Shoot →
           </a>
         </div>
       </div>

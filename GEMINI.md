@@ -10,20 +10,20 @@
 
 ## 2. Technology Stack
 - **Frontend**: Angular (latest stable 19+), standalone components, SCSS, zero third-party UI libraries (pure frontend SPA).
-- **Libraries**: No extra libraries without explicit approval; rely on native browser APIs (e.g. `IntersectionObserver`).
+- **Libraries**: `lenis` (explicitly approved lightweight smooth wheel-scroll library); no other extra libraries without explicit approval — rely on native browser APIs (e.g. `IntersectionObserver`).
 
 ---
 
 ## 3. Design System & Typography
 - **Color Palette**:
-  - Main background: Warm luxury alabaster canvas (`#FAF9F6`)
+  - Main background: Soft warm linen canvas (`#F1ECE3`)
   - Headings: Solid near-black (`#171717`)
   - Normal text: Charcoal body (`#444444`)
   - Highlighted words & accents: Rich champagne gold (`#C5A15A`)
   - Buttons: Solid near-black luxury buttons (`#171717`) transitioning to gold (`#C5A15A`) on hover
-  - Cards: Crisp elevated pure white (`#FFFFFF`) with refined borders (`#D6D0C5`)
-  - Alternate sections: Warm stone / champagne (`#EAE5DC`)
-  - Form fields: Clean pure white (`#FFFFFF`) with warm sand borders (`#D6D0C5`) and gold focus rings (`#C5A15A`)
+  - Cards & modals: Soft warm ivory (`#FBF9F5`) with refined borders (`#CBC2B3`)
+  - Alternate sections: Warm muted stone (`#E4DDD1`)
+  - Form fields: Soft warm ivory (`#FBF9F5`) with warm sand borders (`#CBC2B3`) and gold focus rings (`#C5A15A`)
 - **Typography**:
   - Headings: **Playfair Display** (high-contrast luxury serif)
   - Body Text & UI: **Inter** (clean, readable sans-serif)
@@ -48,7 +48,7 @@ The public website combines a continuous single-page home overview with dedicate
    - *Social Media Management* (`/services/social-media`)
    - *Web Design & Web Applications* (`/services/web-design-development`)
 3. **Results (`#results`)**: Separated category-wise showcase sections and filter tabs (`All`, `College`, `Model`, `Photoshoot`, `Cafe`, `Lifestyle`) with a shared buffering-aware HTML5 `<video>` modal player (`VideoPlayerComponent`, `9:16` vertical and `16:9` widescreen support, loading spinner, native browser fullscreen control without redundant overlay button, `--mf-video-max-height` framing safeguard, mobile tap-to-play fallback, retry state, and immediate decoder teardown on close).
-4. **Why Us (`#why-us`)**: Agency overview titled **Moments Freeze** introducing the on-location 4K production and digital marketing approach, 4 core trust highlights, and client/project counters (`25+ Clients Served`, `50+ Reels & Films Delivered`, `5 Industries Covered`, `100% Original Shoots`) via `StatCounterComponent`.
+4. **Why Us (`#why-us`)**: Agency overview (`Real Shoots, Practical Marketing` with `Why Moments Freeze` badge) introducing the on-location production and digital marketing approach, 4 core trust highlights, and client/project counters (`25+ Clients Served`, `50+ Reels & Films Delivered`, `5 Industries Covered`, `100% Original Shoots`) via `StatCounterComponent`.
 
 ---
 
@@ -87,13 +87,14 @@ Clicking any service card from `#services` opens its dedicated `/services/:slug`
 ## 9. Premium Fluid Animations
 - **Page Loading**: Elegant initial monogram splash screen with curtain-up transition.
 - **Hero Entrance**: Left-sliding headline and copy paired with right-sliding camera viewfinder.
-- **Scroll-Spy & Navigation Sync**: Real-time viewport position tracking using a passive `scroll` listener throttled via `requestAnimationFrame` and route transitions, dynamically animating the warm gold active underline indicator across Services, Why Us, and Results alongside a live GPU `scaleX` champagne-gold scroll-progress bar along the bottom edge of the sticky header.
-- **Scroll Reveals, Parallax & Replaying Gold Card Glow**: Native `ScrollRevealDirective` using `IntersectionObserver` with smooth flowing staggered wave reveals (`up`, `left`, `right`, `scale`, `fade`), parent-driven carousel reveals so off-screen horizontal swipe cards never stay hidden, upper-78% initial-load guard so below-the-fold sections animate when scrolled to, replaying champagne gold arrival glow (`cardRevealGlow` / `.glow-pulse`) across service, portfolio, trust, and stat cards, and subtle `requestAnimationFrame` hero backdrop scroll parallax.
+- **Scroll-Spy, Lenis Inertia Scroll & Smooth Navigation**: `SmoothScrollService` runs `lenis` (`lerp: 0.055`, `smoothWheel: true`, `syncTouch: false`, `wheelMultiplier: 1.0`) outside `NgZone` on a managed `requestAnimationFrame` loop with ref-counted `pause()`/`resume()` for modals and the mobile drawer (`data-lenis-prevent` on scrollable overlays) and dynamic `resize()` after portfolio filtering — staying active even on devices with Windows Animation Effects turned off so wheel scrolling always glides smoothly. `NavigationScrollService` delegates eased anchor glides directly to Lenis when active (with a native `rAF` fallback), paired with `NgZone`-outside scroll-spy, a frame-locked GPU `scaleX` champagne-gold scroll-progress bar, and subtle `.mf-section-arrived` badge pulse.
+- **Scroll Reveals, Multi-Section Parallax, Gold Divider & Calm Editorial Hover**: Native `ScrollRevealDirective` using `IntersectionObserver` with smooth flowing staggered wave reveals (`up`, `left`, `right`, `scale`, `fade`), single `.mf-reveal-item` seam class, parent-driven carousel reveals, upper-78% initial-load guard, calm arrival without flashing gold card borders, post-reveal `reveal-settled` / `transitionDelay` handoff, animated champagne-gold divider draw (`scaleX(0 → 1)`) in `SectionHeadingComponent`, and sub-pixel `requestAnimationFrame` `translate3d` depth parallax across both the Hero backdrop (alpha wash replacing `mix-blend-mode`) and the `#why-us` shoot visual (`scale(1.12)` bleed margin). Home service, portfolio, why-us, and stat cards use a calm, restrained editorial hover (subtle `-3px` lift, soft neutral shadow, warm `#C9C1B3` border tint, gentle `scale(1.035)` image zoom, and smooth arrow slide — no 3D wobble tilt or flashing gold border).
 - **Reload Flash Safeguard**: Tiny inline `mf-js` class script in `frontend/src/index.html` hides the raw `<app-root>` SEO fallback HTML on JS-enabled browsers during boot (keeping full semantic markup intact for non-JS crawlers).
 - **Footer Link Clarity**: Subtle resting champagne underline with a smooth animated gold underline on hover/focus (zero horizontal text shift).
-- **Card Hover & Tilt**: Native `TiltDirective` for hardware-accelerated 3D perspective mouse tilt with mobile touch guard.
+- **Card Hover, Lift & Cursor Sheen**: Native `TiltDirective` running outside `NgZone` with `requestAnimationFrame` smoothing, gentle 3D lift + subtle upward tilt (`maxTilt = 4.5°`, `liftAmount = -7px`, `scale(1.012)`), and a soft cursor-tracked champagne gold sheen (`--tilt-gx` / `--tilt-gy`, disabled on touch devices and reduced motion).
+- **Micro-Interactions**: Gentle dropdown slide-down (`mfDropdownIn`), modal settle (`mfModalSettle`), category filter fade-rise (`mfSoftEnter`), subtle service icon tilt lift, and crisp `:active` press feedback across controls.
 - **Button Sheen**: Satin gold buttons with animated light sweeps on hover.
-- **Background Ambiance**: Lightweight soft radial-gradient gold aurora orbs (no heavy `blur(100px)` filter repaint cost) and gentle floating particles.
+- **Background Ambiance**: Lightweight soft radial-gradient gold aurora orbs (`will-change: transform`, zero heavy blur filter) and GPU-only floating particles (`transform` + `opacity`, no animated `box-shadow`), paired with a lightened sticky header `backdrop-filter: blur(12px)`.
 - **Accessibility**: Full `@media (prefers-reduced-motion: reduce)` support.
 
 ---

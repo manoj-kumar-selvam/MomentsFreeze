@@ -14,6 +14,8 @@ import { SectionHeadingComponent } from '../../../shared/components/section-head
 import { ScrollRevealDirective } from '../../../shared/directives/scroll-reveal.directive';
 import { TiltDirective } from '../../../shared/directives/tilt.directive';
 import { VideoPlayerComponent } from '../../../shared/components/video-player/video-player.component';
+import { NavigationScrollService } from '../../../shared/services/navigation-scroll.service';
+import { SmoothScrollService } from '../../../shared/services/smooth-scroll.service';
 
 @Component({
   selector: 'app-service-detail',
@@ -34,6 +36,8 @@ export class ServiceDetailComponent implements OnInit, OnDestroy {
   private router = inject(Router);
   private serviceData = inject(ServiceDataService);
   private seo = inject(SeoService);
+  private navScroll = inject(NavigationScrollService);
+  private smoothScroll = inject(SmoothScrollService);
 
   category = signal<CreativeCategory | undefined>(undefined);
   service = signal<ServiceItem | undefined>(undefined);
@@ -58,6 +62,7 @@ export class ServiceDetailComponent implements OnInit, OnDestroy {
   @ViewChild('videoModalCloseBtn') private videoModalCloseBtnRef?: ElementRef<HTMLButtonElement>;
   private lastFocusedElement: HTMLElement | null = null;
   private previousBodyOverflow = '';
+  private isScrollLocked = false;
   private paramSub?: Subscription;
 
   getMediaUrl(path?: string): string {
@@ -116,6 +121,10 @@ export class ServiceDetailComponent implements OnInit, OnDestroy {
       this.lastFocusedElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       this.previousBodyOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
+      if (!this.isScrollLocked) {
+        this.isScrollLocked = true;
+        this.smoothScroll.pause();
+      }
     }
     this.activeVideoModal.set({
       title: item.title,
@@ -144,6 +153,10 @@ export class ServiceDetailComponent implements OnInit, OnDestroy {
   private unlockBodyScroll(): void {
     if (typeof document !== 'undefined' && document.body.style.overflow === 'hidden') {
       document.body.style.overflow = this.previousBodyOverflow;
+    }
+    if (this.isScrollLocked) {
+      this.isScrollLocked = false;
+      this.smoothScroll.resume();
     }
   }
 
@@ -203,7 +216,7 @@ export class ServiceDetailComponent implements OnInit, OnDestroy {
             matchedService.heroImage,
             `/services/${matchedService.slug}`
           );
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          this.navScroll.jumpToTop();
           return;
         }
       }
@@ -219,7 +232,7 @@ export class ServiceDetailComponent implements OnInit, OnDestroy {
           matchedCat.imageUrl,
           `/services/${matchedCat.slug}`
         );
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        this.navScroll.jumpToTop();
         return;
       }
 
@@ -234,7 +247,7 @@ export class ServiceDetailComponent implements OnInit, OnDestroy {
           matchedService.heroImage,
           `/services/${matchedService.slug}`
         );
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        this.navScroll.jumpToTop();
         return;
       }
 
@@ -247,10 +260,7 @@ export class ServiceDetailComponent implements OnInit, OnDestroy {
     if (event) {
       event.preventDefault();
     }
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    this.navScroll.glideToElement(sectionId);
   }
 
   ngOnDestroy(): void {

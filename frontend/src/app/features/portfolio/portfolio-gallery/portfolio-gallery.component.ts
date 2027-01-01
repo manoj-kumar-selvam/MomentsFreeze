@@ -44,8 +44,8 @@ export class PortfolioGalleryComponent implements OnInit {
 
   ngOnInit(): void {
     this.seo.updateMeta(
-      'Portfolio & Case Studies — Moments Freeze',
-      'Explore verified client transformations, photo and video campaigns, and performance marketing results across local retail, hospitality, real estate, and healthcare.'
+      'Portfolio | Moments Freeze',
+      'Browse commercial photos, brand videos, and vertical reels filmed on location for cafes, colleges, salons, and models.'
     );
   }
 
